@@ -42,7 +42,7 @@ In the commands: `<owner>/<repo>` is the upstream, `<path>` the upstream checkou
    git diff --name-only <read_at> <base> -- .github ':(glob)*.md' <each file the profile cites>
    ```
 
-   A failing first command or any output from the second means reading the repository again. Reading it: the rule files at `<base>` — CONTRIBUTING wherever it sits, the templates under `.github/`, the Markdown files at the root, and each file these point to for how a contribution is made; the CI commands from `.github/workflows/`; for inferred entries, `git log --no-merges --format=%s -n <count> <base>` for the commit format and `github.md`, "Branch naming from history". `read_at` is `git rev-parse <base>`. Then write the profile.
+   A failing first command or any output from the second means reading the repository again. Reading it: the rule files at `<base>` — CONTRIBUTING wherever it sits, the templates under `.github/`, the Markdown files at the root, and each file these point to for how a contribution is made; the CI commands from `.github/workflows/`; for inferred entries, `git log --no-merges --format=%s -n <count> <base>` for the commit format and `github.md`, "Branch naming from history". `read_at` is `git rev-parse <base>`. A profile already there is rewritten; a new one is written only once the user agrees at the first gate.
 4. **This run's rules.** Sort the nine rules: stated or inferred → follow it; not stated → the default below; a conflict → the user picks at the first gate.
 5. **Branch.** `git switch -c <branch> <base>`, named per Branch naming. A name changed at the first gate: `git branch -m <branch> <new-name>`.
 6. **Commands.** Show the commands of each job in the CI commands entry that the files the finding sits in would trigger, set-up commands included, with its workflow file. Run none until the user confirms. A dropped command is reported as not run by choice. A test command may be narrowed to one test; show it narrowed.
@@ -96,8 +96,8 @@ The AI policy and the open-pull-request limit have no default: where the reposit
 2. Existing work: each issue, pull request and discussion found, with its state and closed reason; maintainers' stated directions; open pull requests overlapping the proposed change's files.
 3. The mechanism: for a defect, why it happens, at the lines that cause it; otherwise, the code or files involved.
 4. The proposed change and its files.
-5. Each conflict, with both versions and their files, for the user to pick; each default in use, for the user to change; the branch name.
-6. A required CLA: its name and how it is signed. Never sign, accept or post a CLA sign-off for the user.
+5. This run's rules. No profile yet: every rule, each default in use for the user to change, and a required CLA with how it is signed; then ask to record them in a new profile. A profile read again: the entries that changed. Otherwise: the profile's path and `read_at`.
+6. Always: each conflict, with both versions and their files, for the user to pick; the branch name. Never sign, accept or post a CLA sign-off for the user.
 7. The route: issue, pull request, both, or stop, and why.
 
 If the user stops, the branch is left in the checkout.

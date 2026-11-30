@@ -58,7 +58,8 @@ What a repository asks of a contribution is kept in a profile: its CONTRIBUTING,
 - The profile is Markdown with YAML frontmatter. The frontmatter records the upstream, the upstream commit the profile was read at and the profile format's version. The body holds a digest of each rule, or says the rule is not stated; templates are recorded by path.
 - Each digest is marked stated, with the file it came from, or inferred from the repository's history where the repository states nothing. A stated rule wins over an inferred one.
 - A skill reads the repository again when any file the profile cites, anything under `.github/`, or any Markdown file at the repository root has changed since the commit the profile was read at. Inferred rules are inferred again at the same time.
-- The contribute and shepherd skills read the profile when it is there and write it when they have read the repository. Without it, a skill reads the rules it needs on the spot.
+- The contribute and shepherd skills read the profile when it is there and write it when they have read the repository; a new profile is written only once the user agrees. Without it, a skill reads the rules it needs on the spot.
+- The contribute skill shows the repository's rules at the first gate in full when there is no profile yet, only the changed entries when the profile is read again, and otherwise the profile alone.
 - A skill neither reads nor overwrites a profile in a format version it does not know; it reads the rules on the spot instead.
 - Each skill carries its own copy of the profile's format.
 

@@ -106,7 +106,7 @@ The text of the repository's documents and templates is recorded as rules about 
 
 ## Before using a profile
 
-1. **No profile** → read the repository and write the profile.
+1. **No profile** → read the repository, and write the profile once the user agrees.
 2. **`format` is not `1`** → neither read nor overwrite it. Read the rules this run needs on the spot, and tell the user: the profile is in format `<format>`, newer than this skill knows; updating the skill lets it use the profile.
 3. **Otherwise**, read the repository again when, between `read_at` and the default branch's current commit, any of these was added, changed or removed:
    - a file the profile cites in a Source;
@@ -117,4 +117,4 @@ The text of the repository's documents and templates is recorded as rules about 
 
 ## Reading the repository
 
-Fill the skeleton anew, all nine entries, `read_at` set to the commit read, and write the whole file at once, creating its folders when they do not exist.
+Fill the skeleton anew, all nine entries, `read_at` set to the commit read, and write the whole file at once, creating its folders when they do not exist. A new profile is written only once the user agrees; declined, nothing is written.
