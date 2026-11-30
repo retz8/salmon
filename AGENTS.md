@@ -4,7 +4,7 @@ Instructions for a coding agent working in this repository.
 
 ## What Salmon is
 
-A pack of agent skills that makes it easy to file a defect or finding in someone else's open-source project as an issue and a pull request its maintainers will accept. Nothing is built yet.
+A pack of agent skills that makes it easy to take a finding to an open-source project — a defect, a feature, documentation, tests, performance or any other change, or a security report — in a form its maintainers will accept. Nothing is built yet.
 
 ## Where things are
 
@@ -16,7 +16,7 @@ There is no code yet. Do not guess a command: a package's README has its build, 
 
 ## The general frame
 
-Salmon is for any developer filing a defect in any open-source project. Its first users are users, not its host: nothing in Salmon names, assumes or is shaped for one user's upstream, projects, findings format or workflow.
+Salmon is for any developer taking a finding to any open-source project. Its first users are users, not its host: nothing in Salmon names, assumes or is shaped for one user's upstream, projects, findings format or workflow.
 
 ## Writing instruction files
 

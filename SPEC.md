@@ -1,6 +1,6 @@
 # Salmon
 
-What Salmon is: a pack of agent skills that makes it easy to file a defect or finding in someone else's open-source project as an issue and a pull request its maintainers will accept.
+What Salmon is: a pack of agent skills that makes it easy to take a finding to an open-source project — a defect, a feature, documentation, tests, performance or any other change, or a security report — in a form its maintainers will accept.
 
 ## Problem
 
@@ -34,17 +34,17 @@ Agent-made contributions are not rejected as such:
 
 ### 1. Who it is for
 
-Salmon's user is a developer who has found a defect in someone else's open-source project. Helping a first-time contributor choose a good first issue is a later extension, made by adding skills.
+Salmon's user is a developer with a finding for an open-source project, someone else's or their own: a defect, a feature, documentation, tests, performance or any other change, or a security report. Helping a first-time contributor choose a good first issue is a later extension, made by adding skills.
 
 ### 2. Any way in
 
-A user can describe a defect in a prompt and go straight to the contribute skill. Salmon assumes no findings document, and no format for one.
+A user can describe a finding in a prompt and go straight to the contribute skill. Salmon assumes no findings document, and no format for one.
 
 ### 3. The skills
 
 The pack has three skills:
 
-- **contribute**: verifies the defect, writes the fix and its test, drafts the issue and the pull request, and files them after the user approves.
+- **contribute**: shows the finding, writes the change and its test, drafts the issue and the pull request, and files them after the user approves.
 - **shepherd**: follows the user's open pull requests through review and CI.
 - **record-finding**: keeps a record of findings not yet filed, until they are.
 
@@ -64,7 +64,7 @@ What a repository asks of a contribution is kept in a profile: its CONTRIBUTING,
 
 ### 5. The finding record
 
-`record-finding` records a finding not yet filed: the defect, its reproduction, the upstream commit it was seen at, its status and its links.
+`record-finding` records a finding not yet filed: what it is, how it was shown, the upstream commit it was seen at, its status and its links.
 
 - Records are kept in `~/.salmon/`, by upstream repository. Salmon never writes into the user's project.
 - Local workarounds are not Salmon's concern.
@@ -74,9 +74,9 @@ What a repository asks of a contribution is kept in a profile: its CONTRIBUTING,
 
 ### 6. What the contribute skill does
 
-1. Reproduces the defect on the upstream's current default branch, with the counter-case that should pass.
+1. Shows the finding on the upstream's current default branch, with the proof its kind takes — for a defect, the reproduction with the counter-case that should pass.
 2. Searches existing issues and pull requests, including open pull requests that touch the same lines and directions maintainers have already stated.
-3. Writes the smallest fix, with a regression test that it runs and shows failing without the fix.
+3. Writes the smallest change, and runs the proof again with it; a test is shown failing without the change.
 4. Runs the repository's CI checks locally.
 5. Drafts the issue and the pull request from the repository's templates.
 6. Files them after the user approves.
@@ -85,7 +85,7 @@ What a repository asks of a contribution is kept in a profile: its CONTRIBUTING,
 
 The contribute skill stops three times for the user: after explaining the finding, after the drafts, and before anything is posted. Each gate needs the user's explicit approval, in any language.
 
-At the first gate the skill explains whether the finding is real, with the reproduction's output; whether upstream already covers it, with each issue or pull request and its state; the mechanism; and the proposed fix. It then recommends a route: an issue, a pull request, both, or stopping. The skill sets what is explained; how it is explained, such as language and length, follows the user's own instructions to their agent.
+At the first gate the skill explains whether the finding is real, with the proof's output; whether upstream already covers it, with each issue or pull request and its state; the mechanism; and the proposed change. It then recommends a route: an issue, a pull request, both, or stopping. The skill sets what is explained; how it is explained, such as language and length, follows the user's own instructions to their agent.
 
 ### 8. The repository's own commands
 
@@ -101,7 +101,7 @@ Before opening a pull request, the contribute skill counts the user's open pull 
 
 ### 11. What the shepherd skill does
 
-The shepherd skill follows every open pull request of the user's in a repository the user does not own, whether Salmon opened it or not. It runs when the user asks, never on its own.
+The shepherd skill follows every open pull request of the user's in a repository, whether Salmon opened it or not. It runs when the user asks, never on its own.
 
 - Nothing is posted under the user's name without the user's approval.
 - A pull request that has a review is updated by merging, not rebasing.
@@ -122,12 +122,16 @@ Each skill is installed on its own, as `npx skills add retz8/salmon --skill <nam
 
 ### 14. Salmon and Heron
 
-Heron, `retz8/heron`, follows what comes down from an upstream; Salmon sends defects up. What follows a merge belongs to Heron. The two are built and shipped apart.
+Heron, `retz8/heron`, follows what comes down from an upstream; Salmon sends findings up. What follows a merge belongs to Heron. The two are built and shipped apart.
+
+### 15. Security reports
+
+Salmon handles security reports. A security report goes to the maintainers through the repository's own security policy, never as a public issue or pull request.
 
 ## Invariants
 
 - Nothing goes out under the user's name without the user's approval.
-- What Salmon claims about a defect, it has run.
+- What Salmon claims about a finding, it has run.
 - The repository's rules come before Salmon's defaults.
 
 ## Open items
@@ -135,3 +139,5 @@ Heron, `retz8/heron`, follows what comes down from an upstream; Salmon sends def
 - Each skill's final name.
 - The format of the finding record.
 - Whether a team can share finding records.
+- Whether security reports are handled by the contribute skill or by a skill of their own.
+- The kinds of contribution and the proof each takes, checked against GitHub's Open Source Guides and the All Contributors contribution types.
