@@ -121,10 +121,6 @@ Each skill is installed on its own, as `npx skills add retz8/salmon --skill <nam
 
 Heron, `retz8/heron`, follows what comes down from an upstream; Salmon sends defects up. What follows a merge belongs to Heron. The two are built and shipped apart.
 
-### 15. Its own repository
-
-Salmon has its own repository, `retz8/salmon`, public from its first commit, under the Apache License 2.0, in the folder `salmon/` beside the other projects. The work on it runs on the daily-work harness in its own `_dev/`.
-
 ## Invariants
 
 - Nothing goes out under the user's name without the user's approval.
@@ -137,5 +133,3 @@ Salmon has its own repository, `retz8/salmon`, public from its first commit, und
 - The path of the home folder that holds profiles and finding records.
 - The formats of the profile and the finding record.
 - Whether a team can share finding records.
-- Whether the name Salmon is free on npm and as a domain.
-- How the work splits into phases.
