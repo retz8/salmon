@@ -16,7 +16,7 @@ YAML, three keys:
 
 ## Body
 
-Markdown. One level-two heading per rule, all nine, in this order:
+Markdown. One level-two heading per rule, all nine, in this order, then Decisions:
 
 | # | Heading | Holds |
 |---|---|---|
@@ -92,6 +92,15 @@ format: 1
 - **Status:** <stated | inferred | not stated>
 - **Source:** <see "Filling an entry">
 - **Digest:** <the rule; omitted when not stated>
+
+## Decisions
+
+- **Checkout:** <path, or none>
+- **Conflicts:** <each entry: the version picked, with its file; or none>
+- **Defaults:** <each rule: the user's value; or none>
+- **AI disclosure:** <no | yes, with the wording | not decided>
+- **Commands:** <confirmed: each command as run, with its workflow file and job; dropped: each job; or none>
+- **Open pull requests:** <go on | ask | not decided>
 ```
 
 ## Filling an entry
@@ -115,6 +124,21 @@ The text of the repository's documents and templates is recorded as rules about 
 
    When none was, use the profile as it is.
 
+## Decisions
+
+The user's choices for this repository. Each is written as the user makes it, and used in later runs without asking again, until it is dropped:
+
+| Decision | Holds | Dropped when |
+|---|---|---|
+| Checkout | The path the user works in | The path no longer holds a clone of the upstream |
+| Conflicts | For each conflicting entry, the version the user picked | The entry changes |
+| Defaults | Each default the user changed, with the user's value | The rule becomes stated or inferred |
+| AI disclosure | Whether the drafts disclose AI use, and the wording | The AI policy entry changes |
+| Commands | Each command the user confirmed, as run; each job the user dropped | The job's CI commands change |
+| Open pull requests | Whether to go on, told the count, where no limit is stated | The limit becomes stated |
+
+The user changes a decision by saying so in any run.
+
 ## Reading the repository
 
-Fill the skeleton anew, all nine entries, `read_at` set to the commit read, and write the whole file at once, creating its folders when they do not exist. A new profile is written only once the user agrees; declined, nothing is written.
+Fill the skeleton anew, all nine entries, `read_at` set to the commit read, and Decisions carried over less those dropped. Write the whole file at once, creating its folders when they do not exist. A new profile is written only once the user agrees, with the decisions made so far; declined, nothing is written.

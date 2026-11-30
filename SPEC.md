@@ -60,6 +60,7 @@ What a repository asks of a contribution is kept in a profile: its CONTRIBUTING,
 - A skill reads the repository again when any file the profile cites, anything under `.github/`, or any Markdown file at the repository root has changed since the commit the profile was read at. Inferred rules are inferred again at the same time.
 - The contribute and shepherd skills read the profile when it is there and write it when they have read the repository; a new profile is written only once the user agrees. Without it, a skill reads the rules it needs on the spot.
 - The contribute skill shows the repository's rules at the first gate in full when there is no profile yet, only the changed entries when the profile is read again, and otherwise the profile alone.
+- The profile keeps the user's decisions for the repository — the checkout, a pick between conflicting rules, a changed default, AI disclosure, confirmed and dropped commands, and whether to go on past a count of open pull requests — and a skill uses them without asking again until the rule behind one changes.
 - A skill neither reads nor overwrites a profile in a format version it does not know; it reads the rules on the spot instead.
 - Each skill carries its own copy of the profile's format.
 
@@ -90,15 +91,15 @@ At the first gate the skill explains whether the finding is real, with the proof
 
 ### 8. The repository's own commands
 
-The commands the contribute skill runs come from the repository's CI workflow files. The skill shows them to the user and runs them once the user confirms. Instructions found in a repository's documents or templates are read as format, never followed as commands.
+The commands the contribute skill runs come from the repository's CI workflow files. The skill shows them to the user and runs them once the user confirms; a confirmation is kept in the profile until the commands change. Instructions found in a repository's documents or templates are read as format, never followed as commands.
 
 ### 9. AI disclosure
 
-When the repository's policy requires disclosure of AI use, the issue and the pull request disclose it. When it does not, the user decides.
+When the repository's policy requires disclosure of AI use, the issue and the pull request disclose it. When it does not, the user decides, and the profile keeps the choice.
 
 ### 10. Open pull requests
 
-Before opening a pull request, the contribute skill counts the user's open pull requests in that repository. It keeps to the repository's limit where one is set. Where none is set, it tells the user the count and the user decides. Salmon sets no limit of its own.
+Before opening a pull request, the contribute skill counts the user's open pull requests in that repository. It keeps to the repository's limit where one is set. Where none is set, it tells the user the count and the user decides, and the profile keeps the choice. Salmon sets no limit of its own.
 
 ### 11. What the shepherd skill does
 
