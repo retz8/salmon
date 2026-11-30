@@ -126,7 +126,7 @@ If the user stops, the branch is left in the checkout.
 
 ## Second gate — the drafts
 
-1. Both drafts in full, as they would be posted, `{issue-number}` and `{pull-request-number}` as they are. A translation on request.
+1. Both drafts in full, as they would be posted, each in a code fence longer than any fence it holds, `{issue-number}` and `{pull-request-number}` as they are. A translation on request.
 2. The diff, and the step 1 proof without and with the change.
 3. Each check and its step 4 record.
 4. Overlapping open pull requests not reported at the first gate.
