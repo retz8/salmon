@@ -42,7 +42,7 @@ In the commands: `<owner>/<repo>` is the upstream, `<path>` the upstream checkou
    git diff --name-only <read_at> <base> -- .github ':(glob)*.md' <each file the profile cites>
    ```
 
-   A failing first command or any output from the second means reading the repository again. Reading it: the rule files at `<base>`; the CI commands from `.github/workflows/`; for inferred entries, `git log --no-merges --format=%s -n <count> <base>` for the commit format and `github.md`, "Branch naming from history". `read_at` is `git rev-parse <base>`. Then write the profile.
+   A failing first command or any output from the second means reading the repository again. Reading it: the rule files at `<base>` — CONTRIBUTING wherever it sits, the templates under `.github/`, the Markdown files at the root, and each file these point to for how a contribution is made; the CI commands from `.github/workflows/`; for inferred entries, `git log --no-merges --format=%s -n <count> <base>` for the commit format and `github.md`, "Branch naming from history". `read_at` is `git rev-parse <base>`. Then write the profile.
 4. **This run's rules.** Sort the nine rules: stated or inferred → follow it; not stated → the default below; a conflict → the user picks at the first gate.
 5. **Branch.** `git switch -c <branch> <base>`, named per Branch naming. A name changed at the first gate: `git branch -m <branch> <new-name>`.
 6. **Commands.** Show each command from the CI commands entry, set-up commands included, with its workflow file. Run none until the user confirms. A dropped command is reported as not run by choice. A test command may be narrowed to one test; show it narrowed.
