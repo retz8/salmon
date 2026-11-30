@@ -9,7 +9,6 @@ A pack of agent skills that makes it easy to file a defect or finding in someone
 ## Where things are
 
 - [`SPEC.md`](SPEC.md) is the design authority.
-- [`_dev/TODO.md`](_dev/TODO.md) holds the phases of the work.
 
 ## Building, running and testing
 

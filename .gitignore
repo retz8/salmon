@@ -1,6 +1,6 @@
-# The maintainer's own idea notes and assistant setup, kept on the maintainer's machine. The
+# The maintainer's own working area and assistant setup, kept on the maintainer's machine. The
 # instructions for any coding agent are in AGENTS.md.
-_dev/docs/(idea)*
+_dev/
 CLAUDE.md
 CLAUDE.local.md
 .claude/
