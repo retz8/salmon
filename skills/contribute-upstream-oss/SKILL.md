@@ -104,7 +104,7 @@ If the user stops, the branch is left in the checkout.
 
 ## Step 3 — Write the change
 
-1. Write the smallest change, and run the step 1 proof again with it. The step 1 output is the run without the change; if the proof has changed since, run it again without the change.
+1. Write the smallest change, and run the step 1 proof again with it; for documentation, show each changed passage beside that output. The step 1 output is the run without the change; if the proof has changed since, run it again without the change.
 2. Add the CHANGELOG entry, per CHANGELOG. Where the entry names its own pull request, write the number as `{pull-request-number}`.
 3. `git add <files>`, then `git commit -F -` with the message, per Commit format, on standard input.
 
