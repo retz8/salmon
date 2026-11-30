@@ -120,8 +120,9 @@ If the user stops, the branch is left in the checkout.
 2. Write in the repository's language: that of its README and of the issues and pull requests found in step 2.
 3. The issue carries the step 1 proof, short, and the upstream commit.
 4. The pull request names only the checks that were run.
-5. AI policy requires disclosure → both drafts disclose, as it asks. Otherwise ask the user.
-6. Issue and pull request together → the pull request refers to the issue as `{issue-number}`, per `github.md`, "Filing".
+5. A template's checkbox that speaks for the user — a signed CLA, a guide read, a sample run — is left unticked for the user.
+6. AI policy requires disclosure → both drafts disclose, as it asks. Otherwise ask the user.
+7. Issue and pull request together → the pull request refers to the issue as `{issue-number}`, per `github.md`, "Filing".
 
 ## Second gate — the drafts
 
