@@ -51,10 +51,10 @@ The first fails → stop and tell the user. The second is `<login>`, the third `
 The head branches of merged pull requests opened from forks:
 
 ```
-gh pr list --repo <owner>/<repo> --state merged --limit <count> --json headRefName,isCrossRepository --jq '[.[] | select(.isCrossRepository) | .headRefName]'
+gh pr list --repo <owner>/<repo> --state merged --limit 100 --json headRefName,isCrossRepository --jq '[.[] | select(.isCrossRepository) | .headRefName]'
 ```
 
-The entry's Source records `<count>`.
+The entry's Source records how many of the 100 were opened from forks.
 
 ## Counting the user's open pull requests
 

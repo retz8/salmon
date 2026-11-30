@@ -97,7 +97,7 @@ format: 1
 ## Filling an entry
 
 1. **A file at `read_at` states the rule** → Status `stated`; Source: each file's path from the repository root; Digest: the rule, briefly. When two files disagree, the Digest begins `Conflict:` and gives each version with its file.
-2. **Otherwise, when the rule can be inferred** (all but the open-pull-request limit) **and history shows one consistent convention** → Status `inferred`; Source: the kind of item read, how they were chosen and their number; Digest: the convention.
+2. **Otherwise, when the rule can be inferred** (all but the open-pull-request limit) **and at least 90% of the items read follow one convention** → Status `inferred`; Source: the kind of item read, how they were chosen and their number; Digest: the convention.
    - Commit format: the default branch's commit subjects.
    - Branch naming: the head branches of merged pull requests opened from forks.
 3. **Otherwise** → Status `not stated`; Source: the history read, or empty when none was; no Digest.
