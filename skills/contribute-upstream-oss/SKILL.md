@@ -45,7 +45,7 @@ In the commands: `<owner>/<repo>` is the upstream, `<path>` the upstream checkou
    A failing first command or any output from the second means reading the repository again. Reading it: the rule files at `<base>` — CONTRIBUTING wherever it sits, the templates under `.github/`, the Markdown files at the root, and each file these point to for how a contribution is made; the CI commands from `.github/workflows/`; for inferred entries, `git log --no-merges --format=%s -n <count> <base>` for the commit format and `github.md`, "Branch naming from history". `read_at` is `git rev-parse <base>`. Then write the profile.
 4. **This run's rules.** Sort the nine rules: stated or inferred → follow it; not stated → the default below; a conflict → the user picks at the first gate.
 5. **Branch.** `git switch -c <branch> <base>`, named per Branch naming. A name changed at the first gate: `git branch -m <branch> <new-name>`.
-6. **Commands.** Show each command from the CI commands entry, set-up commands included, with its workflow file. Run none until the user confirms. A dropped command is reported as not run by choice. A test command may be narrowed to one test; show it narrowed.
+6. **Commands.** Show the commands of each job in the CI commands entry that the files the finding sits in would trigger, set-up commands included, with its workflow file. Run none until the user confirms. A dropped command is reported as not run by choice. A test command may be narrowed to one test; show it narrowed.
 
 ### Defaults for a rule that is not stated
 
@@ -112,7 +112,7 @@ If the user stops, the branch is left in the checkout.
 
 1. Run each confirmed command. Record each as passed, failed, could not run (with why) or not run by choice.
 2. A failed check: run it on `<base>` (`git switch --detach <base>`, then `git switch <branch>`). Failing there too, it is reported as already failing; otherwise fix the change, commit and run it again.
-3. `git diff --name-only <base>...HEAD`, compared again with open pull requests' files.
+3. `git diff --name-only <base>...HEAD`, compared again with open pull requests' files. A job these files trigger that set-up 6 did not show: show its commands, and run them once the user confirms.
 
 ## Step 5 — Draft
 

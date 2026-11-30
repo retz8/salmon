@@ -23,7 +23,7 @@ Markdown. One level-two heading per rule, all nine, in this order:
 | 1 | Contributing | What CONTRIBUTING asks that the other sections do not cover |
 | 2 | Templates | The paths of the issue and pull-request templates; never summarised |
 | 3 | CLA | Whether a contributor license agreement is required, and how it is signed |
-| 4 | CI commands | Each command the CI workflows run, with its workflow file; only from the workflow files |
+| 4 | CI commands | Each job the CI workflows run on a pull request: its workflow file, the paths that trigger it, and its commands, those of the local actions it uses included; only from the workflow files |
 | 5 | CHANGELOG | Whether a change needs an entry, and its convention |
 | 6 | Commit format | The form of commit messages |
 | 7 | Branch naming | The form of a contribution's branch name |
