@@ -111,7 +111,7 @@ If the user stops, the branch is left in the checkout.
 ## Step 4 — Run the CI checks
 
 1. Run each confirmed command. Record each as passed, failed, could not run (with why) or not run by choice.
-2. A failed check: run it on `<base>` (`git switch --detach <base>`, then `git switch <branch>`). Failing there too, it is reported as already failing; otherwise fix the change, commit and run it again.
+2. A failed check: run it on `<base>` (`git switch --detach <base>`, then `git switch <branch>`). Failing there too, it is reported as already failing, with the files it fails on and whether git tracks them; otherwise fix the change, commit and run it again.
 3. `git diff --name-only <base>...HEAD`, compared again with open pull requests' files. A job these files trigger that set-up 6 did not show: show its commands, and run them once the user confirms.
 
 ## Step 5 — Draft
