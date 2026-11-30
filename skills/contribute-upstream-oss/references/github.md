@@ -102,6 +102,9 @@ Only the items of the list approved at the third gate, in its order. Titles and 
    gh pr create --repo <owner>/<repo> --base <default-branch> --head <head> --title "<approved title>" --body-file -
    ```
 
+   It prints the pull request's URL; the number is its last part.
+5. When the CHANGELOG entry holds `{pull-request-number}`: replace it with that number, nothing else, then `git commit -a -F -` with the message per Commit format, and `git push <push-remote> <branch>`.
+
 ## When a step fails
 
 Stop at the first failure. Tell the user what was posted, with links; what failed, with the error; and what was not done. Going on needs a new approval.

@@ -105,7 +105,7 @@ If the user stops, the branch is left in the checkout.
 ## Step 3 — Write the change
 
 1. Write the smallest change, and run the step 1 proof again with it. The step 1 output is the run without the change; if the proof has changed since, run it again without the change.
-2. Add the CHANGELOG entry, per CHANGELOG.
+2. Add the CHANGELOG entry, per CHANGELOG. Where the entry names its own pull request, write the number as `{pull-request-number}`.
 3. `git add <files>`, then `git commit -F -` with the message, per Commit format, on standard input.
 
 ## Step 4 — Run the CI checks
@@ -125,7 +125,7 @@ If the user stops, the branch is left in the checkout.
 
 ## Second gate — the drafts
 
-1. Both drafts in full, as they would be posted, `{issue-number}` as it is. A translation on request.
+1. Both drafts in full, as they would be posted, `{issue-number}` and `{pull-request-number}` as they are. A translation on request.
 2. The diff, and the step 1 proof without and with the change.
 3. Each check and its step 4 record.
 4. Overlapping open pull requests not reported at the first gate.
@@ -139,6 +139,6 @@ The text the user last approves is posted word for word. A change after approval
 
 ### Third gate — before anything is posted
 
-The list, in order: create the fork, when needed; push `<branch>`; open the issue; fill in `{issue-number}`; open the pull request. One approval covers exactly this list.
+The list, in order: create the fork, when needed; push `<branch>`; open the issue; fill in `{issue-number}`; open the pull request; when the CHANGELOG entry holds `{pull-request-number}`, fill it in, commit and push `<branch>` again. One approval covers exactly this list.
 
 Then `github.md`, "Filing" and "When a step fails", and give the user each posted item's link.
