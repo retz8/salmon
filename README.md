@@ -2,9 +2,11 @@
   <img src="assets/salmon.svg" alt="Salmon" width="200">
 </p>
 
-# Salmon
+<h1 align="center">Salmon</h1>
 
-A pack of agent skills that makes it easy to take a finding to an open-source project — a defect, a feature, documentation, tests, performance or any other change, or a security report — in a form its maintainers will accept.
+<p align="center">
+  A pack of agent skills that makes it easy to take a finding to an open-source project — a defect, a feature, documentation, tests, performance or any other change, or a security report — in a form its maintainers will accept.
+</p>
 
 ## Status
 
