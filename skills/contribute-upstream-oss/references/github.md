@@ -1,95 +1,107 @@
 # GitHub steps
 
-The contribute skill's steps that talk to GitHub, through the `gh` command-line tool and `git`. In the commands below, `<owner>/<repo>` is the upstream, `<login>` is the user's GitHub login and `<n>` is an issue, pull-request or discussion number.
+`<owner>/<repo>` is the upstream, `<login>` the user's GitHub login, `<n>` an issue, pull-request or discussion number, `<remote>` the checkout's remote for the upstream and `<branch>` the working branch.
 
 ## Before the run
 
-- Check that `gh` is installed and logged in: `gh auth status`. When it is not, stop and tell the user.
-- Find the user's login: `gh api user --jq .login`.
-- Find the upstream's default branch: `gh repo view <owner>/<repo> --json defaultBranchRef --jq .defaultBranchRef.name`.
+```
+gh auth status
+gh api user --jq .login
+gh repo view <owner>/<repo> --json defaultBranchRef --jq .defaultBranchRef.name
+```
+
+The first fails → stop and tell the user. The second is `<login>`, the third `<default-branch>`.
 
 ## Searching for existing work
 
-Search issues and pull requests, open and closed, several times, with terms built from the defect — its error message, its function or symbol names, its file paths:
+1. Search once per term — the error message, each function or symbol name, each file path — open and closed:
 
-```
-gh search issues --repo <owner>/<repo> --include-prs --json number,title,state,isPullRequest,url "<terms>"
-```
+   ```
+   gh search issues --repo <owner>/<repo> --include-prs --json number,title,state,isPullRequest,url "<term>"
+   ```
 
-For each item found, read its state and, for an issue closed, its reason, with the comments:
+2. Read each item found:
 
-```
-gh issue view <n> --repo <owner>/<repo> --json title,state,stateReason,body,comments,url
-gh pr view <n> --repo <owner>/<repo> --json title,state,mergedAt,body,comments,reviews,files,url
-```
+   ```
+   gh issue view <n> --repo <owner>/<repo> --json title,state,stateReason,body,comments,url
+   gh pr view <n> --repo <owner>/<repo> --json title,state,mergedAt,body,comments,reviews,files,url
+   ```
 
-List the open pull requests with their changed files, and compare each one's files with the files the fix touches:
+3. Discussions, when this prints `true`:
 
-```
-gh pr list --repo <owner>/<repo> --state open --limit 1000 --json number,title,author,files,url
-```
+   ```
+   gh repo view <owner>/<repo> --json hasDiscussionsEnabled --jq .hasDiscussionsEnabled
+   ```
 
-Where the repository has Discussions turned on — `gh repo view <owner>/<repo> --json hasDiscussionsEnabled` — search them with the same terms:
+   search them with the same terms:
 
-```
-gh api graphql -f query='query($q: String!) { search(type: DISCUSSION, query: $q, first: 100) { nodes { ... on Discussion { number title url closed comments(first: 100) { nodes { author { login } authorAssociation body } } } } } }' -f q='repo:<owner>/<repo> <terms>'
-```
+   ```
+   gh api graphql -f query='query($q: String!) { search(type: DISCUSSION, query: $q, first: 100) { nodes { ... on Discussion { number title url closed comments(first: 100) { nodes { author { login } authorAssociation body } } } } } }' -f q='repo:<owner>/<repo> <term>'
+   ```
 
-On every item found, the comments and reviews whose `authorAssociation` is `OWNER`, `MEMBER` or `COLLABORATOR` are the maintainers' stated directions.
+4. Maintainers' stated directions: on every item, the comments and reviews whose `authorAssociation` is `OWNER`, `MEMBER` or `COLLABORATOR`.
+5. Open pull requests' files, to compare with the change's files:
+
+   ```
+   gh pr list --repo <owner>/<repo> --state open --limit 1000 --json number,title,url,files --jq '.[] | {number, title, url, files: [.files[].path]}'
+   ```
 
 ## Branch naming from history
 
-When the profile's Branch naming entry is inferred, read the head branches of merged pull requests opened from forks, and keep those whose `isCrossRepository` is `true`:
+The head branches of merged pull requests opened from forks:
 
 ```
-gh pr list --repo <owner>/<repo> --state merged --limit <count> --json number,headRefName,isCrossRepository
+gh pr list --repo <owner>/<repo> --state merged --limit <count> --json headRefName,isCrossRepository --jq '[.[] | select(.isCrossRepository) | .headRefName]'
 ```
 
-`<count>` is the number of pull requests read; the entry's Source records it.
+The entry's Source records `<count>`.
 
 ## Counting the user's open pull requests
 
 ```
-gh pr list --repo <owner>/<repo> --state open --author @me --json number,title,isDraft,url
+gh pr list --repo <owner>/<repo> --state open --author @me --limit 1000 --json isDraft --jq '{open: length, drafts: map(select(.isDraft)) | length}'
 ```
 
-Tell the user the count and how many of them are drafts. Compare it with the profile's open-pull-request limit as the repository words it: drafts are left out of the count only where the repository's text leaves them out.
+Tell the user both numbers. Against the limit, drafts are left out only where the repository's text leaves them out.
 
 ## The fork
 
-The branch is always pushed to the user's fork, whether or not the user has write access to the upstream. Find an existing fork by its parent, whatever its name:
+1. `gh repo view <owner>/<repo> --json owner --jq .owner.login`. When it is `<login>`, the branch is pushed to the upstream: `<push-remote>` is `<remote>`, `<head>` is `<branch>`. Stop here.
+2. Otherwise the branch is pushed to the user's fork, found by its parent:
 
-```
-gh repo list <login> --fork --limit 1000 --json nameWithOwner,parent --jq '.[] | select(.parent.owner.login == "<owner>" and .parent.name == "<repo>") | .nameWithOwner'
-```
+   ```
+   gh repo list <login> --fork --limit 1000 --json nameWithOwner,parent --jq '.[] | select(.parent.owner.login == "<owner>" and .parent.name == "<repo>") | .nameWithOwner'
+   ```
 
-When there is none, creating one is an item on the third gate's list. From the upstream checkout:
+   `<head>` is `<login>:<branch>`.
+3. A fork found: `<push-remote>` is the checkout's remote for it in `git remote -v`; when there is none, `git remote add fork https://github.com/<fork>.git`, and `<push-remote>` is `fork`.
+4. No fork: creating it is an item on the third gate's list. In the checkout:
 
-```
-gh repo fork --remote --remote-name <fork-remote>
-```
+   ```
+   gh repo fork --remote --remote-name fork
+   ```
 
-When the fork exists but the checkout has no remote for it, add one: `git remote add <fork-remote> https://github.com/<fork-owner>/<fork-name>.git`.
+   `<push-remote>` is `fork`.
 
 ## Filing
 
-These steps run only as items of the list the user approved at the third gate, in that list's order. The title and body passed are the approved text, word for word; the body goes in on standard input.
+Only the items of the list approved at the third gate, in its order. Titles and bodies are the approved text, word for word; bodies go in on standard input.
 
-1. Push the branch to the fork: `git push <fork-remote> <branch>`.
-2. Open the issue:
+1. `git push <push-remote> <branch>`
+2. The issue:
 
    ```
    gh issue create --repo <owner>/<repo> --title "<approved title>" --body-file -
    ```
 
-   Its output is the issue's URL, which ends in its number.
-3. When an issue and a pull request are filed together, the approved pull-request draft holds one placeholder, `{issue-number}`, shown as such at the second and third gates. Replace it with the number of the issue just opened. Nothing else in the text changes. The reference's form follows the repository's pull-request template or CONTRIBUTING; where they say nothing, it is a closing keyword, as in `Fixes #<n>`.
-4. Open the pull request:
+   It prints the issue's URL; the number is its last part.
+3. In the pull-request body, replace `{issue-number}` with that number. Nothing else changes. Its form follows the pull-request template or CONTRIBUTING; where they say nothing, `Fixes #{issue-number}`.
+4. The pull request:
 
    ```
-   gh pr create --repo <owner>/<repo> --base <default-branch> --head <fork-owner>:<branch> --title "<approved title>" --body-file -
+   gh pr create --repo <owner>/<repo> --base <default-branch> --head <head> --title "<approved title>" --body-file -
    ```
 
 ## When a step fails
 
-At the first failure, stop. Tell the user what was posted, with its links; what failed, with the error; and what was not done. Carrying on, even with the remaining items unchanged, needs a new approval.
+Stop at the first failure. Tell the user what was posted, with links; what failed, with the error; and what was not done. Going on needs a new approval.
