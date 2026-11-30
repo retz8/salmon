@@ -52,18 +52,21 @@ Each skill works when installed alone, and each is worth installing alone. A ski
 
 ### 4. The repository profile
 
-What a repository asks of a contribution is kept in a profile: its CONTRIBUTING, its issue and pull-request templates, its CLA, the commands its CI runs, its CHANGELOG convention, its commit format, its AI policy and its limits on open pull requests. The profile is a file, not a skill.
+What a repository asks of a contribution is kept in a profile: its CONTRIBUTING, its issue and pull-request templates, its CLA, the commands its CI runs, its CHANGELOG convention, its commit format, its branch naming, its AI policy and its limits on open pull requests. The profile is a file, not a skill.
 
-- There is one profile per upstream repository, in the user's home folder, at a path no single agent owns. It serves every project of the user's that meets that upstream.
-- The profile records the upstream commit it was read at. A skill reads the repository again when its CONTRIBUTING or CI workflows have changed since.
+- There is one profile per upstream repository, at `~/.salmon/<host>/<owner>/<repo>/profile.md`. It serves every project of the user's that meets that upstream.
+- The profile is Markdown with YAML frontmatter. The frontmatter records the upstream, the upstream commit the profile was read at and the profile format's version. The body holds a digest of each rule, or says the rule is not stated; templates are recorded by path.
+- Each digest is marked stated, with the file it came from, or inferred from the repository's history where the repository states nothing. A stated rule wins over an inferred one.
+- A skill reads the repository again when any file the profile cites, anything under `.github/`, or any Markdown file at the repository root has changed since the commit the profile was read at. Inferred rules are inferred again at the same time.
 - The contribute and shepherd skills read the profile when it is there and write it when they have read the repository. Without it, a skill reads the rules it needs on the spot.
+- A skill neither reads nor overwrites a profile in a format version it does not know; it reads the rules on the spot instead.
 - Each skill carries its own copy of the profile's format.
 
 ### 5. The finding record
 
 `record-finding` records a finding not yet filed: the defect, its reproduction, the upstream commit it was seen at, its status and its links.
 
-- Records are kept in the user's home folder, by upstream repository. Salmon never writes into the user's project.
+- Records are kept in `~/.salmon/`, by upstream repository. Salmon never writes into the user's project.
 - Local workarounds are not Salmon's concern.
 - The contribute and shepherd skills update a finding's record without being asked. Filing records the issue and pull-request links and sets the status to in review. A merged pull request sets merged. A pull request closed without merging, or an issue closed as a duplicate or not planned, sets closed, with the reason.
 - A finding is matched to its record by its issue and pull-request links. When there is no record, the update is skipped.
@@ -130,6 +133,5 @@ Heron, `retz8/heron`, follows what comes down from an upstream; Salmon sends def
 ## Open items
 
 - Each skill's final name.
-- The path of the home folder that holds profiles and finding records.
-- The formats of the profile and the finding record.
+- The format of the finding record.
 - Whether a team can share finding records.
