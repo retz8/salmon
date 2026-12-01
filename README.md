@@ -15,7 +15,7 @@ Early, and not released.
 | Skill | What it does | Status |
 |---|---|---|
 | contribute ([`contribute-upstream-oss`](skills/contribute-upstream-oss/SKILL.md), working name) | Shows the finding, writes the change and its test, runs the repository's CI checks, drafts the issue and the pull request, and files them after the user approves at three gates | Built for GitHub; run on real findings with every run stopped before anything was posted |
-| shepherd | Follows the user's open pull requests through review and CI | Not built |
+| shepherd | Follows the user's open issues, pull requests and discussions through replies, review and CI | Not built |
 | record-finding | Keeps a record of findings not yet filed | Not built |
 
 Security reports, sent through the repository's own security policy, are not handled yet; the contribute skill stops when a finding looks like a vulnerability.

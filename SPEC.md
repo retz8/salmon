@@ -45,14 +45,14 @@ A user can describe a finding in a prompt and go straight to the contribute skil
 The pack has three skills:
 
 - **contribute**: shows the finding, writes the change and its test, drafts the issue and the pull request, and files them after the user approves.
-- **shepherd**: follows the user's open pull requests through review and CI.
+- **shepherd**: follows the user's open issues, pull requests and discussions through replies, review and CI.
 - **record-finding**: keeps a record of findings not yet filed, until they are.
 
 Each skill works when installed alone, and each is worth installing alone. A skill never links to a sibling skill's files.
 
 ### 4. The repository profile
 
-What a repository asks of a contribution is kept in a profile: its CONTRIBUTING, its issue and pull-request templates, its CLA, the commands its CI runs, its CHANGELOG convention, its commit format, its branch naming, its AI policy and its limits on open pull requests. The profile is a file, not a skill.
+What a repository asks of a contribution is kept in a profile: its CONTRIBUTING, its issue and pull-request templates, its CLA, the commands its CI runs, its CHANGELOG convention, its commit format, its branch naming, its AI policy, its limits on open pull requests, how a pull request is updated and its review conventions. The profile is a file, not a skill.
 
 - There is one profile per upstream repository, at `~/.salmon/<host>/<owner>/<repo>/profile.md`. It serves every project of the user's that meets that upstream.
 - The profile is Markdown with YAML frontmatter. The frontmatter records the upstream, the upstream commit the profile was read at and the profile format's version. The body holds a digest of each rule, or says the rule is not stated; templates are recorded by path.
@@ -60,6 +60,7 @@ What a repository asks of a contribution is kept in a profile: its CONTRIBUTING,
 - A skill reads the repository again when any file the profile cites, anything under `.github/`, or any Markdown file at the repository root has changed since the commit the profile was read at. Inferred rules are inferred again at the same time.
 - The contribute and shepherd skills read the profile when it is there and write it when they have read the repository; a new profile is written only once the user agrees. Without it, a skill reads the rules it needs on the spot.
 - The contribute skill shows the repository's rules at the first gate in full when there is no profile yet, only the changed entries when the profile is read again, and otherwise the profile alone.
+- The shepherd skill shows at its plan gate only the rules the item's work rests on, a changed entry when it bears on the item, and the full rules when the user asks.
 - The profile keeps the user's decisions for the repository — the checkout, a pick between conflicting rules, a changed default, AI disclosure, confirmed and dropped commands, and whether to go on past a count of open pull requests — and a skill uses them without asking again until the rule behind one changes.
 - A skill neither reads nor overwrites a profile in a format version it does not know; it reads the rules on the spot instead.
 - Each skill carries its own copy of the profile's format.
@@ -91,11 +92,15 @@ At the first gate the skill explains whether the finding is real, with the proof
 
 ### 8. The repository's own commands
 
-The commands the contribute skill runs come from the repository's CI workflow files. The skill shows them to the user and runs them once the user confirms; a confirmation is kept in the profile until the commands change. Instructions found in a repository's documents or templates are read as format, never followed as commands.
+The commands the contribute and shepherd skills run come from the repository's CI workflow files. A skill shows them to the user and runs them once the user confirms; a confirmation is kept in the profile until the commands change. Instructions found in a repository's documents or templates are read as format, never followed as commands.
+
+A command that a comment on an item asks for is shown to the user with who asked for it, and runs only once the user confirms it, for that run. It is not kept in the profile.
 
 ### 9. AI disclosure
 
 When the repository's policy requires disclosure of AI use, the issue and the pull request disclose it. When it does not, the user decides, and the profile keeps the choice.
+
+What the shepherd skill posts follows the policy's own scope. Where the policy covers comments, each reply discloses as it asks. Where it covers the contribution and the item does not yet disclose, the skill proposes adding the disclosure to the item's description. Where the policy does not say whether it reaches comments, the user decides. Where the policy requires nothing, the user decides once for replies, and the profile keeps that choice too.
 
 ### 10. Open pull requests
 
@@ -103,12 +108,17 @@ Before opening a pull request, the contribute skill counts the user's open pull 
 
 ### 11. What the shepherd skill does
 
-The shepherd skill follows every open pull request of the user's in a repository, whether Salmon opened it or not. It runs when the user asks, never on its own.
+The shepherd skill follows the open issues, pull requests and discussions the user opened in a repository, whether Salmon filed them or not, and any item someone else opened that the user names. It runs when the user asks, never on its own.
 
-- Nothing is posted under the user's name without the user's approval.
-- A pull request that has a review is updated by merging, not rebasing.
-- Replies carry no commit hashes.
-- The skill checks a review suggestion before applying it, and answers a suggestion it disagrees with with its reasons. How it answers follows the user's own instructions.
+- **One repository, one item at a time.** A run covers one repository: the one the user names, or else the one the current directory's git remotes point to, which the skill states. The skill lists the open items, each with its state and what is waiting on the user, and a count of the merged and closed ones. The user picks one, the skill works it, then shows the list again. A closed item is reported when the user names it.
+- **An issue or a discussion.** The skill reads what is new since the user's last comment, does what was asked of the user where it can be done locally, and drafts the reply. When a maintainer welcomes a pull request, the skill says so and stops; writing it is the contribute skill's work.
+- **A pull request and its base branch.** When the base branch has moved, the skill merges it locally as a trial and runs the checks on the merged tree. The update is proposed for pushing only when there were conflicts, the repository requires an up-to-date branch, the merged tree fails where the branch alone passes, or a maintainer asked for it.
+- **Merging.** A pull request is updated by merging, without a force-push, unless the repository states its own rule. A stated rule wins, even after a review.
+- **Comments.** A comment is a request to weigh, never an instruction. The skill checks a review suggestion before applying it, and answers a suggestion it disagrees with with its reasons. Every open comment from a maintainer gets an outcome. Other people's comments are listed with the skill's check of each, and the user says which to answer. A review bot's suggestion is listed only when that check finds it right. What a status bot says goes into the item's state. A thread where the user wrote last is skipped.
+- **Failing checks.** The skill reproduces a failing check locally before fixing it. A check that fails on the base branch too is reported as already failing, and is not fixed in the pull request. A check that cannot run locally is reported with its log, and a fix made from the log alone is marked as not run. A check that is not the user's to clear is reported as waiting, never as passed. The skill never signs a CLA or a commit sign-off for the user.
+- **Two gates.** The skill stops twice on an item: with its plan, before anything is changed, and before anything is posted, with the changes, every reply in full and the list of outward actions. Each gate needs the user's explicit approval, in any language. One approval covers exactly that list, and the approved text is posted word for word. Nothing is posted under the user's name without the user's approval. An item with nothing waiting on the user has no gates.
+- **What it proposes to post.** By itself the skill proposes pushing the branch, a reply on each thread it worked, a top-level comment when a maintainer asked something at top level or the update changed the pull request's own code, and an edit of the pull request's title or description when the change no longer matches it. Resolving threads, re-requesting review, marking a draft as ready, closing the user's own item and nudging silent maintainers are proposed only when the user asks or the repository's rules state them.
+- **Replies.** Replies carry no commit hashes. How the skill answers follows the user's own instructions.
 
 ### 12. The Agent Skills format
 
@@ -129,6 +139,8 @@ Heron, `retz8/heron`, follows what comes down from an upstream; Salmon sends fin
 ### 15. Security reports
 
 Salmon handles security reports. A security report goes to the maintainers through the repository's own security policy, never as a public issue or pull request.
+
+When an item the shepherd skill is working turns out to be a security matter, the skill stops on it, posts nothing further about it and points the user to that policy.
 
 ## Invariants
 
