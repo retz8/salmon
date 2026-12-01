@@ -43,8 +43,8 @@ In the commands: `<owner>/<repo>` is the upstream, `<path>` the upstream checkou
    git diff --name-only <read_at> <base> -- .github ':(glob)*.md' <each file the profile cites>
    ```
 
-   A failing first command or any output from the second means reading the repository again. Reading it: the rule files at `<base>` — CONTRIBUTING wherever it sits, the templates under `.github/`, the Markdown files at the root, and each file these point to for how a contribution is made; the CI commands from `.github/workflows/`; for inferred entries, `git log --no-merges --format=%s -n 100 <base>` for the commit format and `github.md`, "Branch naming from history". `read_at` is `git rev-parse <base>`. A profile already there is rewritten; a new one is written only once the user agrees at the first gate.
-4. **This run's rules.** Sort the nine rules: stated or inferred → follow it; not stated → the user's value in Decisions, or the default below; a conflict → the pick in Decisions, or the user picks at the first gate.
+   A profile in format `1`, a failing first command or any output from the second means reading the repository again. Reading it: the rule files at `<base>` — CONTRIBUTING wherever it sits, the templates under `.github/`, the Markdown files at the root, and each file these point to for how a contribution is made, a document outside the repository included; the CI commands from `.github/workflows/`; a stale or auto-close rule from the workflow files or a bot's configuration file; for inferred entries, `git log --no-merges --format=%s -n 100 <base>` for the commit format and `github.md`, "Branch naming from history". `read_at` is `git rev-parse <base>`. A profile already there is rewritten; a new one is written only once the user agrees at the first gate.
+4. **This run's rules.** The run follows the first nine of the profile's ten rules. Updates and review is filled and shown with the rest, and this skill acts on none of it. An entry of the nine whose Source holds an outside document is checked first, per `profile-format.md`, "An entry from an outside document". Then sort the nine: stated or inferred → follow it; not stated → the user's value in Decisions, or the default below; a conflict → the pick in Decisions, or the user picks at the first gate.
 5. **Branch.** `git switch -c <branch> <base>`, named per Branch naming. A name changed at the first gate: `git branch -m <branch> <new-name>`.
 6. **Commands.** Show the commands of each job in the CI commands entry that the files the finding sits in would trigger, set-up commands included, with its workflow file. A command Decisions holds as confirmed runs; any other runs only once the user confirms. A dropped job is reported as not run by choice. A test command may be narrowed to one test; show it narrowed.
 
@@ -60,7 +60,7 @@ In the commands: `<owner>/<repo>` is the upstream, `<path>` the upstream checkou
 | Commit format | A short imperative subject line; a body where the change needs explaining |
 | Branch naming | `<type>/<short-description>`, `<type>` by kind: `fix`, `feat`, `docs`, `test`, `perf`, `refactor`, `build`, `ci` or `chore` |
 
-The AI policy and the open-pull-request limit have no default: where the repository states none, the user decides.
+The AI policy and the open-pull-request limit have no default: where the repository states none, the user decides. Updates and review has none either: this skill does not act on it.
 
 ## Step 1 — Show the finding
 
@@ -97,8 +97,8 @@ The AI policy and the open-pull-request limit have no default: where the reposit
 2. Existing work: each issue, pull request and discussion found, with its state and closed reason; maintainers' stated directions; open pull requests overlapping the proposed change's files.
 3. The mechanism: for a defect, why it happens, at the lines that cause it; otherwise, the code or files involved.
 4. The proposed change and its files.
-5. This run's rules. No profile yet: every rule, each default in use for the user to change, and a required CLA with how it is signed; then ask to record them in a new profile. A profile read again: the entries that changed. Otherwise: the profile's path and `read_at`.
-6. Always: each conflict without a pick in Decisions, with both versions and their files, for the user to pick; the branch name. Never sign, accept or post a CLA sign-off for the user.
+5. This run's rules. No profile yet: every rule, Updates and review among them, each default in use for the user to change, and a required CLA with how it is signed; then ask to record them in a new profile. A profile read again: the entries that changed. Otherwise: the profile's path and `read_at`.
+6. Always: each conflict in the nine rules without a pick in Decisions, with both versions and their files, for the user to pick; each outside document that could not be reached, with the entry that rests on it and the date it was last read; the branch name. Never sign, accept or post a CLA sign-off for the user.
 7. The route: issue, pull request, both, or stop, and why.
 
 If the user stops, the branch is left in the checkout.
@@ -124,7 +124,7 @@ A route without a pull request goes from the first gate to step 5.
 3. The issue carries the step 1 proof, short, and the upstream commit.
 4. The pull request names only the checks that were run.
 5. A template's checkbox that speaks for the user — a signed CLA, a guide read, a sample run — is left unticked for the user.
-6. AI policy requires disclosure → both drafts disclose, as it asks. Otherwise the Decisions AI disclosure, or ask the user.
+6. AI policy requires disclosure → both drafts disclose, as it asks. Otherwise the drafts part of the Decisions AI disclosure, or ask the user.
 7. Issue and pull request together → the pull request refers to the issue as `{issue-number}`, per `github.md`, "Filing".
 
 ## Second gate — the drafts

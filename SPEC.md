@@ -57,6 +57,7 @@ What a repository asks of a contribution is kept in a profile: its CONTRIBUTING,
 - There is one profile per upstream repository, at `~/.salmon/<host>/<owner>/<repo>/profile.md`. It serves every project of the user's that meets that upstream.
 - The profile is Markdown with YAML frontmatter. The frontmatter records the upstream, the upstream commit the profile was read at and the profile format's version. The body holds a digest of each rule, or says the rule is not stated; templates are recorded by path.
 - Each digest is marked stated, with the file it came from, or inferred from the repository's history where the repository states nothing. A stated rule wins over an inferred one.
+- A stated digest may come from a document outside the repository that the repository points to for how a contribution is made. Such an entry is checked against that document whenever a run rests on it.
 - A skill reads the repository again when any file the profile cites, anything under `.github/`, or any Markdown file at the repository root has changed since the commit the profile was read at. Inferred rules are inferred again at the same time.
 - The contribute and shepherd skills read the profile when it is there and write it when they have read the repository; a new profile is written only once the user agrees. Without it, a skill reads the rules it needs on the spot.
 - The contribute skill shows the repository's rules at the first gate in full when there is no profile yet, only the changed entries when the profile is read again, and otherwise the profile alone.
@@ -100,7 +101,7 @@ A command that a comment on an item asks for is shown to the user with who asked
 
 When the repository's policy requires disclosure of AI use, the issue and the pull request disclose it. When it does not, the user decides, and the profile keeps the choice.
 
-What the shepherd skill posts follows the policy's own scope. Where the policy covers comments, each reply discloses as it asks. Where it covers the contribution and the item does not yet disclose, the skill proposes adding the disclosure to the item's description. Where the policy does not say whether it reaches comments, the user decides. Where the policy requires nothing, the user decides once for replies, and the profile keeps that choice too.
+What the shepherd skill posts follows the policy's own scope. Where the policy covers comments, each reply discloses as it asks. Where it covers the contribution and the item does not yet disclose, the skill proposes adding the disclosure to the item's description. Where the policy does not say whether it reaches comments, the user decides, and the profile keeps the choice. Where the policy requires nothing, the user decides once for replies, and the profile keeps that choice too.
 
 ### 10. Open pull requests
 
