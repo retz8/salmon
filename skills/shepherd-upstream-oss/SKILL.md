@@ -7,7 +7,7 @@ compatibility: Needs git and the GitHub command-line tool gh, logged in. Support
 
 # Shepherd open items upstream
 
-One repository per run: list the items, the user picks one, work it, list again.
+One repository per run: list the items, the user picks one, work it, list again. When several items need the same work, such as the same update against the base, you may suggest working them together: one plan gate and one posting gate cover them, each item in its own part.
 
 In the commands: `<owner>/<repo>` is the upstream, `<n>` the item, `<path>` the upstream checkout, `<remote>` the checkout's remote for the upstream, `<default-branch>` the repository's default branch, `<base>` the pull request's base branch and `<branch>` its local branch.
 
