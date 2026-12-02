@@ -78,7 +78,7 @@ An item the user names that someone else opened is read as below, by its number.
 gh api repos/<owner>/<repo>/issues/<n>/timeline --paginate
 ```
 
-The user's last comment is the latest `commented`, `reviewed` or `line-commented` entry by `<login>`. What is new is every entry after it: comments, reviews, `labeled`, `unlabeled`, `closed`, `reopened`, `committed` and the rest. The latest entry by a maintainer gives how long the maintainers have been silent.
+The user's last comment is the latest of: a `commented` or `reviewed` entry by `<login>`, a `line-commented` entry holding a comment by `<login>`, and, on a pull request, a comment by `<login>` in its review threads (below). What is new is every entry after it — comments, reviews, `labeled`, `unlabeled`, `closed`, `reopened`, `committed` and the rest — and every review-thread comment after it. The latest entry or review-thread comment by a maintainer gives how long the maintainers have been silent.
 
 ### An issue
 
