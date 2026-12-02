@@ -140,11 +140,13 @@ Check each requested change and each review bot's suggestion against the code. D
 
 ### Plan gate — before anything is changed
 
+Name a rule in a few words beside the step it drives.
+
 1. What is new.
 2. The trial merge's result, each conflict and its resolution, whether the update is proposed and why, each failing check and its group. No stated update rule and merge methods other than squash allowed → say the user can ask for a rebase.
 3. Each comment's outcome or check, per step 1.
 4. Each command from a comment, with who asked, and each composed command, with its request — to confirm.
-5. The rules the work rests on; a changed entry that bears on the item; each unpicked conflict, both versions with their files; each unreachable outside document, with its last date; the stale deadline; a CHANGELOG entry required and missing. The full rules on request.
+5. A changed entry that bears on the item; each unpicked conflict, both versions with their files; each unreachable outside document, with its last date; the stale deadline; a CHANGELOG entry required and missing. The full rules on request.
 6. A branch to rewrite — a stated rebase, amend or squash, or the user's rebase — with its rule or request. A stated Force-push line forbidding it is a conflict; the user picks.
 7. AI disclosure, only when the user decides it, per "AI policy".
 8. The repository read with no profile yet → ask once per run to record a new profile.
