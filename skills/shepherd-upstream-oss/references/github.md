@@ -212,6 +212,18 @@ git fetch <remote> <base>
 
 The base is `<remote>/<base>`.
 
+## A change offered as commits
+
+A pull request against the user's branch, `<m>` in `<fork>`, the repository it was opened in:
+
+```
+gh pr view <m> --repo <fork> --json state,baseRefName,headRepository,headRefName,headRefOid,commits
+git fetch https://github.com/<its head repository>.git <its headRefName>
+git merge --ff-only FETCH_HEAD
+```
+
+When the fast-forward fails, `git merge --no-ff FETCH_HEAD`. Once the branch is pushed, GitHub marks that pull request merged; the posting gate says so.
+
 ## Checks
 
 ```
