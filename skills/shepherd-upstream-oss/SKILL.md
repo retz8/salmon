@@ -54,6 +54,8 @@ Stated or inferred → follow it. Not stated → Decisions, or the default. A co
 
 ## The list
 
+A prompt naming an item skips the list and goes to the item; the list comes at its end.
+
 1. `github.md`, "The list". For each item, `github.md`, "What is new since the user's last comment", and a pull request's review threads.
 2. **Waiting on the user** when any holds:
    - a comment after the user's last one, or the last comment of an unresolved review thread, asks something of the user: a change, an answer or an update. An acknowledgement, a triage note or a comment addressed to someone else asks nothing;
@@ -65,7 +67,7 @@ Stated or inferred → follow it. Not stated → Decisions, or the default. A co
    Otherwise **waiting on maintainers**, with the time since their last activity.
 3. One row per item: number and kind, title, review, conflicts, checks, draft, what is waiting on the user, the linked item both ways ("closes #12" / "pull request #34 open"), and a stale deadline.
 4. One line: the user's merged pull requests, and closed issues, pull requests and discussions.
-5. The user picks one; a prompt naming one skips the pick. An item someone else opened is worked the same way. A closed item the user names: `github.md`, "A closed item the user names" — how it ended, who, the stated reason, the duplicated item, linked issues closed. Stop at the merge.
+5. The user picks one. An item someone else opened is worked the same way. A closed item the user names: `github.md`, "A closed item the user names" — how it ended, who, the stated reason, the duplicated item, linked issues closed. Stop at the merge.
 
 Nothing waiting on the user → say so in one line, with the nearest stale deadline, and end the run.
 
