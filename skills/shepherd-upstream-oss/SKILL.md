@@ -107,7 +107,7 @@ Then sort the rules the item's work rests on, per "Rules and defaults".
 
 ### Step 4 — Commands
 
-Show the commands of each CI job the pull request's files trigger, set-up included, with the workflow file. Run those Decisions confirms; others once the user confirms. A dropped job is not run by choice. A test command may be narrowed to the pull request's tests; show it narrowed.
+Show the commands of each CI job the pull request's files trigger, set-up included, with the workflow file. Run those Decisions confirms; others once the user confirms. A dropped job is not run by choice. A test command may be narrowed to the pull request's tests; show it narrowed. A command that fails only on files git does not track, such as build output or the user's own files in an existing clone, is reported with those files, and is not a failure of the pull request.
 
 ### Step 5 — Trial merge
 
