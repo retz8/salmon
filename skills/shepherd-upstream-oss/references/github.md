@@ -43,8 +43,10 @@ Open items the user opened:
 
 ```
 gh issue list --repo <owner>/<repo> --author @me --state open --limit 1000 --json number,title,url,labels,updatedAt
-gh pr list --repo <owner>/<repo> --author @me --state open --limit 1000 --json number,title,url,isDraft,reviewDecision,mergeable,mergeStateStatus,statusCheckRollup,labels,updatedAt
+gh pr list --repo <owner>/<repo> --author @me --state open --limit 1000 --json number,title,url,isDraft,headRefOid,reviewDecision,mergeable,mergeStateStatus,statusCheckRollup,labels,updatedAt
 ```
+
+A pull request's checks are its `statusCheckRollup` and its workflows waiting for a maintainer's approval, as in "Checks", `<head-sha>` its `headRefOid`.
 
 Discussions, when they are on:
 
