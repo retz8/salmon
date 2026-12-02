@@ -86,7 +86,7 @@ Nothing waiting on the user → say so in one line, with the nearest stale deadl
 - **Status bot:** into the item's state.
 - **Thread where the user wrote last:** skip.
 
-Nothing waiting on the user → say so in one line; go to "The end of an item".
+Nothing waiting on the user → say so in one line, with anything new the user would want to know, such as a pull request someone opened for the item; go to "The end of an item".
 
 ### Step 2 — Checkout
 
