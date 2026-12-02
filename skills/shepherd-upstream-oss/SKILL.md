@@ -109,7 +109,7 @@ Then sort the rules the item's work rests on, per "Rules and defaults".
 
 ### Step 4 — Commands
 
-Show the commands of each CI job the pull request's files trigger, set-up included, with the workflow file. Run those Decisions confirms; others once the user confirms. A dropped job is not run by choice. A test command may be narrowed to the pull request's tests; show it narrowed. A command that fails only on files git does not track, such as build output or the user's own files in an existing clone, is reported with those files, and is not a failure of the pull request.
+Show the commands of each CI job the pull request's files trigger, set-up included, with the workflow file. Run those Decisions confirms. The others wait for the plan gate, where the user confirms them; they run right after it, and the trial merge's result and the failing checks are completed with their output. A dropped job is not run by choice. A test command may be narrowed to the pull request's tests; show it narrowed. A command that fails only on files git does not track, such as build output or the user's own files in an existing clone, is reported with those files, and is not a failure of the pull request.
 
 ### Step 5 — Trial merge
 
@@ -125,7 +125,7 @@ A CHANGELOG entry of the pull request's that the merge left under a released ver
 - No conflicts: run the tests and confirmed commands. Where one fails, run it on `<branch>` alone.
 - Conflicts: for each hunk, propose a resolution, or say it needs a maintainer's direction. Checks wait.
 
-Then `git merge --abort`. Propose the update only when there were conflicts, an up-to-date branch is required (`github.md`, "The repository's settings"; say which source), the merged tree fails where the branch passes, or a maintainer asked. Otherwise report that it merges cleanly and passes.
+Then `git merge --abort`. Propose the update only when there were conflicts, an up-to-date branch is required (`github.md`, "The repository's settings"; say which source), the merged tree fails where the branch passes, or a maintainer asked. Otherwise report that it merges cleanly, and what passed.
 
 ### Step 6 — Failing checks
 
@@ -147,7 +147,7 @@ Name a rule in a few words beside the step it drives.
 1. What is new.
 2. The trial merge's result, each conflict and its resolution, whether the update is proposed and why, each failing check and its group. No stated update rule and merge methods other than squash allowed → say the user can ask for a rebase.
 3. Each comment's outcome or check, per step 1.
-4. Each command from a comment, with who asked, and each composed command, with its request — to confirm.
+4. Each CI command not yet confirmed, with its workflow file; each command from a comment, with who asked; and each composed command, with its request — to confirm.
 5. A changed entry that bears on the item; each unpicked conflict, both versions with their files; each unreachable outside document, with its last date; the stale deadline; a CHANGELOG entry required and missing. The full rules on request.
 6. A branch to rewrite — a stated rebase, amend or squash, or the user's rebase — with its rule or request. A stated Force-push line forbidding it is a conflict; the user picks.
 7. AI disclosure, only when the user decides it, per "AI policy".
