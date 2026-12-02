@@ -118,6 +118,8 @@ git checkout <branch>
 git merge --no-commit --no-ff <remote>/<base>
 ```
 
+A CHANGELOG entry of the pull request's that the merge left under a released version's heading is a conflict too.
+
 - No conflicts: run the tests and confirmed commands. Where one fails, run it on `<branch>` alone.
 - Conflicts: for each hunk, propose a resolution, or say it needs a maintainer's direction. Checks wait.
 
