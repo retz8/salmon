@@ -65,6 +65,8 @@ A prompt naming an item skips the list and goes to the item; the list comes at i
    - a check failed;
    - `mergeStateStatus` is `BEHIND` and the repository requires an up-to-date branch.
 
+   An item someone else opened waits on the user only when a comment asks something of the user, or the user asks to help with it; its checks and conflicts wait on its author.
+
    Otherwise **waiting on maintainers**, with the time since their last activity.
 3. One row per item: number and kind, title, review, conflicts, checks, draft, what is waiting on the user, the linked item both ways ("closes #12" / "pull request #34 open"), and a stale deadline.
 4. One line: the user's merged pull requests, and closed issues, pull requests and discussions.
