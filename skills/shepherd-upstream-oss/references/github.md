@@ -1,0 +1,328 @@
+# GitHub steps
+
+`<owner>/<repo>` is the upstream, `<login>` the user's GitHub login, `<n>` an issue, pull-request or discussion number, `<remote>` the checkout's remote for the upstream and `<branch>` the local branch of the pull request being worked.
+
+## Before the run
+
+```
+gh auth status
+gh api user --jq .login
+```
+
+The first fails → stop and tell the user. The second is `<login>`.
+
+## The repository
+
+1. The prompt names a repository or an item's URL → `<owner>/<repo>` is that repository.
+2. Otherwise, the current directory's remotes:
+
+   ```
+   git remote -v
+   ```
+
+   For each GitHub repository they point to:
+
+   ```
+   gh repo view <owner>/<repo> --json isFork,parent --jq 'if .isFork then .parent.owner.login + "/" + .parent.name else empty end'
+   ```
+
+   A fork resolves to the repository it prints. Tell the user which repository was taken.
+3. The remotes give no single repository → ask.
+
+Then:
+
+```
+gh repo view <owner>/<repo> --json defaultBranchRef,hasDiscussionsEnabled,mergeCommitAllowed,squashMergeAllowed,rebaseMergeAllowed,viewerPermission
+```
+
+gives `<default-branch>`, whether discussions are on, the merge methods the repository allows, and the user's permission: `ADMIN`, `MAINTAIN` or `WRITE` is write access.
+
+## The list
+
+Open items the user opened:
+
+```
+gh issue list --repo <owner>/<repo> --author @me --state open --limit 1000 --json number,title,url,labels,updatedAt
+gh pr list --repo <owner>/<repo> --author @me --state open --limit 1000 --json number,title,url,isDraft,reviewDecision,mergeable,mergeStateStatus,statusCheckRollup,labels,updatedAt
+```
+
+Discussions, when they are on:
+
+```
+gh api graphql -f query='query($q: String!) { search(type: DISCUSSION, query: $q, first: 100) { nodes { ... on Discussion { number title url updatedAt answer { id } } } } }' -f q='repo:<owner>/<repo> author:<login> is:open'
+```
+
+The line of merged and closed items:
+
+```
+gh api -X GET search/issues -f q='repo:<owner>/<repo> author:<login> is:pr is:merged' --jq .total_count
+gh api -X GET search/issues -f q='repo:<owner>/<repo> author:<login> is:pr is:closed is:unmerged' --jq .total_count
+gh api -X GET search/issues -f q='repo:<owner>/<repo> author:<login> is:issue is:closed' --jq .total_count
+gh api graphql -f query='query($q: String!) { search(type: DISCUSSION, query: $q, first: 1) { discussionCount } }' -f q='repo:<owner>/<repo> author:<login> is:closed'
+```
+
+An item the user names that someone else opened is read as below, by its number.
+
+## Reading an item
+
+### Who wrote it
+
+- **A bot:** the author's `__typename` is `Bot` in GraphQL, or `user.type` is `Bot` in REST. A bot's inline review comment, or its review with a suggestion on the code, is a review bot's; a bot's top-level comment is a status bot's.
+- **A maintainer:** `authorAssociation` is `OWNER`, `MEMBER` or `COLLABORATOR`.
+- **The user:** the author's login is `<login>`.
+- Anyone else is another person.
+
+### What is new since the user's last comment
+
+```
+gh api repos/<owner>/<repo>/issues/<n>/timeline --paginate
+```
+
+The user's last comment is the latest `commented`, `reviewed` or `line-commented` entry by `<login>`. What is new is every entry after it: comments, reviews, `labeled`, `unlabeled`, `closed`, `reopened`, `committed` and the rest. The latest entry by a maintainer gives how long the maintainers have been silent.
+
+### An issue
+
+```
+gh issue view <n> --repo <owner>/<repo> --json title,body,state,stateReason,author,labels,comments,url
+```
+
+### A pull request
+
+```
+gh pr view <n> --repo <owner>/<repo> --json title,body,state,isDraft,author,baseRefName,headRefName,headRefOid,headRepository,headRepositoryOwner,isCrossRepository,maintainerCanModify,mergeable,mergeStateStatus,reviewDecision,reviews,comments,labels,files,closingIssuesReferences,url
+```
+
+`<base>` is `baseRefName`, `<head-sha>` is `headRefOid`, and the head repository is `headRepository.nameWithOwner`. `maintainerCanModify` says whether someone with write access to the upstream may push to the head branch.
+
+Its review threads:
+
+```
+gh api graphql -f query='query($o: String!, $r: String!, $n: Int!) { repository(owner: $o, name: $r) { pullRequest(number: $n) { reviewThreads(first: 100) { nodes { id isResolved isOutdated path line comments(first: 100) { nodes { databaseId author { __typename login } authorAssociation createdAt body url } } } } } } }' -f o=<owner> -f r=<repo> -F n=<n>
+```
+
+A thread whose last comment is by `<login>` is already handled.
+
+### A discussion
+
+```
+gh api graphql -f query='query($o: String!, $r: String!, $n: Int!) { repository(owner: $o, name: $r) { discussion(number: $n) { id title body url closed stateReason author { __typename login } authorAssociation answer { id } comments(first: 100) { nodes { id author { __typename login } authorAssociation createdAt body replies(first: 100) { nodes { id author { __typename login } authorAssociation createdAt body } } } } } } }' -f o=<owner> -f r=<repo> -F n=<n>
+```
+
+A reply goes under a top-level comment; replies are one level deep.
+
+### A closed item the user names
+
+```
+gh pr view <n> --repo <owner>/<repo> --json state,mergedAt,mergedBy,closedAt,closingIssuesReferences
+gh issue view <n> --repo <owner>/<repo> --json state,stateReason,closedAt
+```
+
+Who closed it, and for a duplicate the item it duplicates:
+
+```
+gh api graphql -f query='query($o: String!, $r: String!, $n: Int!) { repository(owner: $o, name: $r) { issueOrPullRequest(number: $n) { ... on Issue { timelineItems(itemTypes: [CLOSED_EVENT, MARKED_AS_DUPLICATE_EVENT], last: 10) { nodes { __typename ... on ClosedEvent { actor { login } stateReason createdAt } ... on MarkedAsDuplicateEvent { canonical { ... on Issue { number url } ... on PullRequest { number url } } } } } } ... on PullRequest { timelineItems(itemTypes: [CLOSED_EVENT, MERGED_EVENT], last: 10) { nodes { __typename ... on ClosedEvent { actor { login } createdAt } ... on MergedEvent { actor { login } createdAt } } } } } } }' -f o=<owner> -f r=<repo> -F n=<n>
+```
+
+For a merged pull request, the state of each issue in `closingIssuesReferences`:
+
+```
+gh issue view <issue> --repo <owner>/<repo> --json state,stateReason
+```
+
+A closed discussion: `closed` and `stateReason` from the discussion's query above.
+
+## The repository's settings
+
+Read on each run; never kept in the profile.
+
+- **An up-to-date branch is required** when either holds, and the plan gate says which:
+  - a ruleset requires it:
+
+    ```
+    gh api repos/<owner>/<repo>/rules/branches/<base> --jq '.[] | select(.type == "required_status_checks") | .parameters.strict_required_status_checks_policy'
+    ```
+
+    prints `true`;
+  - the pull request's `mergeStateStatus` is `BEHIND`.
+- **The merge methods allowed:** `mergeCommitAllowed`, `squashMergeAllowed` and `rebaseMergeAllowed` from the repository's query above.
+
+## The rules when an item needs no checkout
+
+The default branch's head commit, `<head>`:
+
+```
+gh api repos/<owner>/<repo>/commits/<default-branch> --jq .sha
+```
+
+The files changed since the commit the profile was read at, `<old>`:
+
+```
+gh api repos/<owner>/<repo>/compare/<old>...<head> --jq '[.files[].filename]'
+```
+
+When it lists 300 files, the list is cut short: read the repository again. The files under `.github/` and the Markdown files at the root:
+
+```
+gh api 'repos/<owner>/<repo>/git/trees/<head>?recursive=1' --jq '[.tree[] | select(.type == "blob") | .path | select(startswith(".github/") or (contains("/") | not) and endswith(".md"))]'
+```
+
+A file's text:
+
+```
+gh api -H 'Accept: application/vnd.github.raw' 'repos/<owner>/<repo>/contents/<path>?ref=<head>'
+```
+
+The profile then records `<head>`. Rules inferred from history stay as the profile holds them.
+
+## The pull request's code
+
+### The head
+
+```
+git fetch <remote> pull/<n>/head
+```
+
+`FETCH_HEAD` is `<head-sha>`. `<branch>` is `headRefName`.
+
+```
+git rev-parse --verify --quiet refs/heads/<branch>
+```
+
+- **Prints nothing, no local branch:** `git branch <branch> <head-sha>`.
+- **Otherwise:**
+
+  ```
+  git log --oneline <head-sha>..<branch>
+  ```
+
+  - **Prints nothing, behind or equal:** `git checkout <branch>`, then `git merge --ff-only <head-sha>`.
+  - **Prints commits, local commits not on the head:** stop before the plan gate and show them. The user chooses:
+    - keep them on top of the head: `git checkout <branch>`, then `git rebase <head-sha>`;
+    - set them aside: `git branch -m <branch> <branch>-set-aside`, then `git branch <branch> <head-sha>`.
+
+    Never delete them.
+
+### The base
+
+```
+git fetch <remote> <base>
+```
+
+The base is `<remote>/<base>`.
+
+## Checks
+
+```
+gh pr checks <n> --repo <owner>/<repo> --json name,state,bucket,link,workflow,description,event
+```
+
+A check whose `bucket` is `fail`:
+
+- **A GitHub Actions job:** its `link` is `https://github.com/<owner>/<repo>/actions/runs/<run-id>/job/<job-id>`. Its failing lines:
+
+  ```
+  gh run view --repo <owner>/<repo> --job <job-id> --log-failed
+  ```
+
+  Its commands are in the workflow file named by `workflow`. The latest run of that workflow on the base:
+
+  ```
+  gh run list --repo <owner>/<repo> --branch <base> --workflow "<workflow>" --limit 1 --json conclusion,url,headSha
+  ```
+
+- **Run outside GitHub Actions** (any other `link`): reported in the "cannot run locally" group with `state`, `description` and `link`, and no log. Nothing is fetched from the link.
+- **A CLA or sign-off check:** reported as not the user's to clear.
+
+Workflows waiting for a maintainer's approval:
+
+```
+gh run list --repo <owner>/<repo> --commit <head-sha> --json workflowName,status,conclusion,url --jq '.[] | select(.conclusion == "action_required")'
+```
+
+They are reported as waiting.
+
+## The security policy
+
+```
+gh api graphql -f query='query($o: String!, $r: String!) { repository(owner: $o, name: $r) { securityPolicyUrl isSecurityPolicyEnabled } }' -f o=<owner> -f r=<repo>
+gh api repos/<owner>/<repo>/private-vulnerability-reporting --jq .enabled
+```
+
+The first gives the policy's link; the second whether a private report can be made from the repository's Security tab.
+
+## Posting
+
+Only the items of the list approved at the posting gate, in its order. Pushing the branch comes first. Titles, bodies and replies are the approved text, word for word; they go in on standard input.
+
+On an item someone else opened, the user can push to the head when the head repository is the user's own fork (`headRepositoryOwner.login` is `<login>`), or when `maintainerCanModify` is true and the user has write access; can edit its title or description when its author is `<login>` or the user has write access.
+
+- **Pushing the branch** to the head repository. `<head-remote>` is the checkout's remote for it in `git remote -v`; when there is none, `git remote add head https://github.com/<head-repository>.git`, and `<head-remote>` is `head`.
+
+  ```
+  git push <head-remote> <branch>:<headRefName>
+  ```
+
+  A branch rewritten by a stated rule or the user's request, and listed as a force-push, is pushed with a lease on the head that was fetched:
+
+  ```
+  git push --force-with-lease=<headRefName>:<head-sha> <head-remote> <branch>:<headRefName>
+  ```
+
+  Never with force otherwise, and never with a plain force.
+- **A reply on a review thread**, to the thread's first comment, `<comment-id>` its `databaseId`:
+
+  ```
+  gh api repos/<owner>/<repo>/pulls/<n>/comments/<comment-id>/replies -F body=@-
+  ```
+
+- **A top-level comment, or a nudge:**
+
+  ```
+  gh issue comment <n> --repo <owner>/<repo> --body-file -
+  gh pr comment <n> --repo <owner>/<repo> --body-file -
+  ```
+
+- **A reply on a discussion**, `<discussion-id>` the discussion's `id`, `<comment-node-id>` the `id` of the top-level comment it answers (left out for a new top-level comment):
+
+  ```
+  gh api graphql -f query='mutation($d: ID!, $c: ID, $b: String!) { addDiscussionComment(input: { discussionId: $d, replyToId: $c, body: $b }) { comment { url } } }' -f d=<discussion-id> -f c=<comment-node-id> -F b=@-
+  ```
+
+- **Editing a pull request's title or description, or an issue's description.** The approved text is the whole new title or description:
+
+  ```
+  gh pr edit <n> --repo <owner>/<repo> --title "<approved title>"
+  gh pr edit <n> --repo <owner>/<repo> --body-file -
+  gh issue edit <n> --repo <owner>/<repo> --body-file -
+  ```
+
+- **Resolving a review thread**, `<thread-id>` the thread's `id`:
+
+  ```
+  gh api graphql -f query='mutation($t: ID!) { resolveReviewThread(input: { threadId: $t }) { thread { isResolved } } }' -f t=<thread-id>
+  ```
+
+- **Re-requesting review:**
+
+  ```
+  gh pr edit <n> --repo <owner>/<repo> --add-reviewer <reviewer>
+  ```
+
+- **Marking a draft as ready:** `gh pr ready <n> --repo <owner>/<repo>`.
+- **Marking a reply as the answer** on the user's own discussion, `<comment-node-id>` the reply's `id`:
+
+  ```
+  gh api graphql -f query='mutation($c: ID!) { markDiscussionCommentAsAnswer(input: { id: $c }) { discussion { answer { id } } } }' -f c=<comment-node-id>
+  ```
+
+- **Closing the user's own item:**
+
+  ```
+  gh issue close <n> --repo <owner>/<repo>
+  gh pr close <n> --repo <owner>/<repo>
+  gh api graphql -f query='mutation($d: ID!) { closeDiscussion(input: { discussionId: $d }) { discussion { closed } } }' -f d=<discussion-id>
+  ```
+
+## When a step fails
+
+Stop at the first failure. Tell the user what was posted, with links; what failed, with the error; and what was not done. A rejected push is such a failure; never push again with force. Going on needs a new approval.
