@@ -68,7 +68,7 @@ A prompt naming an item skips the list and goes to the item; the list comes at i
    An item someone else opened waits on the user only when a comment asks something of the user, or the user asks to help with it; its checks and conflicts wait on its author.
 
    Otherwise **waiting on maintainers**, with the time since their last activity.
-3. One row per item: number and kind, title, review, conflicts, checks, draft, what is waiting on the user, the linked item both ways ("closes #12" / "pull request #34 open"), and a stale deadline.
+3. One row per pull request, and per issue or discussion that no open pull request of the user's closes: number and kind, title, review, conflicts, checks, draft, what is waiting on the user, the linked item ("closes #12"; for an issue, "pull request #34 open" when someone else's pull request closes it), and a stale deadline. An issue in a pull request's row is still read, and what waits on the user there shows in that row.
 4. One line: the user's merged pull requests, and closed issues, pull requests and discussions.
 5. The user picks one. An item someone else opened is worked the same way. A closed item the user names: `github.md`, "A closed item the user names" — how it ended, who, the stated reason, the duplicated item, linked issues closed. Stop at the merge.
 
