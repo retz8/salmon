@@ -160,8 +160,8 @@ If the user stops, leave the branch in the checkout.
 
 On `<branch>`:
 
-1. The approved update: `git merge --no-ff <remote>/<base>`, conflicts resolved as approved, committed per Commit format; or `git rebase <remote>/<base>` if a rebase was approved.
-2. A change offered as commits that the plan takes: merged in, per `github.md`.
+1. A change offered as commits that the plan takes: merged in, per `github.md`.
+2. The approved update: `git merge --no-ff <remote>/<base>`, conflicts resolved as approved, committed per Commit format; or `git rebase <remote>/<base>` if a rebase was approved.
 3. The approved changes, check fixes, and the CHANGELOG entry where the work changes it or the plan added it. `git add <files>`, then `git commit -F -` with the message on standard input — one commit, unless Commits in review says otherwise.
 4. The tests and confirmed commands on the final tree. A new failure where the branch alone passed: fix it in the same commit.
 5. The confirmed commands from comments and the composed ones; keep the output.
