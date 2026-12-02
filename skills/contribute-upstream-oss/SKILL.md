@@ -1,6 +1,6 @@
 ---
 name: contribute-upstream-oss
-description: Files a contribution to an open-source repository, someone else's or the user's own — a defect fix, a feature, documentation, tests, performance, a refactor, a dependency, build or CI fix and the like — as an issue and a pull request its maintainers will accept. Shows the finding on the default branch, searches existing work, writes the smallest change with its proof, runs the repository's CI checks, drafts from its templates, and files only after the user approves at three gates. Use when the user wants to report, fix or request something in an open-source repository. Never files a security vulnerability in public.
+description: Files a contribution to an open-source repository, someone else's or the user's own — a defect fix, a feature, documentation, tests, performance, a refactor, a dependency, build or CI fix and the like — as an issue and a pull request its maintainers will accept. Shows the finding on the default branch, searches existing work, writes the smallest change with its proof, runs the repository's CI checks, drafts from its templates, and files only after the user approves at three gates. Use when the user wants to report, fix or request something in an open-source repository.
 license: Apache-2.0
 compatibility: Needs git and the GitHub command-line tool gh, logged in. Supports repositories on GitHub.
 ---
