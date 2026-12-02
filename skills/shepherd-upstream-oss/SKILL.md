@@ -152,7 +152,7 @@ Name a rule in a few words beside the step it drives.
 5. A changed entry that bears on the item; each unpicked conflict, both versions with their files; each unreachable outside document, with its last date; the stale deadline; a CHANGELOG entry required and missing. The full rules on request.
 6. A branch to rewrite — a stated rebase, amend or squash, or the user's rebase — with its rule or request. A stated Force-push line forbidding it is a conflict; the user picks.
 7. AI disclosure, only when the user decides it, per "AI policy".
-8. The repository read with no profile yet → ask once per run to record a new profile.
+8. The repository read with no profile yet → one line: its rules and the user's choices are kept for next time, with the folder. Told not to, write none.
 
 If the user stops, leave the branch in the checkout.
 

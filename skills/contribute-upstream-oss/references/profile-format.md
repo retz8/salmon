@@ -172,7 +172,7 @@ The tenth entry holds what the repository's documents state about a pull request
 
 ## Before using a profile
 
-1. **No profile** → read the repository, and write the profile once the user agrees.
+1. **No profile** → read the repository, and write the profile.
 2. **`format` is `1`** → read the repository again, and rewrite the profile in format `2`.
 3. **`format` is neither `1` nor `2`** → neither read nor overwrite it. Read the rules this run needs on the spot, and tell the user: the profile is in format `<format>`, newer than this skill knows; updating the skill lets it use the profile.
 4. **Otherwise**, read the repository again when, between `read_at` and the default branch's current commit, any of these was added, changed or removed:
@@ -209,6 +209,6 @@ The user changes a decision by saying so in any run.
 
 ## Reading the repository
 
-Fill the skeleton anew, all ten entries, `read_at` set to the commit read, and Decisions carried over less those dropped. Write the whole file at once, creating its folders when they do not exist. A new profile is written only once the user agrees, with the decisions made so far; declined, nothing is written.
+Fill the skeleton anew, all ten entries, `read_at` set to the commit read, and Decisions carried over less those dropped. Write the whole file at once, creating its folders when they do not exist. A new profile is written by default, with the decisions made so far, and the user is told once, in the user's terms, that the repository's rules and the user's choices are kept for next time, and where. Told not to, the skill writes none in that run, and deletes one it wrote.
 
 A profile in format `1` is rewritten whole in format `2`: its Decisions are carried over, its AI disclosure becomes the drafts part, and the replies part is `not decided`.
