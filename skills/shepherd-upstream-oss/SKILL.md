@@ -89,9 +89,9 @@ Nothing waiting on the user → say so in one line; go to "The end of an item".
 
 Needed for a pull request when the base moved, a check fails, a comment asks for a change or a command, or a comment needs code outside the diff; for an issue or discussion, only when something asked must run locally. Not needed → work through GitHub, rules via `github.md`, "The rules when an item needs no checkout".
 
-Needed → the Decisions checkout, or ask where to work:
+Needed → the Decisions checkout; otherwise:
 
-- An existing clone: `git -C <path> remote -v`; `<remote>` is the remote for `github.com/<owner>/<repo>`. Then `git -C <path> fetch <remote>`.
+- An existing clone of the upstream, one the user names or one you find: say which, use it, and have the plan gate confirm it. `git -C <path> remote -v`; `<remote>` is the remote for `github.com/<owner>/<repo>`. Then `git -C <path> fetch <remote>`.
 - Otherwise propose `<path>`; once confirmed, `git clone https://github.com/<owner>/<repo>.git <path>`. `<remote>` is `origin`.
 
 Run everything after in `<path>`. A pull request: `github.md`, "The head" and "The base".
