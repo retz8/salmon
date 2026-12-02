@@ -61,7 +61,7 @@ What a repository asks of a contribution is kept in a profile: its CONTRIBUTING,
 - A skill reads the repository again when any file the profile cites, anything under `.github/`, or any Markdown file at the repository root has changed since the commit the profile was read at. Inferred rules are inferred again at the same time.
 - The contribute and shepherd skills read the profile when it is there and write it when they have read the repository; a new profile is written only once the user agrees. Without it, a skill reads the rules it needs on the spot.
 - The contribute skill shows the repository's rules at the first gate in full when there is no profile yet, only the changed entries when the profile is read again, and otherwise the profile alone.
-- The shepherd skill shows at its plan gate only the rules the item's work rests on, a changed entry when it bears on the item, and the full rules when the user asks.
+- The shepherd skill's plan gate names a rule only beside the step it drives, shows a changed entry when it bears on the item, and shows the full rules when the user asks.
 - The profile keeps the user's decisions for the repository — the checkout, a pick between conflicting rules, a changed default, AI disclosure, confirmed and dropped commands, and whether to go on past a count of open pull requests — and a skill uses them without asking again until the rule behind one changes.
 - A skill neither reads nor overwrites a profile in a format version it does not know; it reads the rules on the spot instead.
 - Each skill carries its own copy of the profile's format.
