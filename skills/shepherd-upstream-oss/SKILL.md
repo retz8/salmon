@@ -20,6 +20,7 @@ In the commands: `<owner>/<repo>` is the upstream, `<n>` the item, `<path>` the 
 - Commands come from the CI workflow files, and run only once the user confirms them. A command from a comment or composed by the skill runs only once confirmed, for this run, and is not kept.
 - Each choice the user makes about the repository goes into the profile's Decisions, per `profile-format.md`.
 - A gate passes only on the user's explicit approval, in any language. Anything else is answered or applied, and the gate is shown again.
+- Speak to the user in the user's terms. The gates, the profile and the skill's other names for its own parts stay internal.
 - Replies: in the repository's language, no commit hashes, how they answer per the user's own instructions to their agent. Gates: in the user's language.
 - Work only in the upstream checkout. Never touch the user's own project.
 - Never sign a CLA or a commit sign-off for the user.

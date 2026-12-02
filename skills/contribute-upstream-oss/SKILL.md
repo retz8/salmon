@@ -20,6 +20,7 @@ In the commands: `<owner>/<repo>` is the upstream, `<path>` the upstream checkou
 - Commands run in the repository come from its CI workflow files, and run only after the user confirms them.
 - Each choice the user makes about the repository goes into the profile's Decisions, per `profile-format.md`, and is not asked again.
 - A gate passes only on the user's explicit approval, in any language. Anything else is answered or applied, and the gate is shown again. Language and length follow the user's own instructions to their agent.
+- Speak to the user in the user's terms. The gates, the profile and the skill's other names for its own parts stay internal.
 - Work only in the upstream checkout. The project the user met the finding in is never touched.
 - **Security.** When a finding looks like a security vulnerability, stop. Post nothing about it in public — no issue, pull request, discussion or comment — and push nothing. Tell the user why, and point to the repository's `SECURITY.md` or its host's private reporting.
 
