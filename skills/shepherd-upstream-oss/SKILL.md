@@ -56,7 +56,7 @@ Stated or inferred → follow it. Not stated → Decisions, or the default. A co
 
 1. `github.md`, "The list". For each item, `github.md`, "What is new since the user's last comment", and a pull request's review threads.
 2. **Waiting on the user** when any holds:
-   - a maintainer or another person wrote after the user's last comment, or a review thread's last comment is not the user's;
+   - a comment after the user's last one, or the last comment of an unresolved review thread, asks something of the user: a change, an answer or an update. An acknowledgement, a triage note or a comment addressed to someone else asks nothing;
    - `reviewDecision` is `CHANGES_REQUESTED`;
    - `mergeable` is `CONFLICTING`;
    - a check failed;
