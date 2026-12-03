@@ -1,6 +1,6 @@
 ---
 name: contribute-upstream-oss
-description: Files a contribution to an open-source repository, someone else's or the user's own — a defect fix, a feature, documentation, tests, performance, a refactor, a dependency, build or CI fix and the like — as an issue and a pull request its maintainers will accept. Shows the finding on the default branch, searches existing work, writes the smallest change with its proof, runs the repository's CI checks, drafts from its templates, and files only after the user approves at three gates. Use when the user wants to report, fix or request something in an open-source repository.
+description: Files a contribution to an open-source repository, someone else's or the user's own — a defect fix, a feature, documentation, tests, performance, a refactor, a dependency, build or CI fix and the like — as an issue and a pull request its maintainers will accept. Shows the finding on the default branch, searches existing work, writes the smallest change with its proof, runs the repository's CI checks, drafts from its templates, and files only after the user approves at three gates. Starts from a finding the user describes or from a recorded one, and keeps a recorded finding's record up to date. Use when the user wants to report, fix or request something in an open-source repository.
 license: Apache-2.0
 compatibility: Needs git and the GitHub command-line tool gh, logged in. Supports repositories on GitHub.
 ---
@@ -22,22 +22,32 @@ In the commands: `<owner>/<repo>` is the upstream, `<path>` the upstream checkou
 - A gate passes only on the user's explicit approval, in any language. Anything else is answered or applied, and the gate is shown again. Language and length follow the user's own instructions to their agent.
 - Speak to the user in the user's terms. The gates, the profile and the skill's other names for its own parts stay internal.
 - Work only in the upstream checkout. The project the user met the finding in is never touched.
+- A finding record is read and updated per `finding-format.md`, and never created.
 - **Security.** When a finding looks like a security vulnerability, stop. Post nothing about it in public — no issue, pull request, discussion or comment — and push nothing. Tell the user why, and point to the repository's `SECURITY.md` or its host's private reporting.
 
 ## References
 
-- [`references/profile-format.md`](references/profile-format.md) — the repository profile. Set-up 3, and each time a rule is used.
-- [`references/github.md`](references/github.md) — every step that talks to GitHub. Set-up 1, step 2 and step 6.
+- [`references/profile-format.md`](references/profile-format.md) — the repository profile. Set-up 4, and each time a rule is used.
+- [`references/github.md`](references/github.md) — every step that talks to GitHub. Set-up 2, step 2 and step 6.
+- [`references/finding-format.md`](references/finding-format.md) — the finding record. Set-up 1, the first gate, step 5 and step 6.
 
 ## Set-up
 
-1. `github.md`, "Before the run".
-2. **Checkout.** The Decisions checkout, or ask the user where to work.
+1. **Finding records.** Read the frontmatter of the records under `~/.salmon/`, per `finding-format.md`, "Before reading a record". No records → skip to set-up 2.
+   - **A record the user names**, by its words, its path or its number in a list shown in this session; more than one matches → show them, the user picks. Its `upstream` is the run's upstream; one not on `github.com` → say this skill cannot file there, that the user can file it by hand and give the record the link, and stop.
+     - `recorded` → it is the run's record. Read its body: the run's starting description, never its proof.
+     - `in review`, `merged` or `closed` → say how it stands: its status, its links, and its `closed_reason` and `closed_link`; for `in review`, that following a filed item is the shepherd skill's work. The user chooses: stop, or run it as a new finding, with no record. That record is never updated.
+   - **Otherwise**, keep the upstream's `recorded` records for the first gate.
+   - A named record marked `security: true` → stop, per Security, before anything else.
+
+   The run's record is a named record, or one confirmed at the first gate. Without one, nothing below touches a record.
+2. `github.md`, "Before the run".
+3. **Checkout.** The Decisions checkout, or ask the user where to work.
    - An existing clone: `git -C <path> remote -v`; `<remote>` is the remote whose URL is `github.com/<owner>/<repo>`. Then `git -C <path> fetch <remote>`.
    - Otherwise propose `<path>`, and once the user confirms: `git clone https://github.com/<owner>/<repo>.git <path>`. `<remote>` is `origin`.
 
    Every later command runs in `<path>`.
-3. **Profile**, at `~/.salmon/github.com/<owner>/<repo>/profile.md`, per `profile-format.md`, "Before using a profile". To check for changes:
+4. **Profile**, at `~/.salmon/github.com/<owner>/<repo>/profile.md`, per `profile-format.md`, "Before using a profile". To check for changes:
 
    ```
    git cat-file -e <read_at>^{commit}
@@ -45,9 +55,9 @@ In the commands: `<owner>/<repo>` is the upstream, `<path>` the upstream checkou
    ```
 
    A profile in format `1`, a failing first command or any output from the second means reading the repository again. Reading it: the rule files at `<base>` — CONTRIBUTING wherever it sits, the templates under `.github/`, the Markdown files at the root, and each file these point to for how a contribution is made, a document outside the repository included; the CI commands from `.github/workflows/`; a stale or auto-close rule from the workflow files or a bot's configuration file; for inferred entries, `git log --no-merges --format=%s -n 100 <base>` for the commit format and `github.md`, "Branch naming from history". `read_at` is `git rev-parse <base>`. A profile already there is rewritten; a new one is written by default.
-4. **This run's rules.** The run follows the first nine of the profile's ten rules. Updates and review is filled and shown with the rest, and this skill acts on none of it. An entry of the nine whose Source holds an outside document is checked first, per `profile-format.md`, "An entry from an outside document". Then sort the nine: stated or inferred → follow it; not stated → the user's value in Decisions, or the default below; a conflict → the pick in Decisions, or the user picks at the first gate.
-5. **Branch.** `git switch -c <branch> <base>`, named per Branch naming. A name changed at the first gate: `git branch -m <branch> <new-name>`.
-6. **Commands.** Show the commands of each job in the CI commands entry that the files the finding sits in would trigger, set-up commands included, with its workflow file. A command Decisions holds as confirmed runs; any other runs only once the user confirms. A dropped job is reported as not run by choice. A test command may be narrowed to one test; show it narrowed.
+5. **This run's rules.** The run follows the first nine of the profile's ten rules. Updates and review is filled and shown with the rest, and this skill acts on none of it. An entry of the nine whose Source holds an outside document is checked first, per `profile-format.md`, "An entry from an outside document". Then sort the nine: stated or inferred → follow it; not stated → the user's value in Decisions, or the default below; a conflict → the pick in Decisions, or the user picks at the first gate.
+6. **Branch.** `git switch -c <branch> <base>`, named per Branch naming. A name changed at the first gate: `git branch -m <branch> <new-name>`.
+7. **Commands.** Show the commands of each job in the CI commands entry that the files the finding sits in would trigger, set-up commands included, with its workflow file. A command Decisions holds as confirmed runs; any other runs only once the user confirms. A dropped job is reported as not run by choice. A test command may be narrowed to one test; show it narrowed.
 
 ### Defaults for a rule that is not stated
 
@@ -100,9 +110,13 @@ The AI policy and the open-pull-request limit have no default: where the reposit
 4. The proposed change and its files.
 5. This run's rules. No profile yet: every rule, Updates and review among them, each default in use for the user to change, and a required CLA with how it is signed; then one line: these rules and the user's choices are kept for next time, with the folder. Told not to, write none. A profile read again: the entries that changed. Otherwise: the profile's path and `read_at`.
 6. Always: each conflict in the nine rules without a pick in Decisions, with both versions and their files, for the user to pick; each outside document that could not be reached, with the entry that rests on it and the date it was last read; the branch name. Never sign, accept or post a CLA sign-off for the user.
-7. The route: issue, pull request, both, or stop, and why.
+7. Recorded findings, when the run has no record yet: each `recorded` record that looks like this finding by its `title`, `kind` and `seen_at`, with its path, for the user to confirm one or none. A confirmed one becomes the run's record; read its body. One marked `security: true` → stop, per Security.
+8. The route: issue, pull request, both, or stop, and why. A stop because upstream already covers the finding, or because it is not there on `<base>`, with a run's record: say the record will be closed with that reason.
 
-If the user stops, the branch is left in the checkout.
+If the user stops, the branch is left in the checkout. With a run's record:
+
+- A stop for one of those two reasons sets it closed, per `finding-format.md`, "The moves": `closed_reason: upstream already covers it` with the covering item in `closed_link`, or `closed_reason: it is not there on the default branch`. Report the record's path in one line.
+- A stop for any other reason leaves it `recorded`. Say so in one line.
 
 ## Step 3 — Write the change
 
@@ -116,13 +130,13 @@ A route without a pull request goes from the first gate to step 5.
 
 1. Run each confirmed command. Record each as passed, failed, could not run (with why) or not run by choice.
 2. A failed check: run it on `<base>` (`git switch --detach <base>`, then `git switch <branch>`). Failing there too, it is reported as already failing, with the files it fails on and whether git tracks them; otherwise fix the change, commit and run it again.
-3. `git diff --name-only <base>...HEAD`, compared again with open pull requests' files. A job these files trigger that set-up 6 did not show: show its commands, and run them once the user confirms.
+3. `git diff --name-only <base>...HEAD`, compared again with open pull requests' files. A job these files trigger that set-up 7 did not show: show its commands, and run them once the user confirms.
 
 ## Step 5 — Draft
 
 1. Read the template files Templates lists, or use the default structure. Follow Contributing.
 2. Write in the repository's language: that of its README and of the issues and pull requests found in step 2.
-3. The issue carries the step 1 proof, short, and the upstream commit.
+3. The issue carries the step 1 proof, short, and the upstream commit. With a run's record, the issue — or the pull request when there is no issue — also carries one line on where the finding was first met: `seen_at`'s package and version, or its commit, short; where the template asks for a version, else beside the upstream commit. Nothing else from the record goes into a draft: not its evidence, its guess or its project.
 4. The pull request names only the checks that were run.
 5. A template's checkbox that speaks for the user — a signed CLA, a guide read, a sample run — is left unticked for the user.
 6. AI policy requires disclosure → both drafts disclose, as it asks. Otherwise the drafts part of the Decisions AI disclosure, or ask the user.
@@ -147,3 +161,5 @@ The text the user last approves is posted word for word. A change after approval
 The list, in order: create the fork, when needed; push `<branch>`; open the issue; fill in `{issue-number}`; open the pull request; when the CHANGELOG entry holds `{pull-request-number}`, fill it in, commit and push `<branch>` again. One approval covers exactly this list.
 
 Then `github.md`, "Filing" and "When a step fails", and give the user each posted item's link.
+
+With a run's record, write each item's link into it, per `finding-format.md`, "Links", as soon as the item is posted: the issue under `issue`, the pull request under `pull_request`. The first link moves the record to `in review`. These writes are local and are not on the third gate's list. Give the record's path beside the links.
