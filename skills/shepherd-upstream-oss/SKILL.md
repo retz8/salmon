@@ -68,7 +68,11 @@ A prompt naming an item skips the list and goes to the item; the list comes at i
    An item someone else opened waits on the user only when a comment asks something of the user, or the user asks to help with it; its checks and conflicts wait on its author.
 
    Otherwise **waiting on maintainers**, with the time since their last activity.
-3. One row per pull request, and per issue or discussion that no open pull request of the user's closes: number and kind, title, review, conflicts, checks, draft, what is waiting on the user, the linked item ("closes #12"; for an issue, "pull request #34 open" when someone else's pull request closes it), and a stale deadline. An issue in a pull request's row is still read, and what waits on the user there shows in that row.
+3. A table per kind, each under its own heading: pull requests, then issues, then discussions. A kind with no open item is left out. One row per item; an issue or discussion that an open pull request of the user's closes goes in that pull request's row instead, is still read, and what waits on the user there shows in that row. The columns:
+   - **Pull requests:** number, title, where it stands — review, conflicts, checks, draft — what waits on the user or on whom it waits and since when, and the issue it closes.
+   - **Issues and discussions:** number, title, what waits on the user or on whom it waits and since when, and the pull request someone else opened for it.
+
+   Each cell in a few plain words, never a field's raw value. What holds for every row is said once under its table, not in each row; a column empty in every row is dropped. A stale deadline goes beside what the item waits on.
 4. One line: the user's merged pull requests, and closed issues, pull requests and discussions.
 5. The user picks one. An item someone else opened is worked the same way. A closed item the user names: `github.md`, "A closed item the user names" — how it ended, who, the stated reason, the duplicated item, linked issues closed. Stop at the merge.
 
