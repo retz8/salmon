@@ -65,6 +65,18 @@ gh api graphql -f query='query($q: String!) { search(type: DISCUSSION, query: $q
 
 An item the user names that someone else opened is read as below, by its number.
 
+## A finding record's items
+
+For each link in a record — its `issue`, its `pull_request` — by the link itself:
+
+```
+gh api graphql -f query='query($u: URI!) { resource(url: $u) { __typename ... on PullRequest { url state } ... on Issue { url state stateReason timelineItems(itemTypes: [CLOSED_EVENT, MARKED_AS_DUPLICATE_EVENT], last: 10) { nodes { __typename ... on ClosedEvent { closer { __typename ... on PullRequest { url } } } ... on MarkedAsDuplicateEvent { canonical { ... on Issue { url } ... on PullRequest { url } } } } } } } }' -f u=<link>
+```
+
+- **A pull request:** `state` is `OPEN`, `MERGED` or `CLOSED`.
+- **An issue:** `state` is `OPEN` or `CLOSED`. A closed issue's `stateReason` is `COMPLETED`, `NOT_PLANNED` or `DUPLICATE`. For `DUPLICATE`, the item it duplicates is the `canonical` of the latest `MarkedAsDuplicateEvent`. For `COMPLETED`, the pull request that closed it is the `closer` of the latest `ClosedEvent`, when that is a `PullRequest`.
+- **The item cannot be read** when `resource` is `null`, the command fails, or the `url` it gives is not the link — the item was deleted, moved or made private. Keep what was answered: not found, the error, or the other URL.
+
 ## Reading an item
 
 ### Who wrote it

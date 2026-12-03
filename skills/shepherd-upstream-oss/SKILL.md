@@ -1,6 +1,6 @@
 ---
 name: shepherd-upstream-oss
-description: Follows the user's open issues, pull requests and discussions in an open-source repository through replies, review and CI — one repository and one item at a time. Lists the open items with what is waiting on the user; for the item picked, reads what is new, tries the base branch merged in, reproduces failing checks, weighs each review comment, makes the changes and drafts every reply, and posts only after the user approves at two gates. Use when the user asks to follow up on, answer or update their open issues, pull requests or discussions.
+description: Follows the user's open issues, pull requests and discussions in an open-source repository through replies, review and CI — one repository and one item at a time. Lists the open items with what is waiting on the user; for the item picked, reads what is new, tries the base branch merged in, reproduces failing checks, weighs each review comment, makes the changes and drafts every reply, and posts only after the user approves at two gates. Keeps a filed finding's record up to date when its item merges or closes. Use when the user asks to follow up on, answer or update their open issues, pull requests or discussions.
 license: Apache-2.0
 compatibility: Needs git and the GitHub command-line tool gh, logged in. Supports repositories on GitHub.
 ---
@@ -19,6 +19,7 @@ In the commands: `<owner>/<repo>` is the upstream, `<n>` the item, `<path>` the 
 - The repository's rules come before the defaults below.
 - Commands come from the CI workflow files, and run only once the user confirms them. A command from a comment or composed by the skill runs only once confirmed, for this run, and is not kept.
 - Each choice the user makes about the repository goes into the profile's Decisions, per `profile-format.md`.
+- A finding record is read and updated per `finding-format.md`, and never created.
 - A gate passes only on the user's explicit approval, in any language. Anything else is answered or applied, and the gate is shown again.
 - Speak to the user in the user's terms. The gates, the profile and the skill's other names for its own parts stay internal.
 - Replies: in the repository's language, no commit hashes, how they answer per the user's own instructions to their agent. Gates: in the user's language.
@@ -29,6 +30,7 @@ In the commands: `<owner>/<repo>` is the upstream, `<n>` the item, `<path>` the 
 ## References
 
 - [`references/profile-format.md`](references/profile-format.md) — the repository profile. Set-up 2, step 3, and each time a rule is used.
+- [`references/finding-format.md`](references/finding-format.md) — the finding record. The list, step 5.
 - [`references/github.md`](references/github.md) — every step that talks to GitHub.
 
 ## Set-up
@@ -74,9 +76,16 @@ A prompt naming an item skips the list and goes to the item; the list comes at i
 
    Each cell in a few plain words, never a field's raw value. What holds for every row is said once under its table, not in each row; a column empty in every row is dropped. A stale deadline goes beside what the item waits on.
 4. One line: the user's merged pull requests, and closed issues, pull requests and discussions.
-5. The user picks one. An item someone else opened is worked the same way. A closed item the user names: `github.md`, "A closed item the user names" — how it ended, who, the stated reason, the duplicated item, linked issues closed. Stop at the merge.
+5. **Finding records.** Each time the list is fetched, an empty one included: read the frontmatter of the records in `~/.salmon/github.com/<owner>/<repo>/findings/`, per `finding-format.md`, "Before reading a record". No folder or no records → skip. For each record `in review`, read its items per `github.md`, "A finding record's items", and set it per `finding-format.md`, "Which link sets the status" and "The moves":
+   - its pull request merged → `merged`;
+   - its pull request closed → `closed`, `the pull request was closed without merging`; with an `issue`, that issue's state in `closed_note`;
+   - no `pull_request`, its issue closed → `closed`, with the issue's reason: as a duplicate, with the item it duplicates in `closed_link`; as not planned; or as completed, with the pull request that closed it in `closed_link` where GitHub shows one;
+   - otherwise → unchanged.
 
-Nothing waiting on the user → say so in one line, with the nearest stale deadline, and end the run.
+   Write each change at once; it is local and needs no gate. Under the list, one line per record changed: its `title`, the item's number, and how it ended, with the reason, and for a duplicate the item it duplicates. An item that cannot be read leaves its record unchanged: one line with the record's `title`, the link and what GitHub answered, once per run.
+6. The user picks one. An item someone else opened is worked the same way. A closed item the user names: `github.md`, "A closed item the user names" — how it ended, who, the stated reason, the duplicated item, linked issues closed. Stop at the merge.
+
+Nothing waiting on the user → after the records' lines, say so in one line, with the nearest stale deadline, and end the run.
 
 ## Working an item
 
