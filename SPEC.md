@@ -68,12 +68,17 @@ What a repository asks of a contribution is kept in a profile: its CONTRIBUTING,
 
 ### 5. The finding record
 
-`record-finding` records a finding not yet filed: what it is, how it was shown, the upstream commit it was seen at, its status and its links.
+`record-finding` records a finding not yet filed: what it is, how it was shown, the version or commit it was seen at, its status and its links.
 
-- Records are kept in `~/.salmon/`, by upstream repository. Salmon never writes into the user's project.
+- Records are kept in `~/.salmon/`, by upstream repository, one file per finding, next to the profile: `~/.salmon/<host>/<owner>/<repo>/findings/<date>-<slug>.md`, named by the day it was recorded and a few words from its title. Salmon never writes into the user's project.
+- A record is Markdown with YAML frontmatter. The frontmatter holds what the skills read and change; the body holds what the finding is and how it was shown.
+- The version or commit a finding was seen at is recorded as the machine already knows it: the package's name and installed version, or a commit where the dependency is pinned to one. No lookup is made, and no commit is guessed from a version.
+- A record also holds the finding's kind, the project it was met in, the day it was recorded, and a guess at the cause, kept apart from the evidence and marked as not shown. Each piece of evidence is marked as run in the session, with its command and output, or as described by the user.
 - Local workarounds are not Salmon's concern.
-- The contribute and shepherd skills update a finding's record without being asked. Filing records the issue and pull-request links and sets the status to in review. A merged pull request sets merged. A pull request closed without merging, or an issue closed as a duplicate or not planned, sets closed, with the reason.
-- A finding is matched to its record by its issue and pull-request links. When there is no record, the update is skipped.
+- A record is recorded, in review, merged or closed. Closed always carries a reason, and covers an end before filing: upstream already covers the finding, with that item's link; it is not there on the default branch; the user dropped it.
+- The contribute and shepherd skills update a finding's record without being asked. Filing records the issue and pull-request links and sets the status to in review. A merged pull request sets merged. A pull request closed without merging, or an issue closed as a duplicate or not planned, sets closed, with the reason. A contribute run that started from a record and stops at the first gate because upstream already covers the finding, or because it is not there on the default branch, sets closed with that reason.
+- A record is one way into a contribute run, never a requirement. Where a findings folder exists for the upstream, the contribute skill reads the records that are recorded. A record the user names is the run's finding; when the user describes a finding and a recorded one looks like the same thing, the skill says so at the first gate and the user confirms or denies it. A confirmed record is the run's starting description, and the skill still makes its own proof on the default branch.
+- From filing on, a finding is matched to its record by its issue and pull-request links. When there is no record, the update is skipped; the contribute skill never creates one.
 - What happens after a merge, such as a release, is not recorded by Salmon.
 
 ### 6. What the contribute skill does
@@ -112,6 +117,7 @@ Before opening a pull request, the contribute skill counts the user's open pull 
 The shepherd skill follows the open issues, pull requests and discussions the user opened in a repository, whether Salmon filed them or not, and any item someone else opened that the user names. It runs when the user asks, never on its own.
 
 - **One repository, one item at a time.** A run covers one repository: the one the user names, or else the one the current directory's git remotes point to, which the skill states. The skill lists the open items, each with its state and what is waiting on the user, and a count of the merged and closed ones. The user picks one, the skill works it, then shows the list again. When several items need the same work, such as the same update against the base, the skill may suggest working them together, through one plan gate and one posting gate. A closed item is reported when the user names it.
+- **Finding records.** At the list, the skill checks the finding records in review for that repository against the state of each one's linked issue and pull request. Where an item has merged or closed, it updates the record and says so in one line under the list: how it ended, with the reason, and for a duplicate the item it duplicates. Each change is reported once. With no records, the list is unchanged.
 - **An issue or a discussion.** The skill reads what is new since the user's last comment, does what was asked of the user where it can be done locally, and drafts the reply. When a maintainer welcomes a pull request, the skill says so and stops; writing it is the contribute skill's work.
 - **A pull request and its base branch.** When the base branch has moved, the skill merges it locally as a trial and runs the checks on the merged tree. The update is proposed for pushing only when there were conflicts, the repository requires an up-to-date branch, the merged tree fails where the branch alone passes, or a maintainer asked for it.
 - **Merging.** A pull request is updated by merging, without a force-push, unless the repository states its own rule. A stated rule wins, even after a review.
@@ -152,7 +158,6 @@ When an item the shepherd skill is working turns out to be a security matter, th
 ## Open items
 
 - Each skill's final name.
-- The format of the finding record.
 - Whether a team can share finding records.
 - Whether security reports are handled by the contribute skill or by a skill of their own.
 - The kinds of contribution and the proof each takes, checked against GitHub's Open Source Guides and the All Contributors contribution types.
