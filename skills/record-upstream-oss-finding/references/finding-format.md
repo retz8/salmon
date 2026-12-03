@@ -169,6 +169,8 @@ When a record has a `pull_request`, only the pull request's state sets the statu
 
 The first three are ends before filing; the user can also drop a record in review.
 
+A finding gone from the default branch closes as `upstream already covers it` when an upstream item explains it, such as the merged pull request that removed it, with that item in `closed_link`. `it is not there on the default branch` is for a finding gone with no item that explains it.
+
 ### The moves
 
 | Move | When | Writes |
