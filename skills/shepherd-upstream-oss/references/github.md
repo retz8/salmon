@@ -70,11 +70,11 @@ An item the user names that someone else opened is read as below, by its number.
 For each link in a record — its `issue`, its `pull_request` — by the link itself:
 
 ```
-gh api graphql -f query='query($u: URI!) { resource(url: $u) { __typename ... on PullRequest { url state } ... on Issue { url state stateReason timelineItems(itemTypes: [CLOSED_EVENT, MARKED_AS_DUPLICATE_EVENT], last: 10) { nodes { __typename ... on ClosedEvent { closer { __typename ... on PullRequest { url } } } ... on MarkedAsDuplicateEvent { canonical { ... on Issue { url } ... on PullRequest { url } } } } } } } }' -f u=<link>
+gh api graphql -f query='query($u: URI!) { resource(url: $u) { __typename ... on PullRequest { url state } ... on Issue { url state stateReason timelineItems(itemTypes: [CLOSED_EVENT, MARKED_AS_DUPLICATE_EVENT], last: 10) { nodes { __typename ... on ClosedEvent { actor { login } createdAt closer { __typename ... on PullRequest { url } } } ... on MarkedAsDuplicateEvent { canonical { ... on Issue { url } ... on PullRequest { url } } } } } } } }' -f u=<link>
 ```
 
 - **A pull request:** `state` is `OPEN`, `MERGED` or `CLOSED`.
-- **An issue:** `state` is `OPEN` or `CLOSED`. A closed issue's `stateReason` is `COMPLETED`, `NOT_PLANNED` or `DUPLICATE`. For `DUPLICATE`, the item it duplicates is the `canonical` of the latest `MarkedAsDuplicateEvent`. For `COMPLETED`, the pull request that closed it is the `closer` of the latest `ClosedEvent`, when that is a `PullRequest`.
+- **An issue:** `state` is `OPEN` or `CLOSED`. A closed issue's `stateReason` is `COMPLETED`, `NOT_PLANNED` or `DUPLICATE`. For `DUPLICATE`, the item it duplicates is the `canonical` of the latest `MarkedAsDuplicateEvent`. With no `MarkedAsDuplicateEvent`, read the issue's comments (`gh issue view <n> --repo <owner>/<repo> --json comments`): the comment the latest `ClosedEvent`'s `actor` posted last before its `createdAt` is what they said at the close; quote its words about the duplicate, short, in `closed_note`, as `<login> at close: "<their words>"`, and leave `closed_link` out. With no such comment, both are left out. For `COMPLETED`, the pull request that closed it is the `closer` of the latest `ClosedEvent`, when that is a `PullRequest`.
 - **The item cannot be read** when `resource` is `null`, the command fails, or the `url` it gives is not the link — the item was deleted, moved or made private. Keep what was answered: not found, the error, or the other URL.
 
 ## Reading an item
@@ -131,7 +131,7 @@ gh pr view <n> --repo <owner>/<repo> --json state,mergedAt,mergedBy,closedAt,clo
 gh issue view <n> --repo <owner>/<repo> --json state,stateReason,closedAt
 ```
 
-Who closed it, and for a duplicate the item it duplicates:
+Who closed it, and for a duplicate the item it duplicates — with no `MarkedAsDuplicateEvent`, what the person who closed it said at the close, read as in "A finding record's items":
 
 ```
 gh api graphql -f query='query($o: String!, $r: String!, $n: Int!) { repository(owner: $o, name: $r) { issueOrPullRequest(number: $n) { ... on Issue { timelineItems(itemTypes: [CLOSED_EVENT, MARKED_AS_DUPLICATE_EVENT], last: 10) { nodes { __typename ... on ClosedEvent { actor { login } stateReason createdAt } ... on MarkedAsDuplicateEvent { canonical { ... on Issue { number url } ... on PullRequest { number url } } } } } } ... on PullRequest { timelineItems(itemTypes: [CLOSED_EVENT, MERGED_EVENT], last: 10) { nodes { __typename ... on ClosedEvent { actor { login } createdAt } ... on MergedEvent { actor { login } createdAt } } } } } } }' -f o=<owner> -f r=<repo> -F n=<n>

@@ -79,10 +79,10 @@ A prompt naming an item skips the list and goes to the item; the list comes at i
 5. **Finding records.** Each time the list is fetched, an empty one included: read the frontmatter of the records in `~/.salmon/github.com/<owner>/<repo>/findings/`, per `finding-format.md`, "Before reading a record". No folder or no records → skip. For each record `in review`, read its items per `github.md`, "A finding record's items", and set it per `finding-format.md`, "Which link sets the status" and "The moves":
    - its pull request merged → `merged`;
    - its pull request closed → `closed`, `the pull request was closed without merging`; with an `issue`, that issue's state in `closed_note`;
-   - no `pull_request`, its issue closed → `closed`, with the issue's reason: as a duplicate, with the item it duplicates in `closed_link`; as not planned; or as completed, with the pull request that closed it in `closed_link` where GitHub shows one;
+   - no `pull_request`, its issue closed → `closed`, with the issue's reason: as a duplicate, with the item it duplicates in `closed_link`, or, where GitHub marks none, what the person who closed it said at the close in `closed_note`; as not planned; or as completed, with the pull request that closed it in `closed_link` where GitHub shows one;
    - otherwise → unchanged.
 
-   Write each change at once; it is local and needs no gate. Under the list, one line per record changed: its `title`, the item's number, and how it ended, with the reason, and for a duplicate the item it duplicates. An item that cannot be read leaves its record unchanged: one line with the record's `title`, the link and what GitHub answered, once per run.
+   Write each change at once; it is local and needs no gate. Under the list, one line per record changed: its `title`, the item's number, and how it ended, with the reason, and for a duplicate the item it duplicates, or what the person who closed it said. An item that cannot be read leaves its record unchanged: one line with the record's `title`, the link and what GitHub answered, once per run.
 6. The user picks one. An item someone else opened is worked the same way. A closed item the user names: `github.md`, "A closed item the user names" — how it ended, who, the stated reason, the duplicated item, linked issues closed. Stop at the merge.
 
 Nothing waiting on the user → after the records' lines, say so in one line, with the nearest stale deadline, and end the run.
