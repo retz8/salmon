@@ -62,7 +62,7 @@ Markdown. Three level-two headings, always present, in this order, and nothing e
 A level-three heading of a few words naming what the entry shows, then labelled parts:
 
 - **Marked** — `run` or `described`.
-- For `run`: **Command**, the command as run, and **Output**.
+- For `run`: **Command**, the command as run, and **Output**. A command run in a folder other than `project` names that folder first, as a path from `project`: `(in packages/core)`.
 - For `described`: **Described**, what the user said, in the user's words.
 
 An entry is `run` only when its command was run in the session; a command the user ran and pasted the output of is `described`. Something read in a file is `run`, with the command that printed it; when nothing printed it, it is `described`. Output is trimmed, never reworded: long output keeps the lines that show the finding, with a line saying how many were left out. An entry carries no date. No workaround is recorded.
@@ -103,7 +103,7 @@ closed_note: <one line>
 ### <what it shows>
 
 - **Marked:** run
-- **Command:** `<the command as run>`
+- **Command:** (in `<the folder, from project>`, when not `project`) `<the command as run>`
 - **Output:**
 
   ```
