@@ -277,7 +277,7 @@ Until the hand-over, the record stays `in review` with `security: true`, and its
 
 ### Cleared for public
 
-When the security policy's own text or a maintainer puts the finding in public, the record stays one file. `security` stays `true`, `status` returns to `recorded`, and the hand-over keys and the files beside the record stay as they are. `public_by` and `public_note` are written together, and removed only on the user's word. A `recorded` record cleared before any hand-over stays `recorded` and takes `public_by` and `public_note`.
+When the security policy's own text or a maintainer puts the finding in public, the record stays one file. `security` stays `true`, `status` returns to `in review` when the record has links, else `recorded`, and the hand-over keys and the files beside the record stay as they are. `public_by` and `public_note` are written together, and removed only on the user's word. A `recorded` record cleared before any hand-over stays `recorded` and takes `public_by` and `public_note`.
 
 ### The moves of a security record
 
@@ -285,7 +285,7 @@ When the security policy's own text or a maintainer puts the finding in public, 
 |---|---|---|
 | `recorded` → `waiting on a security contact` | The request for a security contact is handed to the user | `contact_request`, when the user gives the link |
 | `recorded`, `waiting on a security contact` or `in review` → `handed over` | The report or the private note is first handed over; or the user says a report was sent by hand | `handed_over`, `channel`; `advisory` when the user gives it |
-| `waiting on a security contact` or `handed over` → `recorded` | The security policy's text or a maintainer puts the finding in public | `public_by`, `public_note` |
+| `waiting on a security contact` or `handed over` → `in review` when the record has links, else `recorded` | The security policy's text or a maintainer puts the finding in public | `public_by`, `public_note` |
 | `recorded`, `waiting on a security contact` or `handed over` → `closed` | Upstream already covers it; the user drops it; or, after the hand-over, the user says how the maintainers ended it | `closed_reason`, and `closed_link` and `closed_note` where there is one |
 
 ## Deleting and moving a record
