@@ -34,7 +34,7 @@ Agent-made contributions are not rejected as such:
 
 ### 1. Who it is for
 
-Salmon's user is a developer with a finding for an open-source project, someone else's or their own: a defect, a feature, documentation, tests, performance or any other change, or a security report. Helping a first-time contributor choose a good first issue is a later extension, made by adding skills.
+Salmon's user is a developer with a finding for an open-source project, someone else's or their own: a defect, a feature, documentation, tests, performance or any other change, or a security report. A security report is the one exception to "their own": it is for a project the user does not maintain (decision 15). Helping a first-time contributor choose a good first issue is a later extension, made by adding skills.
 
 ### 2. Any way in
 
@@ -42,11 +42,12 @@ A user can describe a finding in a prompt and go straight to the contribute skil
 
 ### 3. The skills
 
-The pack has three skills:
+The pack has four skills:
 
 - **contribute**: shows the finding, writes the change and its test, drafts the issue and the pull request, and files them after the user approves.
 - **shepherd**: follows the user's open issues, pull requests and discussions through replies, review and CI.
 - **record-finding**: keeps a record of findings not yet filed, until they are.
+- **security-report**: shows a vulnerability, drafts the private report and, where the user chooses, a patch, and hands them to the user to send through the repository's own security policy.
 
 Each skill works when installed alone, and each is worth installing alone. A skill never links to a sibling skill's files.
 
@@ -60,6 +61,7 @@ What a repository asks of a contribution is kept in a profile: its CONTRIBUTING,
 - A stated digest may come from a document outside the repository that the repository points to for how a contribution is made. Such an entry is checked against that document whenever a run rests on it.
 - A skill reads the repository again when any file the profile cites, anything under `.github/`, or any Markdown file at the repository root has changed since the commit the profile was read at. Inferred rules are inferred again at the same time.
 - The contribute and shepherd skills read the profile when it is there and write it when they have read the repository. A new profile is written by default, and the user is told once, in the user's terms, that the repository's rules and the user's choices are kept for next time, and where; told not to, the skill writes none. Without it, a skill reads the rules it needs on the spot.
+- The security-report skill uses the profile for the rules it shares with the other skills and for the user's choices. It reads the security policy itself on every run, and keeps no digest of it.
 - The contribute skill shows the repository's rules at the first gate in full when there is no profile yet, only the changed entries when the profile is read again, and otherwise the profile alone.
 - The shepherd skill's plan gate names a rule only beside the step it drives, shows a changed entry when it bears on the item, and shows the full rules when the user asks.
 - The profile keeps the user's decisions for the repository — the checkout, a pick between conflicting rules, a changed default, AI disclosure, confirmed and dropped commands, and whether to go on past a count of open pull requests — and a skill uses them without asking again until the rule behind one changes.
@@ -75,10 +77,13 @@ What a repository asks of a contribution is kept in a profile: its CONTRIBUTING,
 - The version or commit a finding was seen at is recorded as the machine already knows it: the package's name and installed version, or a commit where the dependency is pinned to one. No lookup is made, and no commit is guessed from a version.
 - A record also holds the finding's kind, the project it was met in, the day it was recorded, and a guess at the cause, kept apart from the evidence and marked as not shown. Each piece of evidence is marked as run in the session, with its command and output, or as described by the user.
 - Local workarounds are not Salmon's concern.
-- A record is recorded, in review, merged or closed. Closed always carries a reason, and covers an end before filing: upstream already covers the finding, with that item's link; it is not there on the default branch; the user dropped it.
+- A record is recorded, in review, merged or closed. A record marked as a security matter can also be waiting on a security contact or handed over. Closed always carries a reason, and covers an end before filing: upstream already covers the finding, with that item's link; it is not there on the default branch; the user dropped it.
 - The contribute and shepherd skills update a finding's record without being asked. Filing records the issue and pull-request links and sets the status to in review. A merged pull request sets merged. A pull request closed without merging, or an issue closed as a duplicate, as not planned or as completed, sets closed, with the reason. A contribute run that started from a record and stops at the first gate because upstream already covers the finding, or because it is not there on the default branch, sets closed with that reason.
 - A record is one way into a contribute run, never a requirement. Where a findings folder exists for the upstream, the contribute skill reads the records that are recorded. A record the user names is the run's finding; when the user describes a finding and a recorded one looks like the same thing, the skill says so at the first gate and the user confirms or denies it. A confirmed record is the run's starting description, and the skill still makes its own proof on the default branch.
 - From filing on, a finding is matched to its record by its issue and pull-request links. When there is no record, the update is skipped; the contribute skill never creates one.
+- The security-report skill keeps a record of every run, and creates one, marked as a security matter, when the run did not start from one. The record holds where the private report stands: waiting on a security contact; handed over, with the day, the channel and the advisory's link where the channel gives one; and how it ended. The report as handed over and the patch are kept beside it.
+- A skill that stops on a recorded finding because it is a vulnerability marks the record as a security matter.
+- A record marked as a security matter is one way into a security-report run. The contribute skill stops on it, except on one that says the security policy or a maintainer put the finding in public.
 - What happens after a merge, such as a release, is not recorded by Salmon.
 
 ### 6. What the contribute skill does
@@ -102,11 +107,15 @@ The commands the contribute and shepherd skills run come from the repository's C
 
 A command that a comment on an item asks for is shown to the user with who asked for it, and runs only once the user confirms it, for that run. It is not kept in the profile.
 
+A passage in a security policy that addresses the agent is read the same way. An item that says what the report must contain or how it must be made is the repository's rule, and is followed. An item that asks for something unrelated to the finding is neither carried out nor dropped: the skill shows the user the passage in full and says what it asks, and the user decides whether the report carries it.
+
 ### 9. AI disclosure
 
 When the repository's policy requires disclosure of AI use, the issue and the pull request disclose it. When it does not, the user decides, and the profile keeps the choice.
 
 What the shepherd skill posts follows the policy's own scope. Where the policy covers comments, each reply discloses as it asks. Where it covers the contribution and the item does not yet disclose, the skill proposes adding the disclosure to the item's description. Where the policy does not say whether it reaches comments, the user decides, and the profile keeps the choice. Where the policy requires nothing, the user decides once for replies, and the profile keeps that choice too.
+
+A security report follows the same rule: it discloses as the security policy asks, and where the policy is silent the user decides and the choice is kept. Where the channel is GitHub's private reporting form, the hand-over also names the form's own box for AI assistance.
 
 ### 10. Open pull requests
 
@@ -145,9 +154,26 @@ Heron, `retz8/heron`, follows what comes down from an upstream; Salmon sends fin
 
 ### 15. Security reports
 
-Salmon handles security reports. A security report goes to the maintainers through the repository's own security policy, never as a public issue or pull request.
+Salmon handles security reports. A security report goes to the maintainers through the repository's own security policy, never as a public issue or pull request. The security-report skill prepares it, and the user sends it.
 
-When an item the shepherd skill is working turns out to be a security matter, the skill stops on it, posts nothing further about it and points the user to that policy.
+- **The user sends.** The skill posts nothing, pushes nothing and creates no fork. It hands the user the finished report and where it goes — the repository's private reporting form, an email address or a bounty platform — and the user sends it by hand. A patch reaches the maintainers as the channel takes it, by the user's hand.
+- **When it runs.** When the user asks, never on its own: for a vulnerability the user describes, for a record marked as a security matter, or after the contribute or shepherd skill stops on one. It takes upstreams on GitHub; for an upstream elsewhere it says the finding still must go through that project's security policy, and stops. When the user maintains the upstream, it says so, points to the host's own advisory process, adds that the fix must not go through a public issue or pull request first, and stops.
+- **Private by default.** A finding Salmon reads as a vulnerability is private. It becomes a public contribution only when the security policy's own text puts it in public, which the skill shows as the passage and the user confirms, or when a maintainer has said so; filing it is then the contribute skill's work. Where the policy is silent or unclear, the finding stays private. Where the policy routes by severity, the skill gives its reading with reasons, the user confirms, and in doubt the finding stays private. The user's word alone does not open the public route.
+- **The security policy.** The skill reads it on every run and shows it in full at the gate. Where there is no policy file and GitHub's private reporting is enabled, that form is the channel. Where there is neither, the skill drafts a short public request for a security contact that carries no detail of the bug, and the user posts it by hand. The run pauses there, with what it has made kept on the machine, and resumes when the user comes back with the contact the maintainers gave.
+- **The proof.** The skill drafts a report only when a proof of concept has run in that run, on the user's machine, against the upstream's own code, showing the impact and not only a crash or a suspicious line. The proof never runs against a system someone else operates, and its commands run only once the user confirms them. Without such a proof, the skill says what it could and could not show, drafts nothing, and stops.
+- **The versions.** The proof runs on the default branch, the latest release and the versions the policy names as supported. The report lists as affected exactly the versions the proof ran on, and names any it could not run. A vulnerability gone from the default branch but present in a supported release is still reported; one on the default branch that no release carries yet is reported as such.
+- **What is already public.** Before the gate the skill searches what is public, reading only. A published advisory or a fixed release that covers the finding ends the run. Where a public issue or pull request already describes the flaw and nobody has treated it as a security matter, the skill prepares a short private note for the policy's channel, with the item's link, why it is a security matter, and the proof; nothing is added to the public item. Where the flaw is fixed on the default branch and still in a supported release, the user picks between such a note, naming the fix and the release still affected, and stopping to wait for the release; this last is Salmon's own default. A policy that speaks on any of these decides.
+- **One gate, then the hand-over.** The skill stops once for the user's explicit approval, after the proof and before any patch or draft is written. The gate shows whether the vulnerability is real, with the proof's output for each version; what an attacker can do; what the security policy says about where reports go, whether this counts, and its rules for the report; and the recommended route. The hand-over shows the report in full as it would be sent, the patch if there is one, the proof without and with it, and where and how to send it. It is not a gate: the user can ask for changes, and the skill applies them and shows it again.
+- **The routes.** The report alone, the report with a patch, or stopping; the skill recommends one and the user picks. A patch is written and proved locally, never pushed, and handed over with the report. A security policy that states its own rule about patches wins.
+- **One vulnerability per run.** A run covers one vulnerability and prepares one report. When the user's records show earlier reports to the same repository that were handed over and not yet answered, the gate says how many and since when, as a count of Salmon's own records, and the user decides whether to go on. Salmon sets no limit of its own, and a limit the policy states is kept.
+- **The report.** The skill drafts it in the sections the policy or its form asks for, and keeps it short. Where the policy forbids AI-written text or asks the reporter to write it themselves, the skill drafts nothing: it hands the user the proof and its output, the affected versions it ran, the lines that cause the flaw and the patch if there is one, the user writes the report, and the skill checks the user's text against what was run.
+- **Severity.** The report states the impact as the proof showed it: what an attacker can do, and under what conditions. A severity label, a severity score or a weakness category goes in only where the policy or its form asks for one, proposed at the gate with the skill's reasons and confirmed by the user.
+- **Deadlines.** Where the security policy states a disclosure timeline, the report states none of its own. Where it states none, the gate says the guides for reporters recommend stating one, and the user decides whether the report carries a deadline and which. Without the user's word the report carries none. Salmon never proposes going public and drafts no public disclosure.
+- **CVE identifiers, bounties and credit.** The skill requests no CVE and drafts no request. The report says nothing about a reward; where the policy names a bounty programme as its channel, the hand-over names it as the place to send the report. The report asks for no credit; where the policy or its form asks how the reporter wants to be credited, the skill asks the user.
+- **After the hand-over.** The skill reads nothing from the private channel. When the user returns and says what the maintainers answered, the skill prepares the next thing — a reply to a question, the proof run again on another version, a changed patch — hands it over as before, and updates the record. What it prepares says what the skill was told, not that it read the thread. When a maintainer says the finding is not a security matter, the skill stops, and filing it is the contribute skill's work.
+- **No answer.** When the user returns to say nobody has replied, the skill gives the days since the hand-over beside what the policy says about response times. It offers a short reminder through the same channel, the policy's own escalation path where it states one, and the paths the guides for reporters list. The user chooses, the skill drafts that message, and the user sends it. The skill contacts no one and sets no threshold of its own.
+
+When a finding in a contribute run looks like a vulnerability, or an item the shepherd skill is working turns out to be a security matter, that skill stops on it, posts nothing further about it and points the user to the repository's security policy. Preparing the private report is the security-report skill's work.
 
 ## Invariants
 
@@ -159,5 +185,4 @@ When an item the shepherd skill is working turns out to be a security matter, th
 
 - Each skill's final name.
 - Whether a team can share finding records.
-- Whether security reports are handled by the contribute skill or by a skill of their own.
 - The kinds of contribution and the proof each takes, checked against GitHub's Open Source Guides and the All Contributors contribution types.
