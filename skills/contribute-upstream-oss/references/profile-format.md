@@ -1,6 +1,6 @@
 # The repository profile
 
-Format version `2`.
+Format version `3`.
 
 ## Path
 
@@ -12,7 +12,7 @@ YAML, three keys:
 
 - `upstream` — `<host>/<owner>/<repo>`.
 - `read_at` — the full SHA of the default branch's commit the repository was read at.
-- `format` — `2`.
+- `format` — `3`.
 
 ## Body
 
@@ -37,7 +37,7 @@ Markdown. One level-two heading per rule, all ten, in this order, then Decisions
 ---
 upstream: <host>/<owner>/<repo>
 read_at: <full SHA>
-format: 2
+format: 3
 ---
 
 ## Contributing
@@ -118,6 +118,7 @@ format: 2
 - **AI disclosure:**
   - **Drafts:** <no | yes, with the wording | not decided>
   - **Replies:** <no | yes, with the wording | not decided>
+  - **Reports:** <no | yes, with the wording | not decided>
 - **Commands:** <confirmed: each command as run, with its workflow file and job; dropped: each job; or none>
 - **Open pull requests:** <go on | ask | not decided>
 ```
@@ -173,9 +174,10 @@ The tenth entry holds what the repository's documents state about a pull request
 ## Before using a profile
 
 1. **No profile** → read the repository, and write the profile.
-2. **`format` is `1`** → read the repository again, and rewrite the profile in format `2`.
-3. **`format` is neither `1` nor `2`** → neither read nor overwrite it. Read the rules this run needs on the spot, and tell the user: the profile is in format `<format>`, newer than this skill knows; updating the skill lets it use the profile.
-4. **Otherwise**, read the repository again when, between `read_at` and the default branch's current commit, any of these was added, changed or removed:
+2. **`format` is `1`** → read the repository again, and rewrite the profile in format `3`.
+3. **`format` is `2`** → use it as it is. A skill that writes to it sets `format: 3`, with Reports `not decided`, and reads nothing again for the version's sake.
+4. **`format` is neither `1`, `2` nor `3`** → neither read nor overwrite it. Read the rules this run needs on the spot, and tell the user: the profile is in format `<format>`, newer than this skill knows; updating the skill lets it use the profile.
+5. **Otherwise**, read the repository again when, between `read_at` and the default branch's current commit, any of these was added, changed or removed:
    - a file the profile cites in a Source;
    - anything under `.github/`;
    - any Markdown file at the repository root.
@@ -199,7 +201,7 @@ The user's choices for this repository. Each is written as the user makes it, an
 | Checkout | The path the user works in | The path no longer holds a clone of the upstream |
 | Conflicts | For each conflicting entry, or conflicting line of Updates and review, the version the user picked | The entry, or the line, changes |
 | Defaults | Each default the user changed, with the user's value; a standing choice of the user's on a line of Updates and review is written the same way | The rule becomes stated or inferred; for a line of Updates and review, the line becomes stated |
-| AI disclosure | Two parts, drafts and replies: for each, whether it discloses AI use, and the wording | The AI policy entry changes; both parts are dropped |
+| AI disclosure | Three parts, drafts, replies and reports: for each, whether it discloses AI use, and the wording. Reports is for a private security report | The AI policy entry changes; all three parts are dropped |
 | Commands | Each command the user confirmed, as run; each job the user dropped | The job's CI commands change |
 | Open pull requests | Whether to go on, told the count, where no limit is stated | The limit becomes stated |
 
@@ -211,4 +213,4 @@ The user changes a decision by saying so in any run.
 
 Fill the skeleton anew, all ten entries, `read_at` set to the commit read, and Decisions carried over less those dropped. Write the whole file at once, creating its folders when they do not exist. A new profile is written by default, with the decisions made so far, and the user is told once, in the user's terms, that the repository's rules and the user's choices are kept for next time, and where. Told not to, the skill writes none in that run, and deletes one it wrote.
 
-A profile in format `1` is rewritten whole in format `2`: its Decisions are carried over, its AI disclosure becomes the drafts part, and the replies part is `not decided`.
+A profile in format `1` is rewritten whole in format `3`: its Decisions are carried over, its AI disclosure becomes the drafts part, and the replies and reports parts are `not decided`.
