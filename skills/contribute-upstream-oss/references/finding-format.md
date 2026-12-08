@@ -47,7 +47,7 @@ YAML, in this order:
 | `advisory` | The advisory's link, or the report's page on a bounty platform, given by the user after sending | When the channel gives one and the user gives it |
 | `answered` | The day the user first said the maintainers replied, `YYYY-MM-DD` | When the user says so |
 | `public_by` | `the security policy` or `a maintainer` | When the finding is cleared for public |
-| `public_note` | One line: for the policy, the file and the passage's first words; for a maintainer, what the user said the maintainer said | With `public_by` |
+| `public_note` | One line: for the policy, the file and the passage's first words; for a maintainer, what the user said the maintainer said, or a comment's link and its first words, read on the item | With `public_by` |
 | `closed_reason` | One of the ten reasons (see "Closed") | When `status` is `closed` |
 | `closed_link` | The other item's link, where the reason has one | When there is one |
 | `closed_note` | One line for what the reason cannot hold, such as what the maintainer said when closing, or that the issue is still open while the pull request closed | When there is one |
@@ -105,7 +105,7 @@ Each time the user returns after the hand-over, one entry: a level-three heading
 - **Told** — what the user said the maintainers answered, in the user's words.
 - **Handed over** — what the skill prepared in return: a reply's text in full; or that `report.md` or the patch was changed; or the name of the evidence entry added.
 
-A reminder after no answer is an entry too. The section holds what the skill was told, never what it read from the channel.
+**Handed over** is left out when nothing was prepared. A reminder after no answer is an entry too. The section holds what the skill was told, never what it read from the channel.
 
 ## Skeleton
 
@@ -182,7 +182,7 @@ Not shown — a guess, not evidence.
 ### <YYYY-MM-DD>
 
 - **Told:** <what the user said the maintainers answered, in the user's words>
-- **Handed over:** <the reply's text in full; or that report.md or the patch was changed; or the name of the evidence entry added>
+- **Handed over:** <the reply's text in full; or that report.md or the patch was changed; or the name of the evidence entry added>, when something was prepared
 ````
 
 ## Links
@@ -273,7 +273,7 @@ A record marked as a security matter is `recorded`, `waiting on a security conta
 
 Until the hand-over, the record stays `in review` with `security: true`, and its public item still sets it `merged` or `closed`. At the hand-over of the private note, `status` becomes `handed over`, and `issue` and `pull_request` are kept as they are. It ends on the user's word like any handed-over report; when the public pull request is what fixed it, it closes as `the maintainers fixed it`, with the pull request in `closed_link`.
 
-`status` follows the leg that is live. From `waiting on a security contact` or `handed over` on, only the skill that prepares private reports moves a record.
+`status` follows the leg that is live. From `waiting on a security contact` or `handed over` on, a public item's state on the host never moves a record; only the user's word does.
 
 ### Cleared for public
 
