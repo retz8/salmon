@@ -23,22 +23,25 @@ In the commands: `<owner>/<repo>` is the upstream, `<path>` the upstream checkou
 - Speak to the user in the user's terms. The gates, the profile and the skill's other names for its own parts stay internal.
 - Work only in the upstream checkout. The project the user met the finding in is never touched.
 - A finding record is read and updated per `finding-format.md`, and never created.
-- **Security.** When a finding looks like a security vulnerability, stop. Post nothing about it in public — no issue, pull request, discussion or comment — and push nothing. Tell the user why, and point to the repository's `SECURITY.md` or its host's private reporting.
+- **Security.** When a finding looks like a security vulnerability, stop, unless the run's record has `public_by`. Post nothing about it in public — no issue, pull request, discussion or comment — and push nothing. A run's record not yet marked is marked `security: true`, per `finding-format.md`, "Marking a record", and nothing else in it changes. Tell the user why. On GitHub, read whether the user administers the upstream, per `github.md`, "The user's role" (after "Before the run", if not yet run):
+  - the user does → point to the host's own advisory process, on GitHub a draft security advisory in the repository, and say the fix must not go through a public issue or pull request first;
+  - otherwise → point to the repository's `SECURITY.md` or its host's private reporting, and say that preparing the private report is the security-report skill's work.
+
+  The stop offers nothing more.
 
 ## References
 
 - [`references/profile-format.md`](references/profile-format.md) — the repository profile. Set-up 4, and each time a rule is used.
-- [`references/github.md`](references/github.md) — every step that talks to GitHub. Set-up 2, step 2 and step 6.
+- [`references/github.md`](references/github.md) — every step that talks to GitHub. Set-up 2, step 2, step 6 and Security.
 - [`references/finding-format.md`](references/finding-format.md) — the finding record. Set-up 1, the first gate, step 5 and step 6.
 
 ## Set-up
 
 1. **Finding records.** Read the frontmatter of the records under `~/.salmon/`, per `finding-format.md`, "Before reading a record". No records → skip to set-up 2.
-   - **A record the user names**, by its words, its path or its number in a list shown in this session; more than one matches → show them, the user picks. Its `upstream` is the run's upstream; one not on `github.com` → say this skill cannot file there, that the user can file it by hand and give the record the link, and stop.
+   - **A record the user names**, by its words, its path or its number in a list shown in this session; more than one matches → show them, the user picks. Marked `security: true` with no `public_by` → stop, per Security, before anything else; for one `in review`, `waiting on a security contact` or `handed over`, the stop also says how it stands and that continuing is the security-report skill's work. Otherwise its `upstream` is the run's upstream; one not on `github.com` → say this skill cannot file there, that the user can file it by hand and give the record the link, and stop.
      - `recorded` → it is the run's record. Read its body: the run's starting description, never its proof.
      - `in review`, `merged` or `closed` → say how it stands: its status, its links, and its `closed_reason` and `closed_link`; for `in review`, that following a filed item is the shepherd skill's work. The user chooses: stop, or run it as a new finding, with no record. That record is never updated.
-   - **Otherwise**, keep the upstream's `recorded` records for the first gate.
-   - A named record marked `security: true` → stop, per Security, before anything else.
+   - **Otherwise**, keep for the first gate the upstream's `recorded` records, and its records marked `security: true` with no `public_by` that are `in review`, `waiting on a security contact` or `handed over`.
 
    The run's record is a named record, or one confirmed at the first gate. Without one, nothing below touches a record.
 2. `github.md`, "Before the run".
@@ -110,8 +113,9 @@ The AI policy and the open-pull-request limit have no default: where the reposit
 4. The proposed change and its files.
 5. This run's rules. No profile yet: every rule, Updates and review among them, each default in use for the user to change, and a required CLA with how it is signed; then one line: these rules and the user's choices are kept for next time, with the folder. Told not to, write none. A profile read again: the entries that changed. Otherwise: the profile's path and `read_at`.
 6. Always: each conflict in the nine rules without a pick in Decisions, with both versions and their files, for the user to pick; each outside document that could not be reached, with the entry that rests on it and the date it was last read; the branch name. Never sign, accept or post a CLA sign-off for the user.
-7. Recorded findings, when the run has no record yet: each `recorded` record that looks like this finding by its `title`, `kind` and `seen_at`, with its path, for the user to confirm one or none. A confirmed one becomes the run's record; read its body. One marked `security: true` → stop, per Security.
-8. The route: issue, pull request, both, or stop, and why. A stop because upstream already covers the finding, or because it is not there on `<base>`, with a run's record: say the record will be closed with that reason.
+7. Recorded findings, when the run has no record yet: each record kept at set-up 1 that looks like this finding by its `title`, `kind` and `seen_at`, with its path, for the user to confirm one or none. A confirmed one becomes the run's record; read its body. One marked `security: true` with no `public_by` → stop, per Security; for one `in review`, `waiting on a security contact` or `handed over`, the stop also says how it stands and that continuing is the security-report skill's work, and the record is not changed.
+8. A run's record with `public_by`: it is marked as a security matter and was put in public by the security policy or by a maintainer, with its `public_note` as written. The user's approval of this gate covers it; the policy's passage is not read again.
+9. The route: issue, pull request, both, or stop, and why. A stop because upstream already covers the finding, or because it is not there on `<base>`, with a run's record: say the record will be closed with that reason.
 
 If the user stops, the branch is left in the checkout. With a run's record:
 
@@ -136,7 +140,7 @@ A route without a pull request goes from the first gate to step 5.
 
 1. Read the template files Templates lists, or use the default structure. Follow Contributing.
 2. Write in the repository's language: that of its README and of the issues and pull requests found in step 2.
-3. The issue carries the step 1 proof, short, and the upstream commit. With a run's record, the issue — or the pull request when there is no issue — also carries one line on where the finding was first met: `seen_at`'s package and version, or its commit, short; where the template asks for a version, else beside the upstream commit. Nothing else from the record goes into a draft: not its evidence, its guess or its project.
+3. The issue carries the step 1 proof, short, and the upstream commit. With a run's record, the issue — or the pull request when there is no issue — also carries one line on where the finding was first met: `seen_at`'s package and version, or its commit, short; where the template asks for a version, else beside the upstream commit. Nothing else from the record goes into a draft: not its evidence, its guess, its project or its clearance for public.
 4. The pull request names only the checks that were run.
 5. A template's checkbox that speaks for the user — a signed CLA, a guide read, a sample run — is left unticked for the user.
 6. AI policy requires disclosure → both drafts disclose, as it asks. Otherwise the drafts part of the Decisions AI disclosure, or ask the user.

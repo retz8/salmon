@@ -12,6 +12,14 @@ gh repo view <owner>/<repo> --json defaultBranchRef --jq .defaultBranchRef.name
 
 The first fails → stop and tell the user. The second is `<login>`, the third `<default-branch>`.
 
+## The user's role
+
+```
+gh repo view <owner>/<repo> --json viewerPermission --jq .viewerPermission
+```
+
+`ADMIN` → the user administers the upstream.
+
 ## Searching for existing work
 
 1. Search once per term — the error message, each function or symbol name, each file path — open and closed:

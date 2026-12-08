@@ -17,7 +17,7 @@ Three things: recording a finding, the list, and a change to a record. Every rec
 - Before writing, ask only for an upstream that cannot be settled, a version or commit the machine does not know, and a likeness to an existing record.
 - Delete or move a record only on the user's word.
 - Speak to the user in the user's terms.
-- **Security.** A finding that looks like a security vulnerability is recorded with `security: true`. Tell the user it looks like a vulnerability, must not be filed in public, and goes through the upstream's security policy.
+- **Security.** A finding that looks like a security vulnerability is recorded with `security: true`. Tell the user it looks like a vulnerability, must not be filed in public, and goes through the upstream's security policy, whatever its host; preparing the private report is the security-report skill's work.
 
 ## References
 
@@ -32,7 +32,7 @@ Reached when the user works around a defect in a dependency, or says something i
 1. **Upstream.** The one the user names. Otherwise from the machine: the installed package's own metadata, a submodule's or vendored clone's remote (`git -C <dir> remote -v`), or the current directory's remotes when the finding is in the user's own repository. Say which was taken. Nothing, or more than one candidate → ask. Still not settled → say so and stop; nothing is recorded.
 2. **Where it was seen.** `seen_at`, from what the machine holds: the package's installed version from its metadata or the lock file, or the commit a submodule or pinned dependency is at (`git -C <dir> rev-parse HEAD`). Neither → ask the user once; write the answer as given, under `version` or `commit` by what it is.
 3. **Records already there.** Read the frontmatter of the upstream's records, per "Before reading a record". One looks like the same finding:
-   - recorded or in review → the user chooses: add this sighting to it, per "A second sighting", or record it as new;
+   - recorded, in review, waiting on a security contact or handed over → the user chooses: add this sighting to it, per "A second sighting", or record it as new;
    - merged or closed → say how it ended, with its links and reason; the user chooses: record it as new, or leave it.
 4. **Write** the record, `status: recorded`. `project` is `git rev-parse --show-toplevel`, or the working directory outside a repository. Each piece of evidence is marked `run` or `described`; the guess goes under its line, or `none`.
 5. **Report:** the path; the upstream taken; the finding in one line; each piece of evidence and its mark; the guess; a version or commit the user gave, said as the user's. The upstream's `findings/` folder new in this run → one line: findings for this upstream are kept there, outside the user's project.
@@ -43,13 +43,13 @@ The user corrects anything by saying so; see "A change".
 
 The upstream the user names, or else every upstream under `~/.salmon/` with a `findings/` folder. Frontmatter only, per "Before reading a record".
 
-1. A table per upstream, headed `<owner>/<repo>`, with the host when it is not `github.com`. One row per record recorded or in review, oldest first:
+1. A table per upstream, headed `<owner>/<repo>`, with the host when it is not `github.com`. One row per record that is not merged or closed, oldest first:
    - a number, running on across tables;
    - the title, marked as a security matter where `security` is `true`;
-   - the status, in plain words;
+   - the status, in plain words: for `waiting on a security contact`, that it waits on one; for `handed over`, the `handed_over` day and either the `answered` day or that the maintainers have not answered yet; with `public_by`, that the security policy or a maintainer put it in public. The channel and the advisory's link are not shown;
    - its age since `recorded`;
    - where it was seen: the package and version, or a short commit.
-2. Under each table, one line: how many merged and closed. Neither → no line. An upstream with none recorded or in review keeps its heading and this line.
+2. Under each table, one line: how many merged and closed. Neither → no line. An upstream with no record that is not merged or closed keeps its heading and this line.
 3. No records at all → one line saying so, and where they would be kept.
 
 ## A change
@@ -57,9 +57,26 @@ The upstream the user names, or else every upstream under `~/.salmon/` with a `f
 The user names a record by its words or its number in the last list. More than one matches → show them; the user picks.
 
 - **More detail** → into the body; new evidence is appended under Evidence, without **Seen**. A corrected title changes `title` only.
-- **A link for something filed by hand** → per "Links", under `issue` or `pull_request`; a recorded record moves to in review.
-- **Merged**, **dropped**, or **back** to an earlier status → per "The moves". Dropped sets `closed_reason: the user dropped it`.
+- **A link for something filed by hand** → per "Links", under `issue` or `pull_request`; a recorded record moves to in review. On a record with `security: true` and no `public_by`, one more line: the record is still marked as a security matter.
+- **Merged**, **dropped**, or **back** to an earlier status → per "The moves". Dropped sets `closed_reason: the user dropped it`; a security record can be dropped at any time.
+- **Marked or unmarked as a security matter** → `security` set to `true` or `false`, per "Marking a record".
 - **A wrong upstream** → move it, per "Deleting and moving a record".
 - **Delete** → only when the user asks for deletion in so many words.
 
 Report each change in one line, with the path.
+
+### A security record
+
+On the user's word, for an upstream on any host, the moves that need nothing prepared, per "A security matter". `waiting on a security contact` is never written: a user who asks for a security contact by hand keeps the record `recorded` until the report is sent.
+
+| The user says | The record | An entry under `After the hand-over` |
+|---|---|---|
+| It was reported privately, by hand | Ask for the day it was sent, where it went, and the link where the channel gave one. `handed over`, per "Sent by hand"; `security: true` in the same write where it was not yet marked | No |
+| The maintainers answered | `answered`, the first time | Yes |
+| They fixed it | `closed`, `the maintainers fixed it`, with the advisory, release or commit the user gives in `closed_link` | Yes |
+| They said it is not a vulnerability, and the user drops it | `closed`, `the maintainers said it is not a vulnerability`, with what they said in `closed_note` | Yes |
+| They said it was already reported | `closed`, `the maintainers said it was already reported`, with what they said in `closed_note` | Yes |
+| A maintainer said it is not a security matter, or that it may be filed in public | `public_by: a maintainer`, and `public_note` with what the user said they said, per "Cleared for public" | Yes |
+| Dropped, or a closed record moved back | Per "The moves" | No |
+
+The first time the user says what the maintainers said, `answered` is written too. An entry is dated today and holds **Told** alone, per "An entry after the hand-over". `public_by: the security policy` is never written.

@@ -25,12 +25,12 @@ In the commands: `<owner>/<repo>` is the upstream, `<n>` the item, `<path>` the 
 - Replies: in the repository's language, no commit hashes, how they answer per the user's own instructions to their agent. Gates: in the user's language.
 - Work only in the upstream checkout. Never touch the user's own project.
 - Never sign a CLA or a commit sign-off for the user.
-- **Security.** When the work shows a security vulnerability, or a maintainer says the item is one: stop on the item. No reply with further detail, no push, no edit or deletion of what is posted. Tell the user why, point to `github.md`, "The security policy", and end the item.
+- **Security.** When the work shows a security vulnerability, a maintainer says the item is one, or its record is marked as one (see "A security item"): stop on the item, unless its record has `public_by` or a maintainer's comment put it in public in this run. No reply with further detail, no push, no edit or deletion of what is posted. A matching record not yet marked is marked `security: true`, per `finding-format.md`, "Marking a record", and nothing else in it changes. Tell the user why. Where the user administers the upstream — `viewerPermission` is `ADMIN` in `github.md`, "The repository" — point to the host's own advisory process, on GitHub a draft security advisory in the repository, and say the fix must not go through a public issue or pull request first. Otherwise point to `github.md`, "The security policy", and say that preparing the private report is the security-report skill's work. End the item. The one exception: a maintainer's comment that puts the finding in public, per "A security item".
 
 ## References
 
 - [`references/profile-format.md`](references/profile-format.md) — the repository profile. Set-up 2, step 3, and each time a rule is used.
-- [`references/finding-format.md`](references/finding-format.md) — the finding record. The list, step 5.
+- [`references/finding-format.md`](references/finding-format.md) — the finding record. The list, step 5, its security records, and a security item.
 - [`references/github.md`](references/github.md) — every step that talks to GitHub.
 
 ## Set-up
@@ -74,24 +74,40 @@ A prompt naming an item skips the list and goes to the item; the list comes at i
    - **Pull requests:** number, title, where it stands — review, conflicts, checks, draft — what waits on the user or on whom it waits and since when, and the issue it closes.
    - **Issues and discussions:** number, title, what waits on the user or on whom it waits and since when, and the pull request someone else opened for it.
 
-   Each cell in a few plain words, never a field's raw value. What holds for every row is said once under its table, not in each row; a column empty in every row is dropped. A stale deadline goes beside what the item waits on.
+   Each cell in a few plain words, never a field's raw value. What holds for every row is said once under its table, not in each row; a column empty in every row is dropped. A stale deadline goes beside what the item waits on. A row whose item a security record points to says so, per "Security records at the list".
 4. One line: the user's merged pull requests, and closed issues, pull requests and discussions.
-5. **Finding records.** Each time the list is fetched, an empty one included: read the frontmatter of the records in `~/.salmon/github.com/<owner>/<repo>/findings/`, per `finding-format.md`, "Before reading a record". No folder or no records → skip. For each record `in review`, read its items per `github.md`, "A finding record's items", and set it per `finding-format.md`, "Which link sets the status" and "The moves":
+5. **Finding records.** Each time the list is fetched, an empty one included: read the frontmatter of the records in `~/.salmon/github.com/<owner>/<repo>/findings/`, per `finding-format.md`, "Before reading a record". No folder or no records → skip. For each record `in review`, marked as a security matter or not, read its items per `github.md`, "A finding record's items", and set it per `finding-format.md`, "Which link sets the status" and "The moves":
    - its pull request merged → `merged`;
    - its pull request closed → `closed`, `the pull request was closed without merging`; with an `issue`, that issue's state in `closed_note`;
    - no `pull_request`, its issue closed → `closed`, with the issue's reason: as a duplicate, with the item it duplicates in `closed_link`, or, where GitHub marks none, what the person who closed it said at the close in `closed_note`; as not planned; or as completed, with the pull request that closed it in `closed_link` where GitHub shows one;
    - otherwise → unchanged.
 
-   Write each change at once; it is local and needs no gate. Under the list, one line per record changed: its `title`, the item's number, and how it ended, with the reason, and for a duplicate the item it duplicates, or what the person who closed it said. No record changed → no line about records. An item that cannot be read leaves its record unchanged: one line with the record's `title`, the link and what GitHub answered, once per run.
+   Write each change at once; it is local and needs no gate. Under the list, one line per record changed: its `title`, the item's number, and how it ended, with the reason, and for a duplicate the item it duplicates, or what the person who closed it said. No record changed → no line about records. An item that cannot be read leaves its record unchanged: one line with the record's `title`, the link and what GitHub answered, once per run. Then the `handed over` records, per "Security records at the list".
 6. The user picks one. An item someone else opened is worked the same way. A closed item the user names: `github.md`, "A closed item the user names" — how it ended, who, the stated reason, the duplicated item, linked issues closed. Stop at the merge.
 
 Nothing waiting on the user → after the records' lines, say so in one line, with the nearest stale deadline, and end the run.
 
+### Security records at the list
+
+The records read in step 5, matched to the open items by their links:
+
+- **A request for a security contact.** An open issue whose link is a record's `contact_request`: its row says it is a request for a security contact and, once a maintainer has answered on it, that continuing with the contact is the security-report skill's work. An issue no record points to this way is not recognised.
+- **An item marked as a security matter.** An open item whose link is the `issue` or `pull_request` of a record with `security: true` and no `public_by` that is `in review` or `handed over`: its row says it is a security matter, and where its private report stands — not yet reported privately, or handed over, with the `handed_over` day.
+- **The public item of a `handed over` record.** For each `handed over` record with links, read its items per `github.md`, "A finding record's items". When its pull request, or with none its issue, has merged or closed, per `finding-format.md`, "Which link sets the status": one line under the list, once per run — the record's `title`, the item's number, how it ended, and that the private report still stands as handed over. For a merged pull request, ask whether that is what fixed it; on the user's yes, close the record as `the maintainers fixed it`, with the pull request in `closed_link`. No other move of such a record. While it stays `handed over`, the line comes again on each later run. An item that cannot be read: as in step 5.
+
+A private report with no public item is not mentioned.
+
 ## Working an item
+
+### A security item
+
+- **A request for a security contact**, picked: show what is new, and end the item with no plan and no draft. A reply, or closing the issue, is drafted only when the user asks, through the plan and posting gates, carrying no detail of the bug. The record is not changed.
+- **An item marked as a security matter**, picked or named: show what is new, and stop per Security, with no plan, no change and no draft. A reply is drafted only when the user asks, through the plan and posting gates, with no further detail of the flaw. Once its record has `public_by`, the item is worked like any other.
+- **A maintainer's comment that puts it in public.** On an item stopped as a security matter, by its record's mark or by this run's reading, a maintainer, per `github.md`, "Who wrote it", says on the item that it is not a security matter or that it may be handled there: show the comment in full, with who wrote it and their role in the repository, and the user confirms whether it puts the finding in public. Never clear it without that confirmation. Confirmed, with a matching record: write `public_by: a maintainer` and `public_note` with the comment's link and its first words, per `finding-format.md`, "Cleared for public"; the record returns to `in review`. With no record, the confirmation holds for this run only. Then work the item as usual.
 
 ### Step 1 — Read it
 
-`github.md`, "Reading an item". What is new runs from the user's last comment, or is everything if the user never commented. Sort each comment:
+`github.md`, "Reading an item". What is new runs from the user's last comment, or is everything if the user never commented. A request for a security contact, or an item marked as a security matter → "A security item". Sort each comment:
 
 - **Maintainer:** each open comment gets an outcome — change as asked, change differently, disagree with reasons, or answer.
 - **Other person:** list it with your check; the user picks which to answer.
