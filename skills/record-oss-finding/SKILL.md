@@ -58,7 +58,8 @@ The user names a record by its words or its number in the last list. More than o
 
 - **More detail** → into the body; new evidence is appended under Evidence, without **Seen**. A corrected title changes `title` only.
 - **A link for something filed by hand** → per "Links", under `issue` or `pull_request`; a recorded record moves to in review. On a record with `security: true` and no `public_by`, one more line: the record is still marked as a security matter.
-- **Merged**, **dropped**, or **back** to an earlier status → per "The moves". Dropped sets `closed_reason: the user dropped it`; a security record can be dropped at any time.
+- **Merged** or **dropped** → per "The moves". Dropped sets `closed_reason: the user dropped it`; a security record can be dropped at any time.
+- **Back** → a closed record returns per "The moves". Any other → one line: only a closed record moves back, and a merged one stays merged. A wrong link is replaced by giving the right one.
 - **Marked or unmarked as a security matter** → `security` set to `true` or `false`, per "Marking a record".
 - **A wrong upstream** → move it, per "Deleting and moving a record".
 - **Delete** → only when the user asks for deletion in so many words.
