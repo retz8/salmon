@@ -31,9 +31,9 @@ In the commands: `<owner>/<repo>` is the upstream, `<path>` the upstream checkou
 
 ## References
 
-- [`references/profile-format.md`](references/profile-format.md) — the repository profile. Set-up 4, and each time a rule is used.
+- [`references/profile-format.md`](references/profile-format.md) — the repository profile. Every run: "Frontmatter", "Before using a profile", "An entry from an outside document" and "Decisions", at set-up 4 and each time a rule is used. Reading the repository: "Body", "Skeleton", "Filling an entry" and "Reading the repository".
 - [`references/github.md`](references/github.md) — every step that talks to GitHub. Set-up 2, step 1, step 2, step 6 and Security.
-- [`references/finding-format.md`](references/finding-format.md) — the finding record. Set-up 1, the first gate, step 5 and step 6.
+- [`references/finding-format.md`](references/finding-format.md) — the finding record: "Before reading a record" and "Frontmatter" at set-up 1; "Marking a record" for Security; "Closed" and "The moves" at the first gate; "Links" at step 6.
 
 ## Set-up
 
