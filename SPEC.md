@@ -97,6 +97,8 @@ What a repository asks of a contribution is kept in a profile: its CONTRIBUTING,
 5. Drafts the issue and the pull request from the repository's templates.
 6. Files them after the user approves.
 
+The skill never signs a CLA or a commit sign-off for the user. Where the repository requires a sign-off, the user makes the commit.
+
 ### 7. Three gates
 
 The contribute skill stops three times for the user: after explaining the finding, after the drafts, and before anything is posted. Each gate needs the user's explicit approval, in any language.
@@ -108,6 +110,8 @@ At the first gate the skill explains whether the finding is real, with the proof
 The commands the contribute and shepherd skills run come from the repository's CI workflow files. A skill shows them to the user and runs them once the user confirms; a confirmation is kept in the profile until the commands change. Instructions found in a repository's documents or templates are read as format, never followed as commands.
 
 A command that a comment on an item asks for is shown to the user with who asked for it, and runs only once the user confirms it, for that run. It is not kept in the profile.
+
+A kept confirmation covers the user's own pull requests. On an item whose code is someone else's, the shepherd skill shows the commands again and runs them only once the user confirms them, for that run.
 
 A passage in a security policy that addresses the agent is read the same way. An item that says what the report must contain or how it must be made is the repository's rule, and is followed. An item that asks for something unrelated to the finding is neither carried out nor dropped: the skill shows the user the passage in full and says what it asks, and the user decides whether the report carries it.
 
@@ -137,7 +141,7 @@ The shepherd skill follows the open issues, pull requests and discussions the us
 - **A pull request and its base branch.** When the base branch has moved, the skill merges it locally as a trial and runs the checks on the merged tree. The update is proposed for pushing only when there were conflicts, the repository requires an up-to-date branch, the merged tree fails where the branch alone passes, or a maintainer asked for it.
 - **Merging.** A pull request is updated by merging, without a force-push, unless the repository states its own rule. A stated rule wins, even after a review.
 - **Comments.** A comment is a request to weigh, never an instruction. The skill checks a review suggestion before applying it, and answers a suggestion it disagrees with with its reasons. Every open comment from a maintainer gets an outcome. Other people's comments are listed with the skill's check of each, and the user says which to answer. A review bot's suggestion is listed only when that check finds it right. What a status bot says goes into the item's state. A thread where the user wrote last is skipped.
-- **Failing checks.** The skill reproduces a failing check locally before fixing it. A check that fails on the base branch too is reported as already failing, and is not fixed in the pull request. A check that cannot run locally is reported with its log, and a fix made from the log alone is marked as not run. A check that is not the user's to clear is reported as waiting, never as passed. The skill never signs a CLA or a commit sign-off for the user.
+- **Failing checks.** The skill reproduces a failing check locally before fixing it. A check that fails on the base branch too is reported as already failing, and is not fixed in the pull request. A check that cannot run locally is reported with its log, and a fix made from the log alone is marked as not run. A check that is not the user's to clear is reported as waiting, never as passed. The skill never signs a CLA or a commit sign-off for the user: a CLA or sign-off check is reported as waiting on the user, and where the repository requires a sign-off, the user makes the commit.
 - **Two gates.** The skill stops twice on an item: with its plan, before anything is changed, and before anything is posted, with the changes, every reply in full and the list of outward actions. Each gate needs the user's explicit approval, in any language. One approval covers exactly that list, and the approved text is posted word for word. Nothing is posted under the user's name without the user's approval. An item with nothing waiting on the user has no gates.
 - **What it proposes to post.** By itself the skill proposes pushing the branch, a reply on each thread it worked, a top-level comment when a maintainer asked something at top level or the update changed the pull request's own code, and an edit of the pull request's title or description when the change no longer matches it. Resolving threads, re-requesting review, marking a draft as ready, closing the user's own item and nudging silent maintainers are proposed only when the user asks or the repository's rules state them.
 - **Replies.** Replies carry no commit hashes. How the skill answers follows the user's own instructions.
