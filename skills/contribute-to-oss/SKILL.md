@@ -150,7 +150,7 @@ A route without a pull request goes from the first gate to step 5.
 ## Second gate — the drafts
 
 1. Both drafts in full, as they would be posted, each in a code fence longer than any fence it holds, `{issue-number}` and `{pull-request-number}` as they are. A translation on request.
-2. The diff, and the step 1 proof without and with the change.
+2. The diff, each commit message in full — the CHANGELOG fill-in commit's included, when there is one — and the step 1 proof without and with the change.
 3. Each check and its step 4 record.
 4. Overlapping open pull requests not reported at the first gate.
 
