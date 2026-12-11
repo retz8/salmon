@@ -115,7 +115,7 @@ The AI policy and the open-pull-request limit have no default: where the reposit
 6. Always: each conflict in the nine rules without a pick in Decisions, with both versions and their files, for the user to pick; each outside document that could not be reached, with the entry that rests on it and the date it was last read; the branch name. Never sign, accept or post a CLA sign-off for the user.
 7. Recorded findings, when the run has no record yet: each record kept at set-up 1 that looks like this finding by its `title`, `kind` and `seen_at`, with its path, for the user to confirm one or none. A confirmed one becomes the run's record; read its body. One marked `security: true` with no `public_by` → stop, per Security; for one `in review`, `waiting on a security contact` or `handed over`, the stop also says how it stands and that continuing is the security-report skill's work, and the record is not changed.
 8. A run's record with `public_by`: it is marked as a security matter and was put in public by the security policy or by a maintainer, with its `public_note` as written. The user's approval of this gate covers it; the policy's passage is not read again.
-9. The route: issue, pull request, both, or stop, and why. A stop because upstream already covers the finding, or because it is not there on `<base>`, with a run's record: say the record will be closed with that reason.
+9. The route: issue, pull request, both, or stop, and why. An open issue for the finding that no pull request fixes takes a pull request for that issue. Upstream already covers the finding only when the existing work leaves nothing to add: it is fixed, or an open pull request fixes it. A stop for either reason, or because it is not there on `<base>`, with a run's record: say the record will be closed with that reason.
 
 If the user stops, the branch is left in the checkout. With a run's record:
 
@@ -144,7 +144,7 @@ A route without a pull request goes from the first gate to step 5.
 4. The pull request names only the checks that were run.
 5. A template's checkbox that speaks for the user — a signed CLA, a guide read, a sample run — is left unticked for the user.
 6. AI policy requires disclosure → both drafts disclose, as it asks. Otherwise the drafts part of the Decisions AI disclosure, or ask the user.
-7. Issue and pull request together → the pull request refers to the issue as `{issue-number}`, per `github.md`, "Filing".
+7. Issue and pull request together → the pull request refers to the issue as `{issue-number}`, per `github.md`, "Filing". A pull request for an existing issue refers to it by its number, in the same form.
 
 ## Second gate — the drafts
 
@@ -166,4 +166,4 @@ The list, in order: create the fork, when needed; push `<branch>`; open the issu
 
 Then `github.md`, "Filing" and "When a step fails", and give the user each posted item's link.
 
-With a run's record, write each item's link into it, per `finding-format.md`, "Links", as soon as the item is posted: the issue under `issue`, the pull request under `pull_request`. The first link moves the record to `in review`. These writes are local and are not on the third gate's list. Give the record's path beside the links.
+With a run's record, write each item's link into it, per `finding-format.md`, "Links", as soon as the item is posted: the issue under `issue`, the pull request under `pull_request`; an existing issue the pull request is for goes under `issue` with it. The first link moves the record to `in review`. These writes are local and are not on the third gate's list. Give the record's path beside the links.
