@@ -20,7 +20,7 @@ In the commands: `<owner>/<repo>` is the upstream, `<path>` the upstream checkou
 - Commands run in the repository are its CI commands, the step 1 proof, or a command a comment on an item asks for, shown with who asked. Each runs only after the user confirms it; only a CI command's confirmation is kept in Decisions.
 - Each choice of a kind the profile's Decisions holds goes into it, per `profile-format.md`, and is not asked again. When one is first written, say in one line that it is kept for next time and can be changed by saying so.
 - A gate passes only on the user's explicit approval, in any language. Anything else is answered or applied, and the gate is shown again. Each gate ends with one line saying what approving it does. Language and length follow the user's own instructions to their agent.
-- Never sign, accept or post a CLA sign-off for the user.
+- Never sign, accept or post a CLA sign-off for the user. Where the CLA entry says commits are signed off, each commit is staged and its message shown, and the user makes it with their sign-off.
 - Speak to the user in the user's terms: a record's status in plain words, and `{issue-number}` and `{pull-request-number}` said to be filled in at filing. The gates, the profile and the skill's other names for its own parts stay internal.
 - Work only in the upstream checkout. The project the user met the finding in is never touched.
 - A finding record is read and updated per `finding-format.md`, and never created.
