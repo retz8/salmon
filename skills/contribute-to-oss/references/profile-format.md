@@ -205,8 +205,6 @@ The user's choices for this repository. Each is written as the user makes it, an
 | Commands | Each command the user confirmed, as run; each job the user dropped | The job's CI commands change |
 | Open pull requests | Whether to go on, told the count, where no limit is stated | The limit becomes stated |
 
-The replies part of AI disclosure is written both where the AI policy requires nothing and where the policy does not say whether it reaches comments.
-
 The user changes a decision by saying so in any run.
 
 ## Reading the repository
