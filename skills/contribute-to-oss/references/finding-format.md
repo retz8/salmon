@@ -80,7 +80,7 @@ Markdown. Three level-two headings, always present, in this order. A security re
 |---|---|
 | The finding | What was expected and what happened instead, in the user's project or in the upstream's own code, in a few sentences |
 | Evidence | Each piece of evidence, as its own entry |
-| Guess at the cause | The guess, under the line `Not shown — a guess, not evidence.`; or `none` |
+| Guess at the cause | The guess, the user's or the session's, under the line `Not shown — a guess, not evidence.`; with no guess, `none` alone |
 | After the hand-over | Each return of the user after the hand-over, as its own entry; in a security record only |
 
 ### A piece of evidence
