@@ -139,7 +139,7 @@ A route without a pull request goes from the first gate to step 5.
 
 ## Step 5 — Draft
 
-1. Read the template files Templates lists, or use the default structure. Follow Contributing.
+1. Read the template files Templates lists, or use the default structure. Follow Contributing. Of several issue templates, take the one whose name and `about` or `description` match the finding's kind; with no clear match, the second gate names the one taken. A YAML issue form is drafted as Markdown, one heading per field label in the form's order, every required field filled; the second gate says the form's labels are not applied when it is filed this way.
 2. Write in the repository's language: that of its README and of the issues and pull requests found in step 2.
 3. The issue carries the step 1 proof, short, and the upstream commit. With a run's record, the issue — or the pull request when there is no issue — also carries one line on where the finding was first met: `seen_at`'s package and version, or its commit, short; where the template asks for a version, else beside the upstream commit. Nothing else from the record goes into a draft: not its evidence, its guess, its project or its clearance for public.
 4. The pull request names only the checks that were run.
