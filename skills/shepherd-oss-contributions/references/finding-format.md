@@ -190,7 +190,7 @@ Not shown — a guess, not evidence.
 
 A link is the item's own page on the host, with no query, no fragment and no trailing slash. A link the user gives by hand is brought to that form before it is written.
 
-A finding matches a record when its issue link equals the record's `issue`, or its pull request link equals the record's `pull_request`. From filing on, a finding is matched to its record by its links alone.
+A skill that checks a filed item on its host matches the item to a record when its issue link equals the record's `issue`, or its pull request link equals the record's `pull_request`: from filing on, by the links alone. Recording a new finding looks for a likeness instead, by the frontmatter.
 
 ## Status
 
