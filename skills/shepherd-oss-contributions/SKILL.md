@@ -1,5 +1,5 @@
 ---
-name: shepherd-upstream-oss
+name: shepherd-oss-contributions
 description: Follows the user's open issues, pull requests and discussions in an open-source repository through replies, review and CI — one repository and one item at a time. Lists the open items with what is waiting on the user; for the item picked, reads what is new, tries the base branch merged in, reproduces failing checks, weighs each review comment, makes the changes and drafts every reply, and posts only after the user approves at two gates. Keeps a filed finding's record up to date when its item merges or closes. Use when the user asks to follow up on, answer or update their open issues, pull requests or discussions.
 license: Apache-2.0
 compatibility: Needs git and the GitHub command-line tool gh, logged in. Supports repositories on GitHub.

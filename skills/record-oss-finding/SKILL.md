@@ -1,5 +1,5 @@
 ---
-name: record-upstream-oss-finding
+name: record-oss-finding
 description: Records a finding for an open-source project that is not yet filed — a defect, a feature, documentation, tests, performance and the like — from what the session already holds, lists the recorded findings, and changes a record when the user says so. Works on local files only, for an upstream on any host. Use when the user asks to record, note, list or update a finding for an upstream project; also offer it once, in one line, when the user works around a defect in a dependency or says something is upstream's fault.
 license: Apache-2.0
 compatibility: Needs only the local file system; makes no network call. Supports upstreams on any host.

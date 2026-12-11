@@ -44,10 +44,10 @@ A user can describe a finding in a prompt and go straight to the contribute skil
 
 The pack has four skills:
 
-- **contribute**: shows the finding, writes the change and its test, drafts the issue and the pull request, and files them after the user approves.
-- **shepherd**: follows the user's open issues, pull requests and discussions through replies, review and CI.
-- **record-finding**: keeps a record of findings not yet filed, until they are.
-- **security-report**: shows a vulnerability, drafts the private report and, where the user chooses, a patch, and hands them to the user to send through the repository's own security policy.
+- **contribute**, `contribute-to-oss`: shows the finding, writes the change and its test, drafts the issue and the pull request, and files them after the user approves.
+- **shepherd**, `shepherd-oss-contributions`: follows the user's open issues, pull requests and discussions through replies, review and CI.
+- **record-finding**, `record-oss-finding`: keeps a record of findings not yet filed, until they are.
+- **security-report**, `report-oss-vulnerability`: shows a vulnerability, drafts the private report and, where the user chooses, a patch, and hands them to the user to send through the repository's own security policy.
 
 Each skill works when installed alone, and each is worth installing alone. A skill never links to a sibling skill's files.
 
@@ -186,6 +186,5 @@ When a finding in a contribute run looks like a vulnerability, or an item the sh
 
 ## Open items
 
-- Each skill's final name.
 - Whether a team can share finding records.
 - The kinds of contribution and the proof each takes, checked against GitHub's Open Source Guides and the All Contributors contribution types.
