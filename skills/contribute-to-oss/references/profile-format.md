@@ -211,6 +211,8 @@ The user changes a decision by saying so in any run.
 
 ## Reading the repository
 
+Read at the default branch's current commit: CONTRIBUTING wherever it sits; the issue and pull-request templates under `.github/`, at the root and under `docs/`; the Markdown files at the root; each file these point to for how a contribution is made, a document outside the repository included; the CI commands from `.github/workflows/`, with the local actions they use; a stale or auto-close rule from the workflow files or a bot's configuration file; for an inferred Commit format, the default branch's last 100 commit subjects, merges left out; for an inferred Branch naming, the head branches of the pull requests opened from forks among the last 100 merged.
+
 Fill the skeleton anew, all ten entries, `read_at` set to the commit read, and Decisions carried over less those dropped. Write the whole file at once, creating its folders when they do not exist. A new profile is written by default, with the decisions made so far, and the user is told once, in the user's terms, that the repository's rules and the user's choices are kept for next time, and where. Told not to, the skill writes none in that run, and deletes one it wrote.
 
 A profile in format `1` is rewritten whole in format `3`: its Decisions are carried over, its AI disclosure becomes the drafts part, and the replies and reports parts are `not decided`.
