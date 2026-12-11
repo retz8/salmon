@@ -123,7 +123,7 @@ A security report discloses as the security policy asks. Where the policy is sil
 
 ### 10. Open pull requests
 
-Before opening a pull request, the contribute skill counts the user's open pull requests in that repository. It keeps to the repository's limit where one is set. Where none is set, it tells the user the count and the user decides, and the profile keeps the choice. Salmon sets no limit of its own.
+When the route includes a pull request, the contribute skill counts the user's open pull requests in that repository, shows the count at the first gate, and counts again before filing. It keeps to the repository's limit where one is set. Where none is set, it tells the user the count and the user decides, and the profile keeps the choice. Salmon sets no limit of its own.
 
 ### 11. What the shepherd skill does
 
