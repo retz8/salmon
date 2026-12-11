@@ -49,12 +49,12 @@ The upstream the user names, or else every upstream under `~/.salmon/` with a `f
    - the status, in plain words: for `waiting on a security contact`, that it waits on one; for `handed over`, the `handed_over` day and either the `answered` day or that the maintainers have not answered yet; with `public_by`, that the security policy or a maintainer put it in public. The channel and the advisory's link are not shown;
    - its age since `recorded`;
    - where it was seen: the package and version, a short commit, or not known.
-2. Under each table, one line: how many merged and closed. Neither → no line. An upstream with no record that is not merged or closed keeps its heading and this line.
+2. Under each table, one line: how many merged and closed, which the user can still name by their words. Neither → no line. An upstream with no record that is not merged or closed keeps its heading and this line.
 3. No records at all → one line saying so, and where they would be kept.
 
 ## A change
 
-The user names a record by its words or its number in the last list. More than one matches → show them; the user picks.
+The user names a record by its words, merged and closed ones included, or by its number in the last list. More than one matches → show them; the user picks.
 
 - **More detail** → into the body; new evidence is appended under Evidence, without **Seen**. A corrected title changes `title` only.
 - **A link for something filed by hand** → per "Links", under `issue` or `pull_request`; a recorded record moves to in review. On a record with `security: true` and no `public_by`, one more line: the record is still marked as a security matter.
