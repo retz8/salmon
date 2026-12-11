@@ -54,6 +54,14 @@ gh repo view <owner>/<repo> --json viewerPermission --jq .viewerPermission
    gh pr list --repo <owner>/<repo> --state open --limit 1000 --json number,title,url,files --jq '.[] | {number, title, url, files: [.files[].path]}'
    ```
 
+## The pull request of a commit
+
+```
+gh api repos/<owner>/<repo>/commits/<sha>/pulls --jq '.[] | {number, title, state, merged_at, html_url}'
+```
+
+Nothing printed → the commit came with no pull request.
+
 ## Branch naming from history
 
 The head branches of merged pull requests opened from forks:

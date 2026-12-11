@@ -32,7 +32,7 @@ In the commands: `<owner>/<repo>` is the upstream, `<path>` the upstream checkou
 ## References
 
 - [`references/profile-format.md`](references/profile-format.md) — the repository profile. Set-up 4, and each time a rule is used.
-- [`references/github.md`](references/github.md) — every step that talks to GitHub. Set-up 2, step 2, step 6 and Security.
+- [`references/github.md`](references/github.md) — every step that talks to GitHub. Set-up 2, step 1, step 2, step 6 and Security.
 - [`references/finding-format.md`](references/finding-format.md) — the finding record. Set-up 1, the first gate, step 5 and step 6.
 
 ## Set-up
@@ -99,7 +99,7 @@ The AI policy and the open-pull-request limit have no default: where the reposit
 
 3. Run it with the confirmed commands, and keep the output. A test becomes the pull request's test.
 4. Where the suite cannot express it, use a standalone script, and say so at the first gate.
-5. When the finding is not there on `<base>` — the defect does not reproduce, the behaviour exists, the doc is right — recommend stopping at the first gate.
+5. When the finding is not there on `<base>` — the defect does not reproduce, the behaviour exists, the doc is right — recommend stopping at the first gate, and look for the change that removed it: `git log --format='%h %s' <base> -- <files involved>`, since the version or commit it was seen at where known; for each commit that looks like it, `github.md`, "The pull request of a commit". An item that explains the removal means upstream already covers the finding, with that item; a commit with no item, or none found, means it is not there on `<base>`.
 
 ## Step 2 — Search existing work
 
