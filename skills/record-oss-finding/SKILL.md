@@ -14,9 +14,8 @@ Three things: recording a finding, the list, and a change to a record. Every rec
 - Write only under `~/.salmon/`. Never write into the user's project.
 - No network: no upstream checkout, no search of upstream, no check of a linked item on its host.
 - Record only what the session holds. The record claims what was seen in the user's project, not that it holds on the upstream's default branch.
-- Before writing, ask only for an upstream that cannot be settled, a version or commit the machine does not know, and a likeness to an existing record.
 - Delete or move a record only on the user's word.
-- Speak to the user in the user's terms.
+- Speak to the user in the user's language, with no record keys or status codes.
 - **Security.** A finding that looks like a security vulnerability is recorded with `security: true`. Tell the user it looks like a vulnerability, must not be filed in public, and goes through the upstream's security policy, whatever its host; preparing the private report is the security-report skill's work.
 
 ## References
@@ -29,13 +28,15 @@ Reached when the session shows a defect in a dependency, or the user works aroun
 
 ## Recording
 
-1. **Upstream.** The one the user names. Otherwise from the machine: the installed package's own metadata, a submodule's or vendored clone's remote (`git -C <dir> remote -v`), or the current directory's remotes when the finding is in the user's own repository. Say which was taken. Nothing, or more than one candidate → ask. Still not settled → say so and stop; nothing is recorded.
+Before writing, ask only for an upstream that cannot be settled, a version or commit the machine does not know, and a likeness to an existing record.
+
+1. **Upstream.** The one the user names. Otherwise from the machine: the installed package's own metadata, a submodule's or vendored clone's remote (`git -C <dir> remote -v`), or the current directory's remotes when the finding is in the user's own repository. Nothing, or more than one candidate → ask. Still not settled → say so and stop; nothing is recorded.
 2. **Where it was seen.** `seen_at`, from what the machine holds: the package's installed version from its metadata or the lock file; the commit a dependency is pinned to, from the lock file, or for a submodule or a clone `git -C <dir> rev-parse HEAD`; in the user's own repository, its `HEAD`. None → ask the user once; write the answer as given, under `version` or `commit` by what it is. The user does not know → no `seen_at`.
 3. **Records already there.** Read the frontmatter of the upstream's records, per "Before reading a record". One looks like the same finding:
    - recorded, in review, waiting on a security contact or handed over → the user chooses: add this sighting to it, per "A second sighting", or record it as new;
    - merged or closed → say how it ended, with its links and reason; the user chooses: record it as new, or leave it.
-4. **Write** the record, `status: recorded`. `project` is `git rev-parse --show-toplevel`, or the working directory outside a repository. Each piece of evidence is marked `run` or `described`; the guess goes under its line, or `none`.
-5. **Report:** the path; the upstream taken; the finding in one line; each piece of evidence and its mark; the guess; a version or commit the user gave, said as the user's, or that it is not known. The upstream's `findings/` folder new in this run → one line: findings for this upstream are kept there, outside the user's project.
+4. **Write** the record, `status: recorded`. The title, the kind and the package come from the session, not asked. `project` is `git rev-parse --show-toplevel`, or the working directory outside a repository. Each piece of evidence is marked `run` or `described`; the guess, the user's or the session's, goes under its line, or `none`.
+5. **Report:** the path; the upstream taken, and from where; the title and the kind; each piece of evidence, as run in the session or described by the user; the guess; a version or commit the user gave, said as the user's, or that it is not known. With `security: true`, the security warning, per Rules. The upstream's `findings/` folder new in this run → one line: findings for this upstream are kept there, outside the user's project.
 
 The user corrects anything by saying so; see "A change".
 
