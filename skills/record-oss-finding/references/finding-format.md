@@ -263,7 +263,7 @@ A skill that files findings in public stops on a record with `security: true` un
 
 ### Its statuses
 
-A record marked as a security matter is `recorded`, `waiting on a security contact`, `handed over` or `closed`.
+A record marked as a security matter is `recorded`, `waiting on a security contact`, `handed over` or `closed`; or `in review`, when it was filed before it became one, until the hand-over, or once cleared for public with links.
 
 - **Waiting on a security contact.** The record turns `waiting on a security contact` when the skill hands the request for a security contact to the user. `contact_request` is written, as every link is, when the user gives the request's link; it is not `issue`. The record holds no day for the wait. When the contact arrives and the report is handed over, `contact_request` stays and `channel` takes the contact.
 - **Handed over.** The record turns `handed over`, and `handed_over` and `channel` are written, when the skill first shows the finished report. Later hand-overs for the same record, such as a reply to a question or a changed patch, do not move the day.
