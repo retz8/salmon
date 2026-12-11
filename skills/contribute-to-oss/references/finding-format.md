@@ -37,7 +37,7 @@ YAML, in this order:
 | `status` | `recorded`, `in review`, `merged` or `closed`; for a security matter also `waiting on a security contact` or `handed over` | Always |
 | `recorded` | The day the finding was recorded, `YYYY-MM-DD` | Always |
 | `project` | The root of the project the finding was met in, on this machine: its git root, or the working directory when there is no repository; `~` for the home folder | Always |
-| `seen_at` | Where it was seen, in three sub-keys: `package`, the package's name; `version`, its installed version; `commit`, the full SHA where the dependency is pinned to a commit | Always, with at least one of `version` or `commit` |
+| `seen_at` | Where it was seen, in three sub-keys: `package`, the package's name; `version`, its installed version; `commit`, the full SHA where the dependency is pinned to a commit, or of the user's own repository | When known, with at least one of `version` or `commit` |
 | `security` | `true` when the finding looks like a security vulnerability, else `false` | Always |
 | `issue` | The issue's link | When there is one |
 | `pull_request` | The pull request's link | When there is one |
@@ -53,7 +53,7 @@ YAML, in this order:
 | `closed_note` | One line for what the reason cannot hold, such as what the maintainer said when closing, or that the issue is still open while the pull request closed | When there is one |
 
 - A key or a `seen_at` sub-key with nothing to write is left out.
-- `seen_at` holds only what the machine already knows. No lookup is made, and no commit is guessed from a version.
+- `seen_at` holds only what the machine already knows, or what the user gives when it does not. No lookup is made, and no commit is guessed from a version. Where neither knows, `seen_at` is left out, and a reader says where it was seen is not known.
 - A record follows at most one issue and one pull request. On a host where a pull request goes by another name, the user says which key a link filed by hand goes under.
 - `recorded` is the day of recording; `handed_over` and `answered` are named for what they date.
 - A value is quoted where YAML needs it. `version` is always quoted, so that a version such as `1.10` is read as written.

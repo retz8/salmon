@@ -30,12 +30,12 @@ Reached when the user works around a defect in a dependency, or says something i
 ## Recording
 
 1. **Upstream.** The one the user names. Otherwise from the machine: the installed package's own metadata, a submodule's or vendored clone's remote (`git -C <dir> remote -v`), or the current directory's remotes when the finding is in the user's own repository. Say which was taken. Nothing, or more than one candidate → ask. Still not settled → say so and stop; nothing is recorded.
-2. **Where it was seen.** `seen_at`, from what the machine holds: the package's installed version from its metadata or the lock file, or the commit a submodule or pinned dependency is at (`git -C <dir> rev-parse HEAD`). Neither → ask the user once; write the answer as given, under `version` or `commit` by what it is.
+2. **Where it was seen.** `seen_at`, from what the machine holds: the package's installed version from its metadata or the lock file; the commit a dependency is pinned to, from the lock file, or for a submodule or a clone `git -C <dir> rev-parse HEAD`; in the user's own repository, its `HEAD`. None → ask the user once; write the answer as given, under `version` or `commit` by what it is. The user does not know → no `seen_at`.
 3. **Records already there.** Read the frontmatter of the upstream's records, per "Before reading a record". One looks like the same finding:
    - recorded, in review, waiting on a security contact or handed over → the user chooses: add this sighting to it, per "A second sighting", or record it as new;
    - merged or closed → say how it ended, with its links and reason; the user chooses: record it as new, or leave it.
 4. **Write** the record, `status: recorded`. `project` is `git rev-parse --show-toplevel`, or the working directory outside a repository. Each piece of evidence is marked `run` or `described`; the guess goes under its line, or `none`.
-5. **Report:** the path; the upstream taken; the finding in one line; each piece of evidence and its mark; the guess; a version or commit the user gave, said as the user's. The upstream's `findings/` folder new in this run → one line: findings for this upstream are kept there, outside the user's project.
+5. **Report:** the path; the upstream taken; the finding in one line; each piece of evidence and its mark; the guess; a version or commit the user gave, said as the user's, or that it is not known. The upstream's `findings/` folder new in this run → one line: findings for this upstream are kept there, outside the user's project.
 
 The user corrects anything by saying so; see "A change".
 
@@ -48,7 +48,7 @@ The upstream the user names, or else every upstream under `~/.salmon/` with a `f
    - the title, marked as a security matter where `security` is `true`;
    - the status, in plain words: for `waiting on a security contact`, that it waits on one; for `handed over`, the `handed_over` day and either the `answered` day or that the maintainers have not answered yet; with `public_by`, that the security policy or a maintainer put it in public. The channel and the advisory's link are not shown;
    - its age since `recorded`;
-   - where it was seen: the package and version, or a short commit.
+   - where it was seen: the package and version, a short commit, or not known.
 2. Under each table, one line: how many merged and closed. Neither → no line. An upstream with no record that is not merged or closed keeps its heading and this line.
 3. No records at all → one line saying so, and where they would be kept.
 
