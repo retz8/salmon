@@ -88,11 +88,11 @@ Markdown. Three level-two headings, always present, in this order. A security re
 A level-three heading of a few words naming what the entry shows, then labelled parts:
 
 - **Marked** — `run` or `described`.
-- For `run`: **Command**, the command as run, and **Output**. A command run in a folder other than `project` names that folder first, as a path from `project`: `(in packages/core)`. The command is written whole, as run: never shortened, summarised or stood in for by a description. A script the session wrote and ran is written whole in one more labelled part, **Script**, under the name the command calls it by.
+- For `run`: **Command**, the command as run, and **Output**. For a file the session read without a command, **Read** in place of **Command**: the file's path from `project` and the lines read; **Output** holds those lines. A command run in a folder other than `project` names that folder first, as a path from `project`: `(in packages/core)`. The command is written whole, as run: never shortened, summarised or stood in for by a description. A script the session wrote and ran is written whole in one more labelled part, **Script**, under the name the command calls it by.
 - For `described`: **Described**, what the user said, in the user's words.
 - For a proof run on the upstream's own code: **Ran on**, the upstream's branch or release tag, and the full commit. An entry without **Ran on** is something seen in the user's project.
 
-An entry is `run` only when its command was run in the session; a command the user ran and pasted the output of is `described`. Something read in a file is `run`, with the command that printed it; when nothing printed it, it is `described`. Output is trimmed, never reworded: long output keeps the lines that show the finding, with a line saying how many were left out. An entry carries no date. A proof run again after the hand-over carries **Ran on** like any other proof entry, and takes its day from the `After the hand-over` entry that names it. No workaround is recorded.
+An entry is `run` only when its command was run in the session; a command the user ran and pasted the output of is `described`. Something read in a file in the session is `run`, with the command that printed it, or with **Read**. Output is trimmed, never reworded: long output keeps the lines that show the finding, with a line saying how many were left out. An entry carries no date. A proof run again after the hand-over carries **Ran on** like any other proof entry, and takes its day from the `After the hand-over` entry that names it. No workaround is recorded.
 
 ### A second sighting
 
@@ -148,6 +148,7 @@ closed_note: <one line>
 - **Marked:** run
 - **Ran on:** <the upstream's branch or release tag>, <full commit>, for a proof run on the upstream's own code
 - **Command:** (in `<the folder, from project>`, when not `project`) `<the command as run>`
+- **Read:** `<the file, from project>`, lines <first>–<last>, in place of **Command** for a file read without one
 - **Script:** `<its name>`, when the session wrote it
 
   ```
