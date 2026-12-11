@@ -46,8 +46,9 @@ In the commands: `<owner>/<repo>` is the upstream, `<path>` the upstream checkou
    The run's record is a named record, or one confirmed at the first gate. Without one, nothing below touches a record.
 2. `github.md`, "Before the run".
 3. **Checkout.** The Decisions checkout, or ask the user where to work.
-   - An existing clone: `git -C <path> remote -v`; `<remote>` is the remote whose URL is `github.com/<owner>/<repo>`. Then `git -C <path> fetch <remote>`.
+   - An existing clone: `git -C <path> remote -v`; `<remote>` is the remote whose URL is `https://github.com/<owner>/<repo>` or `git@github.com:<owner>/<repo>`, with or without `.git`. None → propose `git -C <path> remote add upstream https://github.com/<owner>/<repo>.git`, and once the user confirms, `<remote>` is `upstream`. Then `git -C <path> fetch <remote>`. Output from `git -C <path> status --porcelain --untracked-files=no` → stop and say so; go on only on the user's word.
    - Otherwise propose `<path>`, and once the user confirms: `git clone https://github.com/<owner>/<repo>.git <path>`. `<remote>` is `origin`.
+   - A checkout that is the project the user met the finding in → propose a separate worktree of it, `git -C <project> worktree add <path> <base>`, and once the user confirms, `<path>` is the checkout.
 
    Every later command runs in `<path>`.
 4. **Profile**, at `~/.salmon/github.com/<owner>/<repo>/profile.md`, per `profile-format.md`, "Before using a profile". To check for changes:
