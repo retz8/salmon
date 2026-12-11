@@ -72,6 +72,7 @@ What a repository asks of a contribution is kept in a profile: its CONTRIBUTING,
 
 `record-finding` records a finding not yet filed: what it is, how it was shown, the version or commit it was seen at, its status and its links.
 
+- The record-finding skill runs when the user asks. It may also offer to record a finding, once and in one line, when the session shows a defect in a dependency, when the user works around one, or when the user says something is upstream's fault. It records only when the user says yes, and does not offer again for the same finding.
 - Records are kept in `~/.salmon/`, by upstream repository, one file per finding, next to the profile: `~/.salmon/<host>/<owner>/<repo>/findings/<date>-<slug>.md`, named by the day it was recorded and a few words from its title. Salmon never writes into the user's project.
 - A record is Markdown with YAML frontmatter. The frontmatter holds what the skills read and change; the body holds what the finding is and how it was shown.
 - The version or commit a finding was seen at is recorded as the machine already knows it: the package's name and installed version, or a commit where the dependency is pinned to one, or the commit of the user's own repository. No lookup is made, and no commit is guessed from a version. Where neither the machine nor the user knows it, the finding is recorded without it, and the record says so.
