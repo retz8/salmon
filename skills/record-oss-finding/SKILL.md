@@ -76,9 +76,9 @@ On the user's word, for an upstream on any host, the moves that need nothing pre
 | It was reported privately, by hand | Ask for the day it was sent, where it went, and the link where the channel gave one. `handed over`, per "Sent by hand"; `security: true` in the same write where it was not yet marked | No |
 | The maintainers answered | `answered`, the first time | Yes |
 | They fixed it | `closed`, `the maintainers fixed it`, with the advisory, release or commit the user gives in `closed_link` | Yes |
-| They said it is not a vulnerability, and the user drops it | `closed`, `the maintainers said it is not a vulnerability`, with what they said in `closed_note` | Yes |
+| They said it is not a vulnerability, or not a security matter | Ask: drop it, or keep it to file in public. Dropped → `closed`, `the maintainers said it is not a vulnerability`, with what they said in `closed_note`. Kept → as the next row | Yes |
+| A maintainer said it may be filed in public | `public_by: a maintainer`, and `public_note` with what the user said they said, per "Cleared for public" | Yes |
 | They said it was already reported | `closed`, `the maintainers said it was already reported`, with what they said in `closed_note` | Yes |
-| A maintainer said it is not a security matter, or that it may be filed in public | `public_by: a maintainer`, and `public_note` with what the user said they said, per "Cleared for public" | Yes |
 | Dropped, or a closed record moved back | Per "The moves" | No |
 
 The first time the user says what the maintainers said, `answered` is written too. An entry is dated today and holds **Told** alone, per "An entry after the hand-over". `public_by: the security policy` is never written.
