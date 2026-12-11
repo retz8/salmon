@@ -99,7 +99,7 @@ The AI policy and the open-pull-request limit have no default: where the reposit
    | Types | The type check failing |
 
 3. Run it with the confirmed commands, and keep the output. A test becomes the pull request's test.
-4. Where the suite cannot express it, use a standalone script, and say so at the first gate.
+4. Where the suite cannot express it, use a standalone script, and say so at the first gate. Where no proof can run on this machine — another platform, an environment that is not here — say at the first gate what could and could not be shown, and recommend stopping: the user can file it by hand with their own output.
 5. When the finding is not there on `<base>` — the defect does not reproduce, the behaviour exists, the doc is right — recommend stopping at the first gate, and look for the change that removed it: `git log --format='%h %s' <base> -- <files involved>`, since the version or commit it was seen at where known; for each commit that looks like it, `github.md`, "The pull request of a commit". An item that explains the removal means upstream already covers the finding, with that item; a commit with no item, or none found, means it is not there on `<base>`.
 
 ## Step 2 — Search existing work
