@@ -36,7 +36,7 @@ YAML, in this order:
 | `kind` | The finding's kind (see "The kind") | Always |
 | `status` | `recorded`, `in review`, `merged` or `closed`; for a security matter also `waiting on a security contact` or `handed over` | Always |
 | `recorded` | The day the finding was recorded, `YYYY-MM-DD` | Always |
-| `project` | The root of the project the finding was met in, on this machine: its git root, or the working directory when there is no repository; `~` for the home folder | Always |
+| `project` | The root of the project the finding was met in, on this machine: its git root, or the working directory when there is no repository; `~` when it is the home folder itself, any other path written whole | Always |
 | `seen_at` | Where it was seen, in three sub-keys: `package`, the package's name; `version`, its installed version; `commit`, the full SHA where the dependency is pinned to a commit, or of the user's own repository | When known, with at least one of `version` or `commit` |
 | `security` | `true` when the finding looks like a security vulnerability, else `false` | Always |
 | `issue` | The issue's link | When there is one |
@@ -117,7 +117,7 @@ title: <the finding, in one line>
 kind: <kind>
 status: <recorded | in review | merged | closed | waiting on a security contact | handed over>
 recorded: <YYYY-MM-DD>
-project: <the project's root, ~ for the home folder>
+project: <the project's root, whole; ~ when it is the home folder itself>
 seen_at:
   package: <the package's name>
   version: "<its installed version>"
