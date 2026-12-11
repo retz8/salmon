@@ -1,6 +1,6 @@
 # GitHub steps
 
-`<owner>/<repo>` is the upstream, `<login>` the user's GitHub login, `<n>` an issue, pull-request or discussion number, `<remote>` the checkout's remote for the upstream and `<branch>` the working branch.
+Placeholders as in `SKILL.md`, and `<login>` the user's GitHub login, `<n>` an issue, pull-request or discussion number.
 
 ## Before the run
 
@@ -25,10 +25,10 @@ gh repo view <owner>/<repo> --json viewerPermission --jq .viewerPermission
 1. Search once per term — the error message, each function or symbol name, each file path — open and closed:
 
    ```
-   gh search issues --repo <owner>/<repo> --include-prs --json number,title,state,isPullRequest,url "<term>"
+   gh search issues --repo <owner>/<repo> --include-prs --limit 100 --json number,title,state,isPullRequest,url "<term>"
    ```
 
-2. Read each item found:
+2. From the titles, read in full each item that looks related:
 
    ```
    gh issue view <n> --repo <owner>/<repo> --json title,state,stateReason,body,comments,url
@@ -48,10 +48,10 @@ gh repo view <owner>/<repo> --json viewerPermission --jq .viewerPermission
    ```
 
 4. Maintainers' stated directions: on every item, the comments and reviews whose `authorAssociation` is `OWNER`, `MEMBER` or `COLLABORATOR`.
-5. Open pull requests' files, to compare with the change's files:
+5. Open pull requests that touch the change's files:
 
    ```
-   gh pr list --repo <owner>/<repo> --state open --limit 1000 --json number,title,url,files --jq '.[] | {number, title, url, files: [.files[].path]}'
+   gh pr list --repo <owner>/<repo> --state open --limit 1000 --json number,title,url,files --jq '.[] | {number, title, url, files: [.files[].path | select(IN(<each file, quoted>))]} | select(.files | length > 0)'
    ```
 
 ## The pull request of a commit
@@ -91,23 +91,23 @@ Tell the user both numbers. Against the limit, drafts are left out only where th
 
    `<head>` is `<login>:<branch>`.
 3. A fork found: `<push-remote>` is the checkout's remote for it in `git remote -v`; when there is none, `git remote add fork https://github.com/<fork>.git`, and `<push-remote>` is `fork`.
-4. No fork: creating it is an item on the third gate's list. In the checkout:
+4. No fork: creating it is an item on the third gate's list:
 
    ```
-   gh repo fork --remote --remote-name fork
+   gh repo fork <owner>/<repo> --clone=false
    ```
 
-   `<push-remote>` is `fork`.
+   It prints the fork's name, `<fork>`; then `git remote add fork https://github.com/<fork>.git`. `<push-remote>` is `fork`, `<head>` is `<login>:<branch>`.
 
 ## Filing
 
-Only the items of the list approved at the third gate, in its order. Titles and bodies are the approved text, word for word; bodies go in on standard input.
+Only the items of the list approved at the third gate, in its order. Titles and bodies are the approved text, word for word; a title goes in single quotes, each `'` in it written as `'\''`; bodies go in on standard input.
 
 1. `git push <push-remote> <branch>`
 2. The issue:
 
    ```
-   gh issue create --repo <owner>/<repo> --title "<approved title>" --body-file -
+   gh issue create --repo <owner>/<repo> --title '<approved title>' --body-file -
    ```
 
    It prints the issue's URL; the number is its last part.
@@ -115,11 +115,11 @@ Only the items of the list approved at the third gate, in its order. Titles and 
 4. The pull request:
 
    ```
-   gh pr create --repo <owner>/<repo> --base <default-branch> --head <head> --title "<approved title>" --body-file -
+   gh pr create --repo <owner>/<repo> --base <default-branch> --head <head> --title '<approved title>' --body-file -
    ```
 
    It prints the pull request's URL; the number is its last part.
-5. When the CHANGELOG entry holds `{pull-request-number}`: replace it with that number, nothing else, then `git commit -a -F -` with the message per Commit format, and `git push <push-remote> <branch>`.
+5. When the CHANGELOG entry holds `{pull-request-number}`: replace it with that number, nothing else, then `git commit -F - -- <the CHANGELOG file>` with the message approved at the second gate, and `git push <push-remote> <branch>`.
 
 ## When a step fails
 
