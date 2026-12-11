@@ -55,7 +55,6 @@ YAML, in this order:
 - A key or a `seen_at` sub-key with nothing to write is left out.
 - `seen_at` holds only what the machine already knows, or what the user gives when it does not. No lookup is made, and no commit is guessed from a version. Where neither knows, `seen_at` is left out, and a reader says where it was seen is not known.
 - A record follows at most one issue and one pull request. On a host where a pull request goes by another name, the user says which key a link filed by hand goes under.
-- `recorded` is the day of recording; `handed_over` and `answered` are named for what they date.
 - A value is quoted where YAML needs it. `version` is always quoted, so that a version such as `1.10` is read as written.
 
 The list of records and the check for a likeness between findings read the frontmatter alone. The body is read when a record is the one being worked.
@@ -224,7 +223,7 @@ When a record has a `pull_request`, only the pull request's state sets the statu
 | `the maintainers said it is not a vulnerability` | — |
 | `the maintainers said it was already reported` | — |
 
-The first three are ends before filing; the user can also drop a record in review. `the user dropped it` applies to a security record at any time. The last three are set after the hand-over, on the user's word, and what the maintainers said goes in `closed_note`.
+The first three are ends before filing; the user can also drop a record in review. The last three are set after the hand-over, on the user's word, and what the maintainers said goes in `closed_note`.
 
 A finding gone from the default branch closes as `upstream already covers it` when an upstream item explains it, such as the merged pull request that removed it, with that item in `closed_link`. `it is not there on the default branch` is for a finding gone with no item that explains it.
 
@@ -265,8 +264,8 @@ A skill that files findings in public stops on a record with `security: true` un
 
 A record marked as a security matter is `recorded`, `waiting on a security contact`, `handed over` or `closed`; or `in review`, when it was filed before it became one, until the hand-over, or once cleared for public with links.
 
-- **Waiting on a security contact.** The record turns `waiting on a security contact` when the skill hands the request for a security contact to the user. `contact_request` is written, as every link is, when the user gives the request's link; it is not `issue`. The record holds no day for the wait. When the contact arrives and the report is handed over, `contact_request` stays and `channel` takes the contact.
-- **Handed over.** The record turns `handed over`, and `handed_over` and `channel` are written, when the skill first shows the finished report. Later hand-overs for the same record, such as a reply to a question or a changed patch, do not move the day.
+- **Waiting on a security contact.** `contact_request` is written, as every link is, when the user gives the request's link; it is not `issue`. The record holds no day for the wait. When the contact arrives and the report is handed over, `contact_request` stays and `channel` takes the contact.
+- **Handed over.** The record turns `handed over` when the skill first shows the finished report. Later hand-overs for the same record, such as a reply to a question or a changed patch, do not move the day.
 - **Answered.** That the maintainers answered is not a status. The record stays `handed over` until it ends, and `answered` is written, with no change of status, the first time the user says the maintainers replied. A report handed over and not yet answered is a record that is `handed over` with no `answered` key.
 - **Sent by hand.** On the user's word that a recorded security matter was reported privately without the skill that prepares private reports, the record turns `handed over`: `handed_over` is the day the user says it was sent, `channel` is what the user says, and `advisory` is written where the user gives one.
 
