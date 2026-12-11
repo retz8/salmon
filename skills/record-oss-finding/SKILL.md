@@ -7,7 +7,7 @@ compatibility: Needs only the local file system; makes no network call. Supports
 
 # Record a finding for upstream
 
-Three things: recording a finding, the list, and a change to a record. Every record is read and written per `finding-format.md`.
+Three things: recording a finding, the list, and a change to a record.
 
 ## Rules
 
@@ -59,17 +59,17 @@ The user names a record by its words, merged and closed ones included, or by its
 
 - **More detail** → into the body; new evidence is appended under Evidence, without **Seen**. A corrected title changes `title` only.
 - **A link for something filed by hand** → per "Links", under `issue` or `pull_request`; a recorded record moves to in review. On a record with `security: true` and no `public_by`, say plainly that a finding marked as a security matter was filed in public, that the upstream's security policy is still the route, and that `report-oss-vulnerability` prepares a short private note pointing to the public item.
-- **Merged** or **dropped** → per "The moves". Dropped sets `closed_reason: the user dropped it`; a security record can be dropped at any time.
+- **Merged** or **dropped** → per "The moves". Dropped sets `closed_reason: the user dropped it`.
 - **Back** → a closed record returns per "The moves". Any other → one line: only a closed record moves back, and a merged one stays merged. A wrong link is replaced by giving the right one.
 - **Marked or unmarked as a security matter** → `security` set to `true` or `false`, per "Marking a record". A record waiting on a security contact or handed over stays marked: say its private report is under way or went out, and that a maintainer's word clears it for public, per "A security record".
 - **A wrong upstream** → move it, per "Deleting and moving a record".
-- **Delete** → only when the user asks for deletion in so many words.
+- **Delete** → per "Deleting and moving a record".
 
 Report each change in one line, with the path.
 
 ### A security record
 
-On the user's word, for an upstream on any host, the moves that need nothing prepared, per "A security matter". No record is moved into `waiting on a security contact`, except a closed record that returns to it, per "The moves": a user who asks for a security contact by hand keeps the record `recorded` until the report is sent.
+On the user's word, the moves that need nothing prepared, per "A security matter". No record is moved into `waiting on a security contact`, except a closed record that returns to it, per "The moves": a user who asks for a security contact by hand keeps the record `recorded` until the report is sent.
 
 | The user says | The record | An entry under `After the hand-over` |
 |---|---|---|
