@@ -180,7 +180,8 @@ The tenth entry holds what the repository's documents state about a pull request
 5. **Otherwise**, read the repository again when, between `read_at` and the default branch's current commit, any of these was added, changed or removed:
    - a file the profile cites in a Source;
    - anything under `.github/`;
-   - any Markdown file at the repository root.
+   - any Markdown file at the repository root;
+   - a CONTRIBUTING file or pull-request template under `docs/`.
 
    When none was, use the profile as it is.
 

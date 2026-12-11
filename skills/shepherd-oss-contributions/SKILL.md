@@ -132,10 +132,10 @@ Run everything after in `<path>`. A pull request: `github.md`, "The head" and "T
 
 ```
 git cat-file -e <read_at>^{commit}
-git diff --name-only <read_at> <remote>/<default-branch> -- .github ':(glob)*.md' <each file the profile cites>
+git diff --name-only <read_at> <remote>/<default-branch> -- .github ':(glob)*.md' ':(icase)docs/contributing*' ':(icase)docs/pull_request_template*' <each file the profile cites>
 ```
 
-Format `1`, a failing first command or any output from the second → read the repository again at `<remote>/<default-branch>`: CONTRIBUTING, the templates under `.github/`, the root Markdown files and each document they point to for contributing, outside ones included; the CI commands from `.github/workflows/`; a stale rule from the workflows or a bot's configuration; `git log --no-merges --format=%s -n 100 <remote>/<default-branch>` for the commit format. `read_at` is `git rev-parse <remote>/<default-branch>`.
+Format `1`, a failing first command or any output from the second → read the repository again at `<remote>/<default-branch>`: CONTRIBUTING, the templates under `.github/`, at the root and under `docs/`, the root Markdown files and each document they point to for contributing, outside ones included; the CI commands from `.github/workflows/`; a stale rule from the workflows or a bot's configuration; `git log --no-merges --format=%s -n 100 <remote>/<default-branch>` for the commit format. `read_at` is `git rev-parse <remote>/<default-branch>`.
 
 Then sort the rules the item's work rests on, per "Rules and defaults".
 
