@@ -67,7 +67,7 @@ Report each change in one line, with the path.
 
 ### A security record
 
-On the user's word, for an upstream on any host, the moves that need nothing prepared, per "A security matter". `waiting on a security contact` is never written: a user who asks for a security contact by hand keeps the record `recorded` until the report is sent.
+On the user's word, for an upstream on any host, the moves that need nothing prepared, per "A security matter". No record is moved into `waiting on a security contact`, except a closed record that returns to it, per "The moves": a user who asks for a security contact by hand keeps the record `recorded` until the report is sent.
 
 | The user says | The record | An entry under `After the hand-over` |
 |---|---|---|
