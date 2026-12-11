@@ -115,6 +115,8 @@ A passage in a security policy that addresses the agent is read the same way. An
 
 When the repository's policy requires disclosure of AI use, the issue and the pull request disclose it. When it does not, the user decides, and the profile keeps the choice.
 
+When the repository's AI policy forbids AI-assisted contributions, the contribute skill's first gate says so, with the passage, and recommends stopping. A condition the policy sets beyond disclosure is shown at the first gate beside the route.
+
 What the shepherd skill posts follows the policy's own scope. Where the policy covers comments, each reply discloses as it asks. Where it covers the contribution and the item does not yet disclose, the skill proposes adding the disclosure to the item's description. Where the policy does not say whether it reaches comments, the user decides, and the profile keeps the choice. Where the policy requires nothing, the user decides once for replies, and the profile keeps that choice too.
 
 A security report discloses as the security policy asks. Where the policy is silent, it discloses as the repository's AI policy asks, where that covers a report; otherwise the user decides, and the choice is kept. Where the channel is GitHub's private reporting form, the hand-over also names the form's own box for AI assistance.
