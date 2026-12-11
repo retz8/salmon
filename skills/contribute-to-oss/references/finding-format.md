@@ -12,7 +12,7 @@ A record keeps one finding for one upstream repository: what it is, how it was s
 
 - `<date>` is the `recorded` day, `YYYY-MM-DD`, in the machine's local time.
 - `<slug>` is three to five words from the title, lowercase, `a`–`z` and `0`–`9` only, joined by `-`. For a title not in Latin letters, the slug is those words in English; the title stays as the user's language has it.
-- When the name is taken, the slug takes more words from the title until it differs. No counter is appended.
+- When the name is taken, the slug takes more words from the title until it differs. Once the title's words are used up, `-2`, `-3` and on are appended.
 - The name is fixed once written. Correcting the title changes `title` and leaves the name alone.
 
 ### The files beside a record
