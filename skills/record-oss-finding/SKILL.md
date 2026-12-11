@@ -16,7 +16,7 @@ Three things: recording a finding, the list, and a change to a record. Every rec
 - Record only what the session holds. The record claims what was seen in the user's project, not that it holds on the upstream's default branch.
 - Delete or move a record only on the user's word.
 - Speak to the user in the user's language, with no record keys or status codes.
-- **Security.** A finding that looks like a security vulnerability is recorded with `security: true`. Tell the user it looks like a vulnerability, must not be filed in public, and goes through the upstream's security policy, whatever its host; preparing the private report is the security-report skill's work.
+- **Security.** A finding that looks like a security vulnerability is recorded with `security: true`. The security warning: it looks like a vulnerability, must not be filed in public, and goes through the upstream's security policy; the skill `report-oss-vulnerability` prepares the private report.
 
 ## References
 
@@ -58,7 +58,7 @@ The upstream the user names, or else every upstream under `~/.salmon/` with a `f
 The user names a record by its words, merged and closed ones included, or by its number in the last list. More than one matches → show them; the user picks.
 
 - **More detail** → into the body; new evidence is appended under Evidence, without **Seen**. A corrected title changes `title` only.
-- **A link for something filed by hand** → per "Links", under `issue` or `pull_request`; a recorded record moves to in review. On a record with `security: true` and no `public_by`, one more line: the record is still marked as a security matter.
+- **A link for something filed by hand** → per "Links", under `issue` or `pull_request`; a recorded record moves to in review. On a record with `security: true` and no `public_by`, say plainly that a finding marked as a security matter was filed in public, that the upstream's security policy is still the route, and that `report-oss-vulnerability` prepares a short private note pointing to the public item.
 - **Merged** or **dropped** → per "The moves". Dropped sets `closed_reason: the user dropped it`; a security record can be dropped at any time.
 - **Back** → a closed record returns per "The moves". Any other → one line: only a closed record moves back, and a merged one stays merged. A wrong link is replaced by giving the right one.
 - **Marked or unmarked as a security matter** → `security` set to `true` or `false`, per "Marking a record".
