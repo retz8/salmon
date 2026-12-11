@@ -61,7 +61,7 @@ The user names a record by its words, merged and closed ones included, or by its
 - **A link for something filed by hand** → per "Links", under `issue` or `pull_request`; a recorded record moves to in review. On a record with `security: true` and no `public_by`, say plainly that a finding marked as a security matter was filed in public, that the upstream's security policy is still the route, and that `report-oss-vulnerability` prepares a short private note pointing to the public item.
 - **Merged** or **dropped** → per "The moves". Dropped sets `closed_reason: the user dropped it`; a security record can be dropped at any time.
 - **Back** → a closed record returns per "The moves". Any other → one line: only a closed record moves back, and a merged one stays merged. A wrong link is replaced by giving the right one.
-- **Marked or unmarked as a security matter** → `security` set to `true` or `false`, per "Marking a record".
+- **Marked or unmarked as a security matter** → `security` set to `true` or `false`, per "Marking a record". A record waiting on a security contact or handed over stays marked: say its private report is under way or went out, and that a maintainer's word clears it for public, per "A security record".
 - **A wrong upstream** → move it, per "Deleting and moving a record".
 - **Delete** → only when the user asks for deletion in so many words.
 
