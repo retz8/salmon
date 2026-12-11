@@ -43,7 +43,7 @@ Open items the user opened:
 
 ```
 gh issue list --repo <owner>/<repo> --author @me --state open --limit 1000 --json number,title,url,labels,updatedAt
-gh pr list --repo <owner>/<repo> --author @me --state open --limit 1000 --json number,title,url,isDraft,headRefOid,reviewDecision,mergeable,mergeStateStatus,statusCheckRollup,labels,updatedAt
+gh pr list --repo <owner>/<repo> --author @me --state open --limit 1000 --json number,title,url,isDraft,headRefOid,reviewDecision,mergeable,mergeStateStatus,statusCheckRollup,labels,updatedAt,closingIssuesReferences
 ```
 
 A pull request's checks are its `statusCheckRollup` and its workflows waiting for a maintainer's approval, as in "Checks", `<head-sha>` its `headRefOid`.
@@ -88,22 +88,28 @@ gh api graphql -f query='query($u: URI!) { resource(url: $u) { __typename ... on
 
 ### What is new since the user's last comment
 
+An issue or a pull request:
+
 ```
-gh api repos/<owner>/<repo>/issues/<n>/timeline --paginate
+gh api repos/<owner>/<repo>/issues/<n>/timeline --paginate --jq '.[] | {event, by: (.user.login // .actor.login), type: (.user.type // .actor.type), association: .author_association, at: (.created_at // .submitted_at // .committer.date), state, body, comments: [.comments[]? | {by: .user.login, association: .author_association, at: .created_at, body}], source: (.source.issue // null | if . then {number, url: .html_url, by: .user.login, pull_request: (.pull_request != null), state} else null end)}'
 ```
 
-The user's last comment is the latest of: a `commented` or `reviewed` entry by `<login>`, a `line-commented` entry holding a comment by `<login>`, and, on a pull request, a comment by `<login>` in its review threads (below). What is new is every entry after it — comments, reviews, `labeled`, `unlabeled`, `closed`, `reopened`, `committed` and the rest — and every review-thread comment after it. The latest entry or review-thread comment by a maintainer gives how long the maintainers have been silent.
+A discussion: its query in "A discussion"; the user's last comment is their latest comment or reply there.
+
+The user's last comment is the latest of: a `commented` or `reviewed` entry by `<login>`, a `line-commented` entry holding a comment by `<login>`, and, on a pull request, a comment by `<login>` in its review threads (below). What is new is every entry after it — comments, reviews, `labeled`, `unlabeled`, `closed`, `reopened`, `committed` and the rest — and every review-thread comment after it. The latest entry or review-thread comment by a maintainer gives how long the maintainers have been silent. The pull request someone else opened for an issue is a `cross-referenced` entry anywhere in the timeline whose `source` is an open pull request by another login.
+
+Step 1 uses what the list fetched for the item; an item named in the prompt is fetched here.
 
 ### An issue
 
 ```
-gh issue view <n> --repo <owner>/<repo> --json title,body,state,stateReason,author,labels,comments,url
+gh issue view <n> --repo <owner>/<repo> --json title,body,state,stateReason,author,labels,url
 ```
 
 ### A pull request
 
 ```
-gh pr view <n> --repo <owner>/<repo> --json title,body,state,isDraft,author,baseRefName,headRefName,headRefOid,headRepository,headRepositoryOwner,isCrossRepository,maintainerCanModify,mergeable,mergeStateStatus,reviewDecision,reviews,comments,labels,files,closingIssuesReferences,url
+gh pr view <n> --repo <owner>/<repo> --json title,body,state,isDraft,author,baseRefName,headRefName,headRefOid,headRepository,headRepositoryOwner,isCrossRepository,maintainerCanModify,mergeable,mergeStateStatus,reviewDecision,labels,files,closingIssuesReferences,url
 ```
 
 `<base>` is `baseRefName`, `<head-sha>` is `headRefOid`, and the head repository is `headRepository.nameWithOwner`. `maintainerCanModify` says whether someone with write access to the upstream may push to the head branch.
@@ -168,16 +174,18 @@ The default branch's head commit, `<head>`:
 gh api repos/<owner>/<repo>/commits/<default-branch> --jq .sha
 ```
 
-The files changed since the commit the profile was read at, `<old>`:
+With a profile, the files changed since its `read_at`, `<old>`:
 
 ```
 gh api repos/<owner>/<repo>/compare/<old>...<head> --jq '[.files[].filename]'
 ```
 
-When it lists 300 files, the list is cut short: read the repository again. The files under `.github/` and the Markdown files at the root:
+Read the repository again when it lists 300 files, the list cut short, or any file `profile-format.md`, "Before using a profile", names; otherwise use the profile as it is, `read_at` unchanged. No profile → read the repository.
+
+Reading it, the files under `.github/`, the Markdown files at the root, and a CONTRIBUTING file or pull-request template under `docs/`:
 
 ```
-gh api 'repos/<owner>/<repo>/git/trees/<head>?recursive=1' --jq '[.tree[] | select(.type == "blob") | .path | select(startswith(".github/") or (contains("/") | not) and endswith(".md"))]'
+gh api 'repos/<owner>/<repo>/git/trees/<head>?recursive=1' --jq '[.tree[] | select(.type == "blob") | .path | select(startswith(".github/") or ((contains("/") | not) and endswith(".md")) or (ascii_downcase | test("^docs/(contributing|pull_request_template)")))]'
 ```
 
 A file's text:
@@ -186,7 +194,23 @@ A file's text:
 gh api -H 'Accept: application/vnd.github.raw' 'repos/<owner>/<repo>/contents/<path>?ref=<head>'
 ```
 
-The profile then records `<head>`. Rules inferred from history stay as the profile holds them.
+The last 100 commit subjects of the default branch, merges left out, for Commit format:
+
+```
+gh api 'repos/<owner>/<repo>/commits?sha=<default-branch>&per_page=100' --jq '[.[] | select(.parents | length == 1) | .commit.message | split("\n")[0]]'
+```
+
+Branch naming: "Branch naming from history". The profile then records `<head>`.
+
+## Branch naming from history
+
+The head branches of merged pull requests opened from forks:
+
+```
+gh pr list --repo <owner>/<repo> --state merged --limit 100 --json headRefName,isCrossRepository --jq '[.[] | select(.isCrossRepository) | .headRefName]'
+```
+
+The entry's Source records how many of the 100 were opened from forks.
 
 ## The pull request's code
 
@@ -196,23 +220,23 @@ The profile then records `<head>`. Rules inferred from history stay as the profi
 git fetch <remote> pull/<n>/head
 ```
 
-`FETCH_HEAD` is `<head-sha>`. `<branch>` is `headRefName`.
+`git rev-parse FETCH_HEAD` is `<head-sha>`; otherwise the head moved: read the pull request again. `<branch>` is `headRefName`, or `pr-<n>` when `headRefName` is `<default-branch>` or the head is not the user's.
 
 ```
 git rev-parse --verify --quiet refs/heads/<branch>
 ```
 
-- **Prints nothing, no local branch:** `git branch <branch> <head-sha>`.
+- **Prints nothing, no local branch:** `git switch -c <branch> <head-sha>`.
 - **Otherwise:**
 
   ```
   git log --oneline <head-sha>..<branch>
   ```
 
-  - **Prints nothing, behind or equal:** `git checkout <branch>`, then `git merge --ff-only <head-sha>`.
-  - **Prints commits, local commits not on the head:** stop before the plan gate and show them. The user chooses:
-    - keep them on top of the head: `git checkout <branch>`, then `git rebase <head-sha>`;
-    - set them aside: `git branch -m <branch> <branch>-set-aside`, then `git branch <branch> <head-sha>`.
+  - **Prints nothing, behind or equal:** `git switch <branch>`, then `git merge --ff-only <head-sha>`.
+  - **Prints commits, local commits not on the head:** show them, in step 2's question. The user chooses:
+    - keep them on top of the head: `git switch <branch>`, then `git rebase <head-sha>`;
+    - set them aside: `git branch -m <branch> <branch>-set-aside`, then `git switch -c <branch> <head-sha>`.
 
     Never delete them.
 
@@ -226,15 +250,20 @@ The base is `<remote>/<base>`.
 
 ## A change offered as commits
 
-A pull request against the user's branch, `<m>` in `<fork>`, the repository it was opened in:
+A pull request against the user's branch, `<m>` in `<fork>`, the repository it was opened in. With the head in the user's fork, step 1 lists them:
+
+```
+gh pr list --repo <fork> --base <headRefName> --state open --json number,title,author,url
+```
+
+Then:
 
 ```
 gh pr view <m> --repo <fork> --json state,baseRefName,headRepository,headRefName,headRefOid,commits
 git fetch https://github.com/<its head repository>.git <its headRefName>
-git merge --ff-only FETCH_HEAD
 ```
 
-When the fast-forward fails, `git merge --no-ff FETCH_HEAD`. Once the branch is pushed, GitHub marks that pull request merged; the posting gate says so.
+`git rev-parse FETCH_HEAD` is its `headRefOid`, the commit that was checked; otherwise it moved: read it again. Then `git merge --ff-only FETCH_HEAD`. When the fast-forward fails, `git merge --no-ff FETCH_HEAD`. Once the branch is pushed, GitHub marks that pull request merged; the posting gate says so.
 
 ## Checks
 
@@ -250,14 +279,10 @@ A check whose `bucket` is `fail`:
   gh run view --repo <owner>/<repo> --job <job-id> --log-failed
   ```
 
-  Its commands are in the workflow file named by `workflow`. The latest run of that workflow on the base:
-
-  ```
-  gh run list --repo <owner>/<repo> --branch <base> --workflow "<workflow>" --limit 1 --json conclusion,url,headSha
-  ```
+  Its commands are in the workflow file named by `workflow`.
 
 - **Run outside GitHub Actions** (any other `link`): reported in the "cannot run locally" group with `state`, `description` and `link`, and no log. Nothing is fetched from the link.
-- **A CLA or sign-off check:** reported as not the user's to clear.
+- **A CLA or sign-off check:** reported as the user's to clear by hand, with how it is signed.
 
 Workflows waiting for a maintainer's approval:
 
@@ -278,11 +303,11 @@ The first gives the policy's link; the second whether a private report can be ma
 
 ## Posting
 
-Only the items of the list approved at the posting gate, in its order. Pushing the branch comes first. Titles, bodies and replies are the approved text, word for word; they go in on standard input.
+Only the items of the list approved at the posting gate, in its order. Pushing the branch comes first. Titles, bodies and replies are the approved text, word for word; a title goes in single quotes, each `'` in it written as `'\''`; bodies and replies go in on standard input.
 
 On an item someone else opened, the user can push to the head when the head repository is the user's own fork (`headRepositoryOwner.login` is `<login>`), or when `maintainerCanModify` is true and the user has write access; can edit its title or description when its author is `<login>` or the user has write access.
 
-- **Pushing the branch** to the head repository. `<head-remote>` is the checkout's remote for it in `git remote -v`; when there is none, `git remote add head https://github.com/<head-repository>.git`, and `<head-remote>` is `head`.
+- **Pushing the branch** to the head repository. `<head-remote>` is the checkout's remote for it in `git remote -v`; when there is none, `git remote add head <URL>`, `<URL>` in the protocol of `<remote>`'s — `https://github.com/<head-repository>.git` or `git@github.com:<head-repository>.git` — and `<head-remote>` is `head`.
 
   ```
   git push <head-remote> <branch>:<headRefName>
@@ -301,7 +326,7 @@ On an item someone else opened, the user can push to the head when the head repo
   gh api repos/<owner>/<repo>/pulls/<n>/comments/<comment-id>/replies -F body=@-
   ```
 
-- **A top-level comment, or a nudge:**
+- **A top-level comment, or a nudge**, on an issue or a pull request; on a discussion, as a reply below with no `c`:
 
   ```
   gh issue comment <n> --repo <owner>/<repo> --body-file -
@@ -317,7 +342,7 @@ On an item someone else opened, the user can push to the head when the head repo
 - **Editing a pull request's title or description, or an issue's description.** The approved text is the whole new title or description:
 
   ```
-  gh pr edit <n> --repo <owner>/<repo> --title "<approved title>"
+  gh pr edit <n> --repo <owner>/<repo> --title '<approved title>'
   gh pr edit <n> --repo <owner>/<repo> --body-file -
   gh issue edit <n> --repo <owner>/<repo> --body-file -
   ```
