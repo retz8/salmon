@@ -6,7 +6,7 @@ A record keeps one finding for one upstream repository: what it is, how it was s
 
 ## Path
 
-`~/.salmon/<host>/<owner>/<repo>/findings/<date>-<slug>.md` — next to the repository's profile; for GitHub, `~/.salmon/github.com/<owner>/<repo>/findings/`. One file per finding. Nothing is written into the user's project.
+`~/.salmon/<host>/<owner>/<repo>/findings/<date>-<slug>.md` — next to the repository's profile; for GitHub, `~/.salmon/github.com/<owner>/<repo>/findings/`. `<owner>` is the repository's whole namespace: on a host that nests namespaces, one folder per level, as in `~/.salmon/gitlab.com/<group>/<subgroup>/<repo>/`; `upstream` takes the same path. One file per finding. Nothing is written into the user's project.
 
 ### The file's name
 
