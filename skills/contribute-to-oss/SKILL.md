@@ -103,7 +103,7 @@ The AI policy and the open-pull-request limit have no default: where the reposit
 
 ## Step 2 — Search existing work
 
-`github.md`, "Searching for existing work". Compare open pull requests' files with the files the proposed change would touch.
+`github.md`, "Searching for existing work". Compare open pull requests' files with the files the proposed change would touch. Then `github.md`, "Counting the user's open pull requests".
 
 ## First gate — the finding
 
@@ -115,7 +115,7 @@ The AI policy and the open-pull-request limit have no default: where the reposit
 6. Always: each conflict in the nine rules without a pick in Decisions, with both versions and their files, for the user to pick; each outside document that could not be reached, with the entry that rests on it and the date it was last read; the branch name. Never sign, accept or post a CLA sign-off for the user.
 7. Recorded findings, when the run has no record yet: each record kept at set-up 1 that looks like this finding by its `title`, `kind` and `seen_at`, with its path, for the user to confirm one or none. A confirmed one becomes the run's record; read its body. One marked `security: true` with no `public_by` → stop, per Security; for one `in review`, `waiting on a security contact` or `handed over`, the stop also says how it stands and that continuing is the security-report skill's work, and the record is not changed.
 8. A run's record with `public_by`: it is marked as a security matter and was put in public by the security policy or by a maintainer, with its `public_note` as written. The user's approval of this gate covers it; the policy's passage is not read again.
-9. The route: issue, pull request, both, or stop, and why. An AI policy that forbids AI-assisted contributions: say so, with its passage, and recommend stopping; a condition it sets beyond disclosure: show it beside the route. An open issue for the finding that no pull request fixes takes a pull request for that issue. Upstream already covers the finding only when the existing work leaves nothing to add: it is fixed, or an open pull request fixes it. A stop for either reason, or because it is not there on `<base>`, with a run's record: say the record will be closed with that reason.
+9. The route: issue, pull request, both, or stop, and why. An AI policy that forbids AI-assisted contributions: say so, with its passage, and recommend stopping; a condition it sets beyond disclosure: show it beside the route. A route with a pull request: the step 2 count; at a stated limit one more would pass, recommend an issue only or stopping, the branch kept to file later; with no limit, the user decides, unless Decisions says to go on. An open issue for the finding that no pull request fixes takes a pull request for that issue. Upstream already covers the finding only when the existing work leaves nothing to add: it is fixed, or an open pull request fixes it. A stop for either reason, or because it is not there on `<base>`, with a run's record: say the record will be closed with that reason.
 
 If the user stops, the branch is left in the checkout. With a run's record:
 
@@ -157,7 +157,7 @@ The text the user last approves is posted word for word. A change after approval
 
 ## Step 6 — File
 
-1. `github.md`, "Counting the user's open pull requests". A stated limit that one more pull request would pass: say so, and leave the pull request off the list. No limit: tell the user the count; the user decides, unless Decisions says to go on.
+1. With a pull request, count again, per `github.md`, "Counting the user's open pull requests". A stated limit that one more pull request would now pass: say so, leave the pull request off the list, and say the branch is kept to file later.
 2. `github.md`, "The fork": the user's fork, or the upstream when the user owns it.
 
 ### Third gate — before anything is posted
