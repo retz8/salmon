@@ -96,6 +96,7 @@ What a repository asks of a contribution is kept in a profile: its CONTRIBUTING,
 4. Runs the repository's CI checks locally.
 5. Drafts the issue and the pull request from the repository's templates.
 6. Files them after the user approves.
+7. Answers the user's requests about a posted item in the same run, such as a review comment, showing each change and reply and pushing or posting only on the user's approval.
 
 The skill works on the upstream's code by the work style the user picks: in the user's checkout, or in a worktree of it made for the run. The first run for a repository asks the work style with the checkout, and says that the choice is kept in the profile and that the user can ask to change it at any time. In a worktree the user's checkout is left as it was. In the checkout the run switches it to the upstream's code and switches it back when the run ends. A checkout that is the project the user met the finding in is always worked in a worktree.
 
