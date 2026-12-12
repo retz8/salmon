@@ -5,7 +5,7 @@
 <h1 align="center">Salmon</h1>
 
 <p align="center">
-  <strong>Salmon return upstream. So should your fix.</strong>
+  <strong>Salmon return upstream. So should your open-source fix.</strong>
 </p>
 
 <p align="center">
