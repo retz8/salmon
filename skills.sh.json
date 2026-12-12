@@ -3,7 +3,7 @@
   "groupings": [
     {
       "title": "Salmon",
-      "description": "A pack of agent skills that makes it easy to take a finding to an open-source project — a defect, a feature, documentation, tests, performance or any other change, or a security report — in a form its maintainers will accept.",
+      "description": "A pack of agent skills that makes it easy to take a finding to an open-source project, in a form its maintainers will accept.",
       "skills": [
         "contribute-to-oss",
         "shepherd-oss-contributions",
