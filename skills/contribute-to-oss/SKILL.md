@@ -9,7 +9,7 @@ compatibility: Needs git and the GitHub command-line tool gh, logged in. Support
 
 A finding is anything offered to the upstream through an issue or a pull request; its kind sets its proof (step 1). The run is a set-up, six steps and three gates.
 
-In the commands: `<owner>/<repo>` is the upstream, `<path>` the upstream checkout, `<remote>` the checkout's remote for the upstream, `<default-branch>` the upstream's default branch, from `github.md`, "Before the run", `<base>` is `<remote>/<default-branch>`, and `<branch>` the working branch.
+In the commands: `<owner>/<repo>` is the upstream, `<clone>` the user's checkout of it, `<path>` the run's working tree — `<clone>` itself or a worktree of it, by the work style (set-up 3) — `<remote>` the checkout's remote for the upstream, `<default-branch>` the upstream's default branch, from `github.md`, "Before the run", `<base>` is `<remote>/<default-branch>`, and `<branch>` the working branch.
 
 ## Rules
 
@@ -22,8 +22,8 @@ In the commands: `<owner>/<repo>` is the upstream, `<path>` the upstream checkou
 - A gate passes only on the user's explicit approval, in any language. Anything else is answered or applied, and the gate is shown again. Each gate ends with one line saying what approving it does. Language and length follow the user's own instructions to their agent.
 - Never sign, accept or post a CLA sign-off for the user. Where the CLA entry says commits are signed off, each commit is staged and its message shown, and the user makes it with their sign-off.
 - Speak to the user in the user's terms: a record's status in plain words, and `{issue-number}` and `{pull-request-number}` said to be filled in at filing. The gates, the profile and the skill's other names for its own parts stay internal.
-- Write only in the upstream checkout, under `~/.salmon/`, and in one temporary folder of the run's own, removed before the run ends or stops, or named to the user where it cannot be. The project the user met the finding in is never touched.
-- When the run ends or stops, switch the checkout back to what set-up 3 kept: `git switch <kept-branch>`, or `git switch --detach <kept-commit>`.
+- Write only in `<clone>` and `<path>`, under `~/.salmon/`, and in one temporary folder of the run's own, removed before the run ends or stops, or named to the user where it cannot be. The project the user met the finding in is never touched outside a worktree of it.
+- When the run ends or stops: in the checkout, switch it back to what set-up 3 kept, `git switch <kept-branch>`, or `git switch --detach <kept-commit>`; in a worktree, `git -C <clone> worktree remove <path>`, and `<branch>`, when there is one, stays in `<clone>`. A worktree that holds files the user kept, or that git does not remove, is left and named to the user.
 - A finding record is read and updated per `finding-format.md`, and never created.
 - **Security.** When a finding looks like a security vulnerability, stop, unless the run's record has `public_by`. Post nothing about it in public — no issue, pull request, discussion or comment — and push nothing. A run's record not yet marked is marked `security: true`, per `finding-format.md`, "Marking a record", and nothing else in it changes besides the format update. With no run's record yet, show the records kept at set-up 1 that look like this finding by `title`, `kind` and `seen_at`, with their paths, and wait for the user's answer before writing anything: one the user confirms becomes the run's record: with `public_by` the run goes on, otherwise it is marked the same way; none confirmed, nothing is marked. Say how the run's record stands, in plain words. Tell the user why. On GitHub, read whether the user administers the upstream, per `github.md`, "The user's role" (after "Before the run", if not yet run):
   - the user does → point to the host's own advisory process, on GitHub a draft security advisory in the repository, and say the fix must not go through a public issue or pull request first;
@@ -47,12 +47,15 @@ In the commands: `<owner>/<repo>` is the upstream, `<path>` the upstream checkou
 
    The run's record is a named record, or one confirmed at the first gate. Without one, nothing below touches a record.
 2. `github.md`, "Before the run".
-3. **Checkout.** The Decisions checkout, or ask the user where to work.
-   - An existing clone: `git -C <path> remote -v`; `<remote>` is the remote whose URL is `https://github.com/<owner>/<repo>` or `git@github.com:<owner>/<repo>`, with or without `.git`. None → propose `git -C <path> remote add upstream https://github.com/<owner>/<repo>.git`, and once the user confirms, `<remote>` is `upstream`. Then `git -C <path> fetch <remote>`. Output from `git -C <path> status --porcelain --untracked-files=no` → stop and say so; go on only on the user's word.
-   - Otherwise propose `<path>`, and once the user confirms: `git clone https://github.com/<owner>/<repo>.git <path>`. `<remote>` is `origin`.
-   - A checkout that is the project the user met the finding in → propose a separate worktree of it, `git -C <project> worktree add <path> <base>`, and once the user confirms, `<path>` is the checkout.
+3. **Checkout.** The Decisions checkout and work style, or ask the user what is not there, both in one question when both are missing.
+   - **The checkout**, `<clone>`: where to work.
+     - An existing clone: `git -C <clone> remote -v`; `<remote>` is the remote whose URL is `https://github.com/<owner>/<repo>` or `git@github.com:<owner>/<repo>`, with or without `.git`. None → propose `git -C <clone> remote add upstream https://github.com/<owner>/<repo>.git`, and once the user confirms, `<remote>` is `upstream`. Then `git -C <clone> fetch <remote>`.
+     - Otherwise propose `<clone>`, and once the user confirms: `git clone https://github.com/<owner>/<repo>.git <clone>`. `<remote>` is `origin`.
+   - **The work style**: in a worktree of the checkout, or in the checkout itself, with one line on each. A worktree leaves the user's checkout as it is, and the repository's dependencies are set up anew for each run. The checkout needs nothing set up anew, and is the run's until the run ends. A `<clone>` that is the project the user met the finding in is always worked in a worktree: say so in one line, and do not ask.
+     - **Worktree:** `<path>` is a folder in the run's temporary folder. `git -C <clone> worktree add --detach <path> <base>`.
+     - **Checkout:** `<path>` is `<clone>`. Output from `git -C <path> status --porcelain --untracked-files=no` → stop and say so; go on only on the user's word. Then `git -C <path> branch --show-current` is `<kept-branch>`; where it prints nothing, `git -C <path> rev-parse HEAD` is `<kept-commit>`.
 
-   Then `git -C <path> branch --show-current` is `<kept-branch>`; where it prints nothing, `git -C <path> rev-parse HEAD` is `<kept-commit>`. Every later command runs in `<path>`.
+   Every later command runs in `<path>`.
 4. **Profile**, at `~/.salmon/github.com/<owner>/<repo>/profile.md`, per `profile-format.md`, "Before using a profile"; one in a format this skill does not know skips the commands below. To check for changes:
 
    ```
@@ -111,7 +114,7 @@ The AI policy and the open-pull-request limit have no default: where the reposit
 
 ## First gate — the finding
 
-1. The kind, and whether the finding is real, with the step 1 output.
+1. What the finding is, in a few sentences: what happens, what should happen instead, and where. Then its kind, and whether it is real, with the step 1 output.
 2. Existing work: each issue, pull request and discussion that bears on the finding, with its state and closed reason, and a count of the rest; maintainers' stated directions; open pull requests overlapping the proposed change's files.
 3. The mechanism: for a defect, why it happens, at the lines that cause it; otherwise, the code or files involved.
 4. The proposed change and its files.
@@ -121,7 +124,7 @@ The AI policy and the open-pull-request limit have no default: where the reposit
 8. A run's record with `public_by`: it is marked as a security matter and was put in public by the security policy or by a maintainer, with its `public_note` as written. The user's approval of this gate covers it; the policy's passage is not read again.
 9. The route: issue, pull request, both, or stop, and why. An AI policy that forbids AI-assisted contributions: say so, with its passage, and recommend stopping; a condition it sets beyond disclosure: show it beside the route. A route with a pull request: the step 2 count; at a stated limit one more would pass, recommend an issue only or stopping; with no limit, the question in item 6. An open issue for the finding that no pull request fixes takes a pull request for that issue. Upstream already covers the finding only when the existing work leaves nothing to add: it is fixed, or an open pull request fixes it. With a run's record, say what a stop does to it, per below.
 
-If the user stops, name the files step 1 wrote in the checkout; they are removed unless the user keeps them. With a run's record, per `finding-format.md`, "The moves", a stop closes it with its reason: upstream already covers the finding → `upstream already covers it`, the covering item in `closed_link`; not there on `<base>` → `it is not there on the default branch`; the user drops the finding → `the user dropped it`. Any other stop leaves it `recorded`. Say which in one line, with the record's path.
+If the user stops, name the files step 1 wrote in `<path>`; they are removed unless the user keeps them. With a run's record, per `finding-format.md`, "The moves", a stop closes it with its reason: upstream already covers the finding → `upstream already covers it`, the covering item in `closed_link`; not there on `<base>` → `it is not there on the default branch`; the user drops the finding → `the user dropped it`. Any other stop leaves it `recorded`. Say which in one line, with the record's path.
 
 ## Step 3 — Write the change
 

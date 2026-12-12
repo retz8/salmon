@@ -113,6 +113,7 @@ format: 3
 ## Decisions
 
 - **Checkout:** <path, or none>
+- **Work style:** <worktree | checkout | not decided>
 - **Conflicts:** <each entry, or line of Updates and review: the version picked, with its file; or none>
 - **Defaults:** <each rule, or line of Updates and review: the user's value; or none>
 - **AI disclosure:**
@@ -199,11 +200,14 @@ The user's choices for this repository. Each is written as the user makes it, an
 | Decision | Holds | Dropped when |
 |---|---|---|
 | Checkout | The path the user works in | The path no longer holds a clone of the upstream |
+| Work style | Whether a run works in a worktree of the checkout or in the checkout itself | The checkout is dropped |
 | Conflicts | For each conflicting entry, or conflicting line of Updates and review, the version the user picked | The entry, or the line, changes |
 | Defaults | Each default the user changed, with the user's value; a standing choice of the user's on a line of Updates and review is written the same way | The rule becomes stated or inferred; for a line of Updates and review, the line becomes stated |
 | AI disclosure | Three parts, drafts, replies and reports: for each, whether it discloses AI use, and the wording. Reports is for a private security report | The AI policy entry changes; all three parts are dropped |
 | Commands | Each command the user confirmed, as run; each job the user dropped | The job's CI commands change |
 | Open pull requests | Whether to go on, told the count, where no limit is stated | The limit becomes stated |
+
+A profile without the Work style line has it `not decided`.
 
 The user changes a decision by saying so in any run.
 
