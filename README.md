@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/salmon-brooks-falls.jpg" alt="A salmon in mid-air, leaping up a waterfall" width="100%">
+  <img src="assets/salmon-brooks-falls.jpg" alt="A salmon in mid-air, leaping up a waterfall" width="720">
 </p>
 
 <h1 align="center">Salmon</h1>
