@@ -1,26 +1,61 @@
 <p align="center">
-  <img src="assets/salmon.svg" alt="Salmon" width="200">
+  <img src="assets/salmon-brooks-falls.jpg" alt="A salmon in mid-air, leaping up a waterfall" width="100%">
 </p>
 
 <h1 align="center">Salmon</h1>
 
 <p align="center">
+  <strong>Salmon return upstream. So should your fix.</strong>
+</p>
+
+<p align="center">
   A pack of agent skills that makes it easy to take a finding to an open-source project — a defect, a feature, documentation, tests, performance or any other change, or a security report — in a form its maintainers will accept.
 </p>
 
-## Status
+## The skills
 
-Early, and not released.
+| Skill | |
+|---|---|
+| [`contribute-to-oss`](skills/contribute-to-oss/SKILL.md) | Turn a finding into an issue and a pull request: proven, tested, and filed when you approve. |
+| [`shepherd-oss-contributions`](skills/shepherd-oss-contributions/SKILL.md) | Keep your open issues and pull requests moving: comments answered, failing checks fixed, the branch kept current. |
+| [`record-oss-finding`](skills/record-oss-finding/SKILL.md) | Save a finding you can't file yet, before a workaround buries it. |
+| [`report-oss-vulnerability`](skills/report-oss-vulnerability/SKILL.md) | Prove a vulnerability and get the private report ready to send, the way the project's security policy asks. |
 
-| Skill | What it does | Status |
-|---|---|---|
-| contribute ([`contribute-to-oss`](skills/contribute-to-oss/SKILL.md)) | Shows the finding, writes the change and its test, runs the repository's CI checks, drafts the issue and the pull request, and files them after the user approves at three gates; starts from a finding the user describes or from a recorded one, and keeps that record up to date; stops on a finding that looks like a vulnerability | Built for GitHub; filed for real on a throwaway repository of the author's own, and run on real findings with every run stopped before anything was posted |
-| shepherd ([`shepherd-oss-contributions`](skills/shepherd-oss-contributions/SKILL.md)) | Follows the user's open issues, pull requests and discussions in a repository: lists what waits on the user, brings a pull request up to date with its base, weighs review comments, reproduces failing checks, drafts every reply, and pushes and posts after the user approves at two gates; items that need the same work can be worked together; keeps a filed finding's record up to date when its item merges or closes; stops on an item that is a security matter and says where its private report stands | Built for GitHub; run on real open items in four upstreams with every run stopped before anything was posted, and on a throwaway repository of the author's own whose items were merged and closed |
-| record-finding ([`record-oss-finding`](skills/record-oss-finding/SKILL.md)) | Records a finding not yet filed from what the session already holds, lists the recorded findings, and changes a record when the user says so; offers once, in one line, when the user works around a defect in a dependency or says it is upstream's fault; takes the user's word on where a private report stands. Works on local files only, for an upstream on any host | Built; run on real findings for a GitHub upstream, met in two projects |
-| security-report ([`report-oss-vulnerability`](skills/report-oss-vulnerability/SKILL.md)) | Prepares a private report of a vulnerability in a repository the user does not maintain: reads the security policy on every run, searches what is already public, proves the vulnerability on the upstream's own code on the user's machine, and after one gate drafts the report and, where the user chooses, a patch, for the user to send; posts nothing; keeps a record of where the report stands and prepares what comes next when the user returns | Built for GitHub; its parts were run with nothing sent — its stops, the security policies of four real upstreams, one proof and gate on a deliberately vulnerable project, and a record moved by the user's word; the whole run for a new vulnerability, from proof to hand-over, has not been made, and the report's draft and the patch route are unchecked |
+## Install
 
-There are no install steps until the release. The design is in [`SPEC.md`](SPEC.md).
+Pick the skills you need. Each one works on its own.
+
+```bash
+npx skills add retz8/salmon --skill contribute-to-oss
+npx skills add retz8/salmon --skill shepherd-oss-contributions
+npx skills add retz8/salmon --skill record-oss-finding
+npx skills add retz8/salmon --skill report-oss-vulnerability
+```
+
+The [skills CLI](https://github.com/vercel-labs/skills) finds the agents on your machine and asks where to install. Add `-a <agent>` to name one of the [agents it supports](https://github.com/vercel-labs/skills/blob/main/docs/agents.md), or `-g` to install for all your projects instead of the current one.
+
+For an agent the CLI does not know, copy the skill's folder from [`skills/`](skills/) into that agent's skills directory.
+
+## Nothing goes out without you
+
+Maintainers are [buried in unverified, AI-made pull requests](SPEC.md#evidence). Salmon is built not to add to the pile.
+
+- **You approve everything.** Nothing is posted, pushed or sent under your name until you say so.
+- **It runs what it claims.** Every claim about a finding comes with the proof's output, run on your machine.
+- **The project's rules come first.** Its CONTRIBUTING file, templates, CI checks and AI policy win over Salmon's defaults.
+
+## What it supports
+
+Open-source projects on GitHub. Every skill but `record-oss-finding` needs `git` and the GitHub command-line tool, `gh`, logged in.
+
+## More
+
+- [`SPEC.md`](SPEC.md): the design behind the skills.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md): changing a skill.
+- [`SECURITY.md`](SECURITY.md): reporting a security problem in Salmon itself.
 
 ## License
 
-[Apache License 2.0](LICENSE)
+[Apache License 2.0](LICENSE).
+
+The photograph is ["Jumping Salmon, Brooks Falls, Katmai National Park"](https://www.flickr.com/photos/christoph_straessler/10106410603/) by Christoph Strässler, scaled down, used under [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). It keeps that licence and is not covered by the repository's.
