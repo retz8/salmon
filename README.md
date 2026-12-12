@@ -32,9 +32,7 @@ npx skills add retz8/salmon --skill record-oss-finding
 npx skills add retz8/salmon --skill report-oss-vulnerability
 ```
 
-The [skills CLI](https://github.com/vercel-labs/skills) finds the agents on your machine and asks where to install. Add `-a <agent>` to name one of the [agents it supports](https://github.com/vercel-labs/skills/blob/main/docs/agents.md), or `-g` to install for all your projects instead of the current one.
-
-For an agent the CLI does not know, copy the skill's folder from [`skills/`](skills/) into that agent's skills directory.
+Works with [every agent the skills CLI supports](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). For any other, copy the skill's folder from [`skills/`](skills/) into that agent's skills directory.
 
 ## Nothing goes out without you
 
