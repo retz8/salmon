@@ -23,7 +23,7 @@ In the commands: `<owner>/<repo>` is the upstream, `<n>` the item, `<path>` the 
 - A gate passes only on the user's explicit approval, in any language. Anything else is answered or applied, and the gate is shown again.
 - Speak to the user in the user's terms. The gates, the profile and the skill's other names for its own parts stay internal.
 - Replies: in the repository's language, no commit hashes, how they answer per the user's own instructions to their agent. Gates: in the user's language.
-- Work only in the upstream checkout. Never touch the user's own project.
+- Write only in the upstream checkout, under `~/.salmon/`, and in one temporary folder of the run's own, removed before the run ends or stops, or named to the user where it cannot be. Never touch the user's own project.
 - Never sign a CLA or a commit sign-off for the user. Where the CLA entry says commits are signed off, each commit is staged and its message shown, and the user makes it with their sign-off.
 - **Security.** When the work shows a security vulnerability, a maintainer says the item is one, or its record is marked as one: stop on the item, per `security.md`, "The stop", unless its record has `public_by` or a maintainer's comment put it in public in this run. No reply with further detail, no push, no edit or deletion of what is posted.
 
